@@ -4,6 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BETAR — Short-Form Production &amp; Marketing Agency • Dhaka</title>
+  <meta name="description" content="BETAR is a Dhaka-based short-form video production and marketing agency. We plan, shoot, edit, and manage high-converting Reels &amp; social feeds for car showrooms, brands, and founders." />
+
+  <!-- OpenGraph / Social Sharing Meta -->
+  <meta property="og:title" content="BETAR — Short-Form Production &amp; Marketing Agency • Dhaka" />
+  <meta property="og:description" content="Reels &amp; content that actually move inventory. Estimate your monthly BDT production stack instantly." />
+  <meta property="og:type" content="website" />
+
+  <!-- Inline SVG Favicon (BETAR Pink Badge) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23EF3B74' stroke='%23161618' stroke-width='5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black, sans-serif' font-weight='900' font-size='36' fill='%23FAF8F3'%3EB%3C/text%3E%3C/svg%3E" />
+
+  <!-- Theme Pre-Init Script (Prevents Flash of Wrong Theme) -->
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('betar-theme');
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Google Fonts: Space Grotesk (Display), Plus Jakarta Sans (Body), JetBrains Mono (Metadata/Pricing) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,15 +37,20 @@
   <!-- Tailwind Custom Configuration -->
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
-            cream: '#FAF8F3',
-            ink: '#181818',
-            muted: '#5C5952',
+            cream: 'var(--bg)',
+            surface: 'var(--surface)',
+            surfaceAlt: 'var(--surface-alt)',
+            ink: 'var(--ink)',
+            muted: 'var(--muted)',
             bpink: '#EF3B74',
             byellow: '#F2C12E',
             bteal: '#27A5B5',
+            charcoal: '#161618',
+            paper: '#FAF8F3',
           },
           fontFamily: {
             display: ['"Space Grotesk"', 'sans-serif'],
@@ -37,13 +63,58 @@
   </script>
 
   <style>
-    /* Base Editorial Paper Styling */
+    /* ==================== THEME DESIGN TOKENS ==================== */
+    :root {
+      --bg: #FAF8F3;
+      --surface: rgba(255, 255, 255, 0.72);
+      --surface-solid: #FFFFFF;
+      --surface-alt: rgba(243, 240, 232, 0.72);
+      --ink: #161618;
+      --muted: #57534E;
+      --border: #161618;
+      --glass-border: rgba(22, 22, 24, 0.16);
+      --glass-highlight: rgba(255, 255, 255, 0.88);
+      --shadow: #161618;
+      --glass-shadow: 0 12px 36px -10px rgba(22, 22, 24, 0.12), 4px 4px 0px #161618;
+      --glass-shadow-hover: 0 18px 42px -10px rgba(22, 22, 24, 0.18), 6px 6px 0px #161618;
+      --spotlight: rgba(255, 255, 255, 0.65);
+      --dot-color: rgba(22, 22, 24, 0.18);
+      --scroll-track: #EFECE3;
+      --orb-opacity: 0.32;
+    }
+
+    html.dark {
+      --bg: #0B0B0F;
+      --surface: rgba(22, 22, 28, 0.68);
+      --surface-solid: #16161C;
+      --surface-alt: rgba(34, 34, 44, 0.65);
+      --ink: #F5F4F0;
+      --muted: #A1A1AA;
+      --border: rgba(255, 255, 255, 0.16);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-highlight: rgba(255, 255, 255, 0.14);
+      --shadow: #000000;
+      --glass-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.65), 4px 4px 0px rgba(0, 0, 0, 0.9);
+      --glass-shadow-hover: 0 22px 48px -10px rgba(239, 59, 116, 0.18), 6px 6px 0px rgba(0, 0, 0, 0.95);
+      --spotlight: rgba(255, 255, 255, 0.09);
+      --dot-color: rgba(245, 244, 240, 0.12);
+      --scroll-track: #121218;
+      --orb-opacity: 0.28;
+    }
+
+    /* ==================== BASE & VIBRANT CUSTOM SCROLLBAR ==================== */
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: #EF3B74 var(--scroll-track);
+    }
+
     body {
-      background-color: #FAF8F3;
-      color: #181818;
+      background-color: var(--bg);
+      color: var(--ink);
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     h1, h2, h3, .font-display {
@@ -55,60 +126,241 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Signature Gumroad / Betar Neo-Brutalist Surfaces & Tactile Physics */
-    .brutal-card {
-      border: 2px solid #181818;
-      border-radius: 16px;
-      box-shadow: 4px 4px 0px #181818;
-      transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+    /* Vibrant BETAR Multi-Color Gradient Scrollbar */
+    ::-webkit-scrollbar {
+      width: 11px;
+      height: 11px;
     }
 
-    .brutal-card-hover:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0px #181818;
+    ::-webkit-scrollbar-track {
+      background: var(--scroll-track);
+      border-left: 1px solid var(--glass-border);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #EF3B74 0%, #F2C12E 52%, #27A5B5 100%);
+      border-radius: 9999px;
+      border: 2px solid var(--scroll-track);
+      transition: filter 0.2s ease;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #ff4b84 0%, #ffd042 52%, #31bed0 100%);
+      filter: brightness(1.08);
+    }
+
+    ::-webkit-scrollbar-thumb:active {
+      background: linear-gradient(180deg, #27A5B5 0%, #EF3B74 55%, #F2C12E 100%);
+    }
+
+    /* ==================== AMBIENT COLOR MESH ORBS (FOR GLASS REFRACTION) ==================== */
+    .ambient-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .mesh-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(110px);
+      opacity: var(--orb-opacity);
+      will-change: transform;
+      transition: opacity 0.35s ease;
+    }
+
+    .orb-pink {
+      width: 44vw;
+      height: 44vw;
+      max-width: 560px;
+      max-height: 560px;
+      background: radial-gradient(circle, #EF3B74 0%, transparent 72%);
+      top: -10%;
+      left: -8%;
+      animation: orbDriftA 22s ease-in-out infinite alternate;
+    }
+
+    .orb-yellow {
+      width: 40vw;
+      height: 40vw;
+      max-width: 520px;
+      max-height: 520px;
+      background: radial-gradient(circle, #F2C12E 0%, transparent 72%);
+      top: 34%;
+      right: -10%;
+      animation: orbDriftB 26s ease-in-out infinite alternate;
+    }
+
+    .orb-teal {
+      width: 42vw;
+      height: 42vw;
+      max-width: 540px;
+      max-height: 540px;
+      background: radial-gradient(circle, #27A5B5 0%, transparent 72%);
+      bottom: -12%;
+      left: 18%;
+      animation: orbDriftC 24s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbDriftA {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(6vw, 8vh) scale(1.12); }
+    }
+
+    @keyframes orbDriftB {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-7vw, -6vh) scale(1.08); }
+    }
+
+    @keyframes orbDriftC {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(5vw, -7vh) scale(1.1); }
+    }
+
+    /* ==================== FROSTED GLASS + NEO-BRUTALIST SURFACES ==================== */
+    .glass-nav {
+      background: var(--surface);
+      backdrop-filter: blur(22px) saturate(175%);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      border-bottom: 1.5px solid var(--border);
+      box-shadow: inset 0 -1px 0 var(--glass-highlight), 0 8px 30px -12px rgba(0, 0, 0, 0.12);
+    }
+
+    .glass-card {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      border: 1.8px solid var(--border);
+      border-radius: 18px;
+      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  box-shadow 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  background-color 0.25s ease,
+                  border-color 0.25s ease;
+    }
+
+    /* Cursor-tracking spotlight sheen on glass cards */
+    .glass-spotlight::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        340px circle at var(--mx, -400px) var(--my, -400px),
+        var(--spotlight),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .glass-spotlight:hover::before {
+      opacity: 1;
+    }
+
+    .glass-card-hover:hover {
+      transform: translate(-2px, -3px);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow-hover);
     }
 
     .brutal-btn {
-      border: 2px solid #181818;
-      box-shadow: 4px 4px 0px #181818;
-      transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.15s ease;
+      border: 1.8px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 4px 4px 0px var(--shadow);
+      transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  box-shadow 0.12s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  background-color 0.15s ease,
+                  color 0.15s ease;
     }
 
     .brutal-btn:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0px #181818;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 6px 6px 0px var(--shadow);
     }
 
     .brutal-btn:active {
       transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px #181818;
+      box-shadow: 1px 1px 0px var(--shadow);
     }
 
     .brutal-pill {
-      border: 2px solid #181818;
+      border: 1.8px solid var(--border);
       border-radius: 9999px;
-      box-shadow: 2px 2px 0px #181818;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 2px 2px 0px var(--shadow);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, color 0.15s ease;
     }
 
     .brutal-pill:hover {
       transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0px #181818;
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 3px 3px 0px var(--shadow);
     }
 
     .brutal-pill:active {
       transform: translate(1px, 1px);
-      box-shadow: 1px 1px 0px #181818;
+      box-shadow: 1px 1px 0px var(--shadow);
     }
 
-    /* Chunky Custom Range Sliders for the Cost Calculator */
+    html.dark .brutal-accent-edge {
+      border-color: rgba(245, 244, 240, 0.45);
+    }
+
+    /* ==================== SCROLL-TRIGGERED REVEAL ENGINE ==================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px) scale(0.985);
+      filter: blur(6px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--stagger, 0ms);
+      will-change: opacity, transform, filter;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    /* Hero choreographed entrance on load */
+    .hero-enter {
+      opacity: 0;
+      transform: translateY(22px);
+      filter: blur(5px);
+      animation: heroReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: var(--hero-delay, 0ms);
+    }
+
+    @keyframes heroReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .hero-enter {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* ==================== CHUNKY CUSTOM RANGE SLIDERS ==================== */
     input[type="range"].betar-slider {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
       height: 12px;
-      background: #FAF8F3;
-      border: 2px solid #181818;
+      background: var(--surface-alt);
+      border: 1.8px solid var(--border);
       border-radius: 9999px;
       outline: none;
       cursor: pointer;
@@ -121,19 +373,19 @@
       height: 26px;
       border-radius: 8px;
       background: #EF3B74;
-      border: 2px solid #181818;
-      box-shadow: 2px 2px 0px #181818;
+      border: 2px solid #161618;
+      box-shadow: 2px 2px 0px var(--shadow);
       cursor: grab;
       transition: transform 0.1s ease, background-color 0.15s ease;
     }
 
     input[type="range"].betar-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.08);
+      transform: scale(1.1);
     }
 
     input[type="range"].betar-slider::-webkit-slider-thumb:active {
       cursor: grabbing;
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     input[type="range"].betar-slider.slider-yellow::-webkit-slider-thumb {
@@ -149,12 +401,12 @@
       height: 24px;
       border-radius: 8px;
       background: #EF3B74;
-      border: 2px solid #181818;
-      box-shadow: 2px 2px 0px #181818;
+      border: 2px solid #161618;
+      box-shadow: 2px 2px 0px var(--shadow);
       cursor: grab;
     }
 
-    /* Infinite Editorial Marquee */
+    /* ==================== MARQUEE & STUDIO ANIMATIONS ==================== */
     @keyframes marqueeScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -170,7 +422,6 @@
       animation-play-state: paused;
     }
 
-    /* Studio Preview Reel Animations */
     @keyframes reelProgress {
       0% { width: 0%; }
       100% { width: 100%; }
@@ -194,53 +445,93 @@
       animation: waveBounce 0.9s ease-in-out infinite;
     }
 
-    /* Subtle Dot Grid Background for Studio Preview Frame */
     .studio-grid-bg {
-      background-image: radial-gradient(#181818 1px, transparent 1px);
+      background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
       background-size: 16px 16px;
     }
 
-    /* Modal Backdrop Animation */
     .modal-backdrop {
-      background-color: rgba(24, 24, 24, 0.55);
-      backdrop-filter: blur(3px);
+      background-color: rgba(11, 11, 15, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Back-to-Top Floating Button Transition */
+    #backToTopBtn {
+      transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.15s ease, box-shadow 0.12s ease;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-byellow selection:text-ink">
+<body class="min-h-screen flex flex-col selection:bg-byellow selection:text-charcoal relative">
 
-  <!-- ==================== 1. STICKY TOP NAVIGATION ==================== -->
-  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-sm border-b-2 border-ink">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+  <!-- ==================== AMBIENT COLOR MESH ORBS ==================== -->
+  <div class="ambient-mesh" aria-hidden="true">
+    <div class="mesh-orb orb-pink"></div>
+    <div class="mesh-orb orb-yellow"></div>
+    <div class="mesh-orb orb-teal"></div>
+  </div>
+
+  <!-- ==================== TOP BETAR GRADIENT READING PROGRESS BAR ==================== -->
+  <div class="fixed top-0 left-0 w-full h-[3.5px] z-50 bg-transparent pointer-events-none">
+    <div id="scrollProgressBar" class="h-full w-0 transition-[width] duration-75 ease-out" style="background: linear-gradient(90deg, #EF3B74 0%, #F2C12E 50%, #27A5B5 100%);"></div>
+  </div>
+
+  <!-- ==================== 1. STICKY FROSTED GLASS TOP NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 glass-nav transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
       <!-- Left: BETAR Wordmark + DHAKA Pill -->
-      <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+      <a href="#" onclick="playSound('click')" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
         <span class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink">BETAR</span>
-        <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full border-2 border-ink bg-white text-ink group-hover:bg-byellow transition-colors">
+        <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full border-2 border-[var(--border)] bg-surface text-ink group-hover:bg-byellow group-hover:text-charcoal transition-colors">
           DHAKA
         </span>
       </a>
 
-      <!-- Center: Desktop Nav Links -->
-      <nav class="hidden md:flex items-center gap-1.5" aria-label="Main Navigation">
-        <a href="#services" class="nav-link px-4 py-2 rounded-full text-sm font-semibold text-ink hover:bg-ink hover:text-cream transition-colors">Services</a>
-        <a href="#work" class="nav-link px-4 py-2 rounded-full text-sm font-semibold text-ink hover:bg-ink hover:text-cream transition-colors">Work</a>
-        <a href="#calculator" class="nav-link px-4 py-2 rounded-full text-sm font-semibold bg-ink text-cream transition-colors">Calculator</a>
-        <a href="#process" class="nav-link px-4 py-2 rounded-full text-sm font-semibold text-ink hover:bg-ink hover:text-cream transition-colors">Process</a>
-        <a href="#pricing" class="nav-link px-4 py-2 rounded-full text-sm font-semibold text-ink hover:bg-ink hover:text-cream transition-colors">Pricing</a>
+      <!-- Center: Desktop Nav Links (ScrollSpy Active Highlighting) -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="Main Navigation" id="desktopNav">
+        <a href="#services" data-section="services" onclick="playSound('click')" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold text-ink hover:bg-ink hover:text-cream transition-colors">Services</a>
+        <a href="#work" data-section="work" onclick="playSound('click')" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold text-ink hover:bg-ink hover:text-cream transition-colors">Work</a>
+        <a href="#calculator" data-section="calculator" onclick="playSound('click')" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold text-ink hover:bg-ink hover:text-cream transition-colors">Calculator</a>
+        <a href="#process" data-section="process" onclick="playSound('click')" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold text-ink hover:bg-ink hover:text-cream transition-colors">Process</a>
+        <a href="#pricing" data-section="pricing" onclick="playSound('click')" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold text-ink hover:bg-ink hover:text-cream transition-colors">Pricing</a>
       </nav>
 
-      <!-- Right: Book a Shoot + Direct WhatsApp CTA + Mobile Hamburger -->
-      <div class="flex items-center gap-2 sm:gap-2.5">
-        <button onclick="openBriefModal(false)" class="brutal-btn bg-bpink text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-5 py-2.5 rounded-full cursor-pointer">
+      <!-- Right: Sound Toggle + Dark/Light Mode Toggle + Book a Shoot + WhatsApp + Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <!-- Sound On/Off Toggle -->
+        <button id="soundToggleBtn" onclick="toggleSound()" aria-label="Toggle UI Sound Effects" title="Toggle UI Sounds" class="brutal-pill bg-surface text-ink w-10 h-10 flex items-center justify-center cursor-pointer hover:bg-bteal hover:text-white">
+          <svg id="iconSoundOn" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+          </svg>
+          <svg id="iconSoundOff" class="w-4 h-4 shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6" />
+          </svg>
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Dark or Light Mode" title="Switch Dark / Light Mode" class="brutal-pill bg-surface text-ink w-10 h-10 sm:w-auto sm:px-3.5 sm:h-10 flex items-center justify-center gap-1.5 cursor-pointer hover:bg-byellow hover:text-charcoal">
+          <svg id="iconMoon" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+          <svg id="iconSun" class="w-4 h-4 shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5" />
+            <path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+          <span id="themeLabel" class="hidden lg:inline font-mono text-[11px] font-bold uppercase">Dark</span>
+        </button>
+
+        <button onclick="playSound('click'); openBriefModal(false)" class="brutal-btn brutal-accent-edge bg-bpink text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-5 py-2.5 rounded-full cursor-pointer">
           Book a Shoot
         </button>
 
-        <a href="https://wa.me/8801890368833" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-bteal text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-full inline-flex items-center gap-1.5 hover:bg-ink">
+        <a href="https://wa.me/8801890368833" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" class="hidden sm:inline-flex brutal-btn bg-bteal text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-full items-center gap-1.5 hover:bg-charcoal">
           <span>WhatsApp</span>
           <span aria-hidden="true">↗</span>
         </a>
 
-        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden w-11 h-11 flex items-center justify-center rounded-xl border-2 border-ink bg-white shadow-[2px_2px_0px_#181818] active:translate-x-[1px] active:translate-y-[1px]">
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden w-10 h-10 flex items-center justify-center rounded-xl border-2 border-[var(--border)] bg-surface text-ink shadow-[2px_2px_0px_var(--shadow)] active:translate-x-[1px] active:translate-y-[1px]">
           <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
           </svg>
@@ -252,68 +543,73 @@
     </div>
 
     <!-- Mobile Dropdown Menu -->
-    <div id="mobileMenu" class="hidden md:hidden border-t-2 border-ink bg-cream px-4 py-4 space-y-2">
+    <div id="mobileMenu" class="hidden md:hidden border-t-2 border-[var(--border)] glass-nav px-4 py-4 space-y-2">
       <a href="#services" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold text-ink hover:bg-ink hover:text-cream">Services</a>
       <a href="#work" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold text-ink hover:bg-ink hover:text-cream">Work</a>
-      <a href="#calculator" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold bg-byellow border-2 border-ink text-ink">Cost Calculator ৳</a>
+      <a href="#calculator" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold bg-byellow border-2 border-charcoal text-charcoal">Cost Calculator ৳</a>
       <a href="#process" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold text-ink hover:bg-ink hover:text-cream">Process</a>
       <a href="#pricing" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold text-ink hover:bg-ink hover:text-cream">Pricing</a>
-      <a href="https://wa.me/8801890368833" target="_blank" rel="noopener noreferrer" class="block px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-bteal text-white border-2 border-ink">
-        Chat on WhatsApp (+880 1890-368833) ↗
-      </a>
+      <div class="pt-2 flex gap-2">
+        <a href="https://wa.me/8801890368833" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" class="flex-1 text-center px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-bteal text-white border-2 border-[var(--border)]">
+          WhatsApp ↗
+        </a>
+        <button onclick="toggleTheme()" class="px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-surface text-ink border-2 border-[var(--border)] cursor-pointer">
+          <span id="mobileThemeLabel">Switch Theme</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="flex-1">
+  <main class="flex-1 relative z-10">
     <!-- ==================== 2. HERO SECTION ==================== -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
         <!-- Left Column: Editorial Copy + CTAs + Dashboard Metric Chips -->
         <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border-2 border-ink bg-white shadow-[2px_2px_0px_#181818]">
-            <span class="w-2.5 h-2.5 rounded-full bg-bpink border border-ink"></span>
+          <div class="hero-enter inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border-2 border-[var(--border)] bg-surface backdrop-blur-md shadow-[2px_2px_0px_var(--shadow)]" style="--hero-delay: 40ms;">
+            <span class="w-2.5 h-2.5 rounded-full bg-bpink border border-charcoal animate-pulse"></span>
             <span class="font-mono text-xs font-bold tracking-wide uppercase text-ink">SHORT-FORM PRODUCTION • DHAKA, BD</span>
           </div>
 
-          <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.06] text-ink">
+          <h1 class="hero-enter font-display font-bold text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.06] text-ink" style="--hero-delay: 120ms;">
             Reels &amp; content that
-            <span class="inline-block bg-byellow px-3 py-0.5 rounded-xl border-2 border-ink shadow-[3px_3px_0px_#181818] -rotate-1 my-1">actually move</span>
+            <span class="inline-block bg-byellow text-charcoal px-3 py-0.5 rounded-xl border-2 border-charcoal shadow-[3px_3px_0px_var(--shadow)] -rotate-1 my-1">actually move</span>
             inventory.
           </h1>
 
-          <p class="text-base sm:text-lg text-muted max-w-xl leading-relaxed font-medium">
+          <p class="hero-enter text-base sm:text-lg text-muted max-w-xl leading-relaxed font-medium" style="--hero-delay: 200ms;">
             We plan, shoot, edit, and run short-form video and social feeds for showrooms, brands, and founders who are done with inconsistent posting.
           </p>
 
           <!-- Primary CTA Buttons -->
-          <div class="flex flex-wrap items-center gap-3.5 pt-1">
-            <a href="#calculator" class="brutal-btn bg-ink text-cream font-semibold px-6 py-3.5 rounded-xl inline-flex items-center gap-2 text-sm sm:text-base">
+          <div class="hero-enter flex flex-wrap items-center gap-3.5 pt-1" style="--hero-delay: 280ms;">
+            <a href="#calculator" onclick="playSound('click')" class="brutal-btn brutal-accent-edge bg-ink text-cream font-semibold px-6 py-3.5 rounded-xl inline-flex items-center gap-2 text-sm sm:text-base">
               Calculate Your Cost
               <span aria-hidden="true">→</span>
             </a>
-            <a href="https://wa.me/8801890368833" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-byellow text-ink font-semibold px-5 py-3.5 rounded-xl inline-flex items-center gap-2 text-sm sm:text-base">
+            <a href="https://wa.me/8801890368833" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" class="brutal-btn bg-byellow text-charcoal font-semibold px-5 py-3.5 rounded-xl inline-flex items-center gap-2 text-sm sm:text-base">
               <span>WhatsApp Us</span>
               <span class="font-mono text-xs">+880 1890-368833 ↗</span>
             </a>
-            <a href="#work" class="brutal-btn bg-white text-ink font-semibold px-5 py-3.5 rounded-xl inline-flex items-center gap-2 text-sm sm:text-base">
+            <a href="#work" onclick="playSound('click')" class="brutal-btn bg-surface backdrop-blur-md text-ink font-semibold px-5 py-3.5 rounded-xl inline-flex items-center gap-2 text-sm sm:text-base">
               See Our Work
             </a>
           </div>
 
           <!-- Three Compact Dashboard-Inspired Metric Chips -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4">
-            <div class="brutal-card bg-bpink text-white p-4">
+          <div class="hero-enter grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4" style="--hero-delay: 360ms;">
+            <div class="glass-card glass-card-hover !bg-bpink/95 text-white p-4">
               <div class="font-mono text-[11px] uppercase tracking-wider opacity-90">OUTPUT / SHOOT</div>
               <div class="font-display font-bold text-2xl mt-0.5 tabular-nums">6–8 Reels</div>
               <div class="text-xs opacity-90 mt-0.5">Per shoot or vehicle</div>
             </div>
-            <div class="brutal-card bg-byellow text-ink p-4">
+            <div class="glass-card glass-card-hover !bg-byellow/95 text-charcoal p-4">
               <div class="font-mono text-[11px] uppercase tracking-wider opacity-80">CADENCE</div>
               <div class="font-display font-bold text-2xl mt-0.5 tabular-nums">4–6 Days</div>
               <div class="text-xs font-medium opacity-85 mt-0.5">Monthly shoot rhythm</div>
             </div>
-            <div class="brutal-card bg-bteal text-white p-4">
+            <div class="glass-card glass-card-hover !bg-bteal/95 text-white p-4">
               <div class="font-mono text-[11px] uppercase tracking-wider opacity-90">NO GUESSWORK</div>
               <div class="font-display font-bold text-2xl mt-0.5 tabular-nums">BDT ৳</div>
               <div class="text-xs opacity-90 mt-0.5">Transparent pricing</div>
@@ -321,19 +617,19 @@
           </div>
         </div>
 
-        <!-- Right Column: Interactive Studio Preview Board -->
-        <div class="lg:col-span-5">
-          <div class="brutal-card bg-white overflow-hidden">
+        <!-- Right Column: Interactive Glass Studio Preview Board -->
+        <div class="lg:col-span-5 hero-enter" style="--hero-delay: 260ms;">
+          <div class="glass-card glass-spotlight overflow-hidden">
             <!-- Top Studio Tab Bar -->
-            <div class="bg-cream border-b-2 border-ink p-3 flex items-center justify-between gap-2 flex-wrap">
+            <div class="bg-surfaceAlt border-b-2 border-[var(--border)] p-3 flex items-center justify-between gap-2 flex-wrap relative z-10">
               <div class="flex items-center gap-1.5" role="tablist" aria-label="Studio Preview Modes">
-                <button onclick="switchStudioTab('reel')" id="tab-reel" class="studio-tab px-3 py-1.5 rounded-full text-xs font-mono font-bold border-2 border-ink bg-ink text-cream cursor-pointer transition-colors">
+                <button onclick="switchStudioTab('reel')" id="tab-reel" class="studio-tab px-3 py-1.5 rounded-full text-xs font-mono font-bold border-2 border-[var(--border)] bg-ink text-cream cursor-pointer transition-colors">
                   Automotive Reel
                 </button>
-                <button onclick="switchStudioTab('brand')" id="tab-brand" class="studio-tab px-3 py-1.5 rounded-full text-xs font-mono font-bold border-2 border-transparent text-ink hover:border-ink cursor-pointer transition-colors">
+                <button onclick="switchStudioTab('brand')" id="tab-brand" class="studio-tab px-3 py-1.5 rounded-full text-xs font-mono font-bold border-2 border-transparent text-ink hover:border-[var(--border)] cursor-pointer transition-colors">
                   Brand Drop
                 </button>
-                <button onclick="switchStudioTab('grid')" id="tab-grid" class="studio-tab px-3 py-1.5 rounded-full text-xs font-mono font-bold border-2 border-transparent text-ink hover:border-ink cursor-pointer transition-colors">
+                <button onclick="switchStudioTab('grid')" id="tab-grid" class="studio-tab px-3 py-1.5 rounded-full text-xs font-mono font-bold border-2 border-transparent text-ink hover:border-[var(--border)] cursor-pointer transition-colors">
                   Social Grid
                 </button>
               </div>
@@ -341,11 +637,11 @@
             </div>
 
             <!-- Studio Canvas Area -->
-            <div class="p-5 studio-grid-bg min-h-[430px] flex items-center justify-center relative">
+            <div class="p-5 studio-grid-bg min-h-[430px] flex items-center justify-center relative z-10">
 
               <!-- MODE 1: Automotive Reel -->
               <div id="preview-reel" class="w-full max-w-[300px] mx-auto">
-                <div class="relative bg-ink text-cream rounded-2xl border-2 border-ink shadow-[5px_5px_0px_#EF3B74] overflow-hidden">
+                <div class="relative bg-charcoal text-paper rounded-2xl border-2 border-[var(--border)] shadow-[5px_5px_0px_#EF3B74] overflow-hidden">
                   <div class="p-3 pb-2 flex gap-1.5">
                     <div class="h-1 flex-1 bg-white/30 rounded-full overflow-hidden">
                       <div class="h-full w-full bg-white"></div>
@@ -358,36 +654,36 @@
 
                   <div class="px-3.5 py-1 flex items-center justify-between">
                     <div class="flex items-center gap-2">
-                      <div class="w-7 h-7 rounded-full bg-bpink border border-white flex items-center justify-center font-mono text-[10px] font-bold">DC</div>
+                      <div class="w-7 h-7 rounded-full bg-bpink border border-white flex items-center justify-center font-mono text-[10px] font-bold text-white">DC</div>
                       <div>
                         <div class="text-xs font-bold leading-tight">Dhaka Car House</div>
                         <div class="font-mono text-[10px] text-white/70">REEL 04/08 • SHOT BY BETAR</div>
                       </div>
                     </div>
-                    <button onclick="toggleReelPlayback()" id="reelPlayBtn" class="px-2.5 py-1 rounded-full bg-white text-ink font-mono text-[10px] font-bold border border-ink cursor-pointer hover:bg-byellow transition-colors">
+                    <button onclick="toggleReelPlayback()" id="reelPlayBtn" class="px-2.5 py-1 rounded-full bg-white text-charcoal font-mono text-[10px] font-bold border border-charcoal cursor-pointer hover:bg-byellow transition-colors">
                       ❚❚ PAUSE
                     </button>
                   </div>
 
-                  <div class="mx-3.5 my-3 rounded-xl bg-cream text-ink border-2 border-ink p-4 relative overflow-hidden">
+                  <div class="mx-3.5 my-3 rounded-xl bg-paper text-charcoal border-2 border-charcoal p-4 relative overflow-hidden">
                     <div class="flex items-center justify-between mb-2">
-                      <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-byellow border border-ink">4K 60FPS</span>
-                      <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-bteal text-white border border-ink">COLOR GRADED</span>
+                      <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-byellow border border-charcoal">4K 60FPS</span>
+                      <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-bteal text-white border border-charcoal">COLOR GRADED</span>
                     </div>
 
                     <svg viewBox="0 0 260 110" class="w-full h-24 my-1" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                      <rect x="8" y="88" width="244" height="4" rx="2" fill="#181818"/>
-                      <path d="M28 76 L46 46 C54 34 72 28 96 28 L162 28 C184 28 198 38 210 50 L234 56 C242 58 246 64 246 72 L246 78 L28 78 Z" fill="#181818"/>
+                      <rect x="8" y="88" width="244" height="4" rx="2" fill="#161618"/>
+                      <path d="M28 76 L46 46 C54 34 72 28 96 28 L162 28 C184 28 198 38 210 50 L234 56 C242 58 246 64 246 72 L246 78 L28 78 Z" fill="#161618"/>
                       <path d="M62 48 L78 34 L152 34 L182 48 Z" fill="#FAF8F3"/>
-                      <line x1="118" y1="34" x2="114" y2="48" stroke="#181818" stroke-width="3"/>
-                      <circle cx="72" cy="78" r="16" fill="#FAF8F3" stroke="#181818" stroke-width="4"/>
+                      <line x1="118" y1="34" x2="114" y2="48" stroke="#161618" stroke-width="3"/>
+                      <circle cx="72" cy="78" r="16" fill="#FAF8F3" stroke="#161618" stroke-width="4"/>
                       <circle cx="72" cy="78" r="6" fill="#EF3B74"/>
-                      <circle cx="196" cy="78" r="16" fill="#FAF8F3" stroke="#181818" stroke-width="4"/>
+                      <circle cx="196" cy="78" r="16" fill="#FAF8F3" stroke="#161618" stroke-width="4"/>
                       <circle cx="196" cy="78" r="6" fill="#EF3B74"/>
                       <rect x="228" y="61" width="12" height="5" rx="2" fill="#F2C12E"/>
                     </svg>
 
-                    <div class="mt-2 bg-ink text-cream px-3 py-2 rounded-lg text-center">
+                    <div class="mt-2 bg-charcoal text-paper px-3 py-2 rounded-lg text-center">
                       <p class="font-display font-bold text-sm leading-snug">
                         "2024 Crown RS Walkthrough — 3 details buyers miss."
                       </p>
@@ -409,29 +705,29 @@
 
               <!-- MODE 2: Brand Drop -->
               <div id="preview-brand" class="hidden w-full max-w-[310px] mx-auto">
-                <div class="bg-white rounded-2xl border-2 border-ink shadow-[5px_5px_0px_#F2C12E] p-4 space-y-3.5">
+                <div class="glass-card !shadow-[5px_5px_0px_#F2C12E] p-4 space-y-3.5">
                   <div class="flex items-center justify-between">
-                    <span class="font-mono text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-bpink text-white border border-ink">CAMPAIGN DROP</span>
+                    <span class="font-mono text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-bpink text-white border border-charcoal">CAMPAIGN DROP</span>
                     <span class="font-mono text-[11px] font-bold text-muted">KALO ROASTERY</span>
                   </div>
 
-                  <div class="rounded-xl bg-byellow border-2 border-ink p-4 space-y-2">
+                  <div class="rounded-xl bg-byellow text-charcoal border-2 border-charcoal p-4 space-y-2">
                     <div class="font-mono text-[10px] font-bold uppercase tracking-wider">DHAKA COLD BREW SERIES</div>
                     <div class="font-display font-bold text-2xl leading-none">BREW LOUD.<br/>POST DAILY.</div>
-                    <div class="pt-2 flex items-center justify-between border-t-2 border-ink/20 font-mono text-[11px] font-bold">
+                    <div class="pt-2 flex items-center justify-between border-t-2 border-charcoal/20 font-mono text-[11px] font-bold">
                       <span>12 REELS / MO</span>
                       <span>2 SHOOT DAYS</span>
                     </div>
                   </div>
 
                   <div class="grid grid-cols-2 gap-2.5">
-                    <div class="p-2.5 rounded-xl bg-cream border-2 border-ink">
+                    <div class="p-2.5 rounded-xl bg-surfaceAlt border-2 border-[var(--border)]">
                       <div class="font-mono text-[10px] text-muted">FORMAT</div>
-                      <div class="font-bold text-xs mt-0.5">9:16 + 4:5 Posters</div>
+                      <div class="font-bold text-xs mt-0.5 text-ink">9:16 + 4:5 Posters</div>
                     </div>
-                    <div class="p-2.5 rounded-xl bg-cream border-2 border-ink">
+                    <div class="p-2.5 rounded-xl bg-surfaceAlt border-2 border-[var(--border)]">
                       <div class="font-mono text-[10px] text-muted">DELIVERY</div>
-                      <div class="font-bold text-xs mt-0.5">Weekly Batch</div>
+                      <div class="font-bold text-xs mt-0.5 text-ink">Weekly Batch</div>
                     </div>
                   </div>
                 </div>
@@ -439,37 +735,37 @@
 
               <!-- MODE 3: Social Grid -->
               <div id="preview-grid" class="hidden w-full max-w-[320px] mx-auto">
-                <div class="bg-white rounded-2xl border-2 border-ink shadow-[5px_5px_0px_#27A5B5] p-4">
+                <div class="glass-card !shadow-[5px_5px_0px_#27A5B5] p-4">
                   <div class="flex items-center justify-between mb-3">
                     <div>
-                      <div class="font-display font-bold text-sm">Weekly Publishing Grid</div>
+                      <div class="font-display font-bold text-sm text-ink">Weekly Publishing Grid</div>
                       <div class="font-mono text-[10px] text-muted">MON – SUN • ZERO FEED GAPS</div>
                     </div>
-                    <span class="w-3 h-3 rounded-full bg-bteal border border-ink"></span>
+                    <span class="w-3 h-3 rounded-full bg-bteal border border-charcoal"></span>
                   </div>
 
                   <div class="grid grid-cols-3 gap-2">
-                    <div class="aspect-square rounded-lg border-2 border-ink bg-bpink text-white p-2 flex flex-col justify-between">
+                    <div class="aspect-square rounded-lg border-2 border-charcoal bg-bpink text-white p-2 flex flex-col justify-between">
                       <span class="font-mono text-[9px] font-bold">MON</span>
                       <span class="font-bold text-[11px] leading-tight">Reel #1<br/>Hook</span>
                     </div>
-                    <div class="aspect-square rounded-lg border-2 border-ink bg-cream text-ink p-2 flex flex-col justify-between">
+                    <div class="aspect-square rounded-lg border-2 border-[var(--border)] bg-surfaceAlt text-ink p-2 flex flex-col justify-between">
                       <span class="font-mono text-[9px] font-bold text-muted">TUE</span>
                       <span class="font-bold text-[11px] leading-tight">Arrival<br/>Poster</span>
                     </div>
-                    <div class="aspect-square rounded-lg border-2 border-ink bg-byellow text-ink p-2 flex flex-col justify-between">
+                    <div class="aspect-square rounded-lg border-2 border-charcoal bg-byellow text-charcoal p-2 flex flex-col justify-between">
                       <span class="font-mono text-[9px] font-bold">WED</span>
                       <span class="font-bold text-[11px] leading-tight">Reel #2<br/>Specs</span>
                     </div>
-                    <div class="aspect-square rounded-lg border-2 border-ink bg-bteal text-white p-2 flex flex-col justify-between">
+                    <div class="aspect-square rounded-lg border-2 border-charcoal bg-bteal text-white p-2 flex flex-col justify-between">
                       <span class="font-mono text-[9px] font-bold">THU</span>
                       <span class="font-bold text-[11px] leading-tight">Reel #3<br/>POV</span>
                     </div>
-                    <div class="aspect-square rounded-lg border-2 border-ink bg-white text-ink p-2 flex flex-col justify-between">
+                    <div class="aspect-square rounded-lg border-2 border-[var(--border)] bg-surface text-ink p-2 flex flex-col justify-between">
                       <span class="font-mono text-[9px] font-bold text-muted">FRI</span>
                       <span class="font-bold text-[11px] leading-tight">Offer<br/>Carousel</span>
                     </div>
-                    <div class="aspect-square rounded-lg border-2 border-ink bg-bpink text-white p-2 flex flex-col justify-between">
+                    <div class="aspect-square rounded-lg border-2 border-charcoal bg-bpink text-white p-2 flex flex-col justify-between">
                       <span class="font-mono text-[9px] font-bold">SAT</span>
                       <span class="font-bold text-[11px] leading-tight">Reel #4<br/>Detail</span>
                     </div>
@@ -485,7 +781,7 @@
     </section>
 
     <!-- ==================== 3. EDITORIAL TICKER BAR ==================== -->
-    <section class="bg-ink text-cream border-y-2 border-ink py-3.5 overflow-hidden" aria-label="Agency Capabilities Ticker">
+    <section class="reveal bg-charcoal/95 backdrop-blur-md text-paper border-y-2 border-[var(--border)] py-3.5 overflow-hidden" aria-label="Agency Capabilities Ticker">
       <div class="marquee-track font-mono text-xs sm:text-sm font-bold tracking-wider uppercase items-center">
         <div class="flex items-center gap-6 px-3">
           <span>SHORT-FORM REELS</span>
@@ -518,9 +814,9 @@
       </div>
     </section>
 
-    <!-- ==================== 4. SERVICES SECTION ==================== -->
-    <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
-      <div class="max-w-2xl mb-12">
+    <!-- ==================== 4. SERVICES GLASS BENTO SECTION ==================== -->
+    <section id="services" class="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+      <div class="max-w-2xl mb-12 reveal">
         <div class="font-mono text-xs font-bold uppercase tracking-widest text-bpink mb-2">WHAT WE ACTUALLY DO</div>
         <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink leading-tight">
           End-to-end production. Zero agency fluff.
@@ -528,100 +824,100 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <article class="brutal-card brutal-card-hover bg-white p-6 flex flex-col justify-between">
-          <div>
+        <article class="reveal glass-card glass-spotlight glass-card-hover p-6 flex flex-col justify-between" style="--stagger: 40ms;">
+          <div class="relative z-10">
             <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-bpink text-white border-2 border-ink">01</span>
-              <span class="h-2 w-12 rounded-full bg-bpink border border-ink"></span>
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-bpink text-white border-2 border-charcoal">01</span>
+              <span class="h-2 w-12 rounded-full bg-bpink border border-charcoal"></span>
             </div>
-            <h3 class="font-display font-bold text-xl mb-2.5">Short-Form Reels &amp; Editing</h3>
+            <h3 class="font-display font-bold text-xl mb-2.5 text-ink">Short-Form Reels &amp; Editing</h3>
             <p class="text-sm text-muted leading-relaxed">
               Hook-driven cuts, kinetic text, sound design, and color grading built for Instagram Reels, TikTok, and YouTube Shorts.
             </p>
           </div>
-          <ul class="mt-5 pt-4 border-t-2 border-cream space-y-1.5 text-xs font-semibold text-ink">
+          <ul class="relative z-10 mt-5 pt-4 border-t border-[var(--glass-border)] space-y-1.5 text-xs font-semibold text-ink">
             <li>• Retention-focused pacing &amp; hooks</li>
             <li>• Licensed audio &amp; clean color treatment</li>
           </ul>
         </article>
 
-        <article class="brutal-card brutal-card-hover bg-white p-6 flex flex-col justify-between">
-          <div>
+        <article class="reveal glass-card glass-spotlight glass-card-hover p-6 flex flex-col justify-between" style="--stagger: 110ms;">
+          <div class="relative z-10">
             <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-byellow text-ink border-2 border-ink">02</span>
-              <span class="h-2 w-12 rounded-full bg-byellow border border-ink"></span>
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-byellow text-charcoal border-2 border-charcoal">02</span>
+              <span class="h-2 w-12 rounded-full bg-byellow border border-charcoal"></span>
             </div>
-            <h3 class="font-display font-bold text-xl mb-2.5">Cinematography &amp; On-Site Shoots</h3>
+            <h3 class="font-display font-bold text-xl mb-2.5 text-ink">Cinematography &amp; On-Site Shoots</h3>
             <p class="text-sm text-muted leading-relaxed">
               Planned camera angles, exterior/interior detailing, and multi-reel capture in a single structured shoot day.
             </p>
           </div>
-          <ul class="mt-5 pt-4 border-t-2 border-cream space-y-1.5 text-xs font-semibold text-ink">
+          <ul class="relative z-10 mt-5 pt-4 border-t border-[var(--glass-border)] space-y-1.5 text-xs font-semibold text-ink">
             <li>• Shot lists prepared before arrival</li>
             <li>• Crisp framing for products &amp; spaces</li>
           </ul>
         </article>
 
-        <article class="brutal-card brutal-card-hover bg-white p-6 flex flex-col justify-between">
-          <div>
+        <article class="reveal glass-card glass-spotlight glass-card-hover p-6 flex flex-col justify-between" style="--stagger: 180ms;">
+          <div class="relative z-10">
             <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-bteal text-white border-2 border-ink">03</span>
-              <span class="h-2 w-12 rounded-full bg-bteal border border-ink"></span>
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-bteal text-white border-2 border-charcoal">03</span>
+              <span class="h-2 w-12 rounded-full bg-bteal border border-charcoal"></span>
             </div>
-            <h3 class="font-display font-bold text-xl mb-2.5">Automotive &amp; Showroom Engine</h3>
+            <h3 class="font-display font-bold text-xl mb-2.5 text-ink">Automotive &amp; Showroom Engine</h3>
             <p class="text-sm text-muted leading-relaxed">
               Built for car showrooms &amp; high-ticket retail: 6–8 reels per vehicle so your feed stays active all week long.
             </p>
           </div>
-          <ul class="mt-5 pt-4 border-t-2 border-cream space-y-1.5 text-xs font-semibold text-ink">
+          <ul class="relative z-10 mt-5 pt-4 border-t border-[var(--glass-border)] space-y-1.5 text-xs font-semibold text-ink">
             <li>• 4–6 vehicles covered every month</li>
             <li>• Spec-accurate walkthroughs &amp; POVs</li>
           </ul>
         </article>
 
-        <article class="brutal-card brutal-card-hover bg-white p-6 flex flex-col justify-between">
-          <div>
+        <article class="reveal glass-card glass-spotlight glass-card-hover p-6 flex flex-col justify-between" style="--stagger: 250ms;">
+          <div class="relative z-10">
             <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-cream text-ink border-2 border-ink">04</span>
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-surfaceAlt text-ink border-2 border-[var(--border)]">04</span>
             </div>
-            <h3 class="font-display font-bold text-xl mb-2.5">Posters &amp; Static Creatives</h3>
+            <h3 class="font-display font-bold text-xl mb-2.5 text-ink">Posters &amp; Static Creatives</h3>
             <p class="text-sm text-muted leading-relaxed">
               Vehicle arrival announcements, offer graphics, specs carousels, and clean brand visuals designed to stop the scroll.
             </p>
           </div>
-          <ul class="mt-5 pt-4 border-t-2 border-cream space-y-1.5 text-xs font-semibold text-ink">
+          <ul class="relative z-10 mt-5 pt-4 border-t border-[var(--glass-border)] space-y-1.5 text-xs font-semibold text-ink">
             <li>• Consistent brand typography &amp; grid</li>
             <li>• Ready for feed, stories &amp; WhatsApp</li>
           </ul>
         </article>
 
-        <article class="brutal-card brutal-card-hover bg-white p-6 flex flex-col justify-between">
-          <div>
+        <article class="reveal glass-card glass-spotlight glass-card-hover p-6 flex flex-col justify-between" style="--stagger: 320ms;">
+          <div class="relative z-10">
             <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-cream text-ink border-2 border-ink">05</span>
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-surfaceAlt text-ink border-2 border-[var(--border)]">05</span>
             </div>
-            <h3 class="font-display font-bold text-xl mb-2.5">Content Planning &amp; Captions</h3>
+            <h3 class="font-display font-bold text-xl mb-2.5 text-ink">Content Planning &amp; Captions</h3>
             <p class="text-sm text-muted leading-relaxed">
               Monthly shooting schedules, spec-accurate captions, and conversion-focused calls to action tailored to your inventory.
             </p>
           </div>
-          <ul class="mt-5 pt-4 border-t-2 border-cream space-y-1.5 text-xs font-semibold text-ink">
+          <ul class="relative z-10 mt-5 pt-4 border-t border-[var(--glass-border)] space-y-1.5 text-xs font-semibold text-ink">
             <li>• Monthly calendar aligned with stock</li>
             <li>• Clear Bangla/English buyer copy</li>
           </ul>
         </article>
 
-        <article class="brutal-card brutal-card-hover bg-white p-6 flex flex-col justify-between">
-          <div>
+        <article class="reveal glass-card glass-spotlight glass-card-hover p-6 flex flex-col justify-between" style="--stagger: 390ms;">
+          <div class="relative z-10">
             <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-cream text-ink border-2 border-ink">06</span>
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-surfaceAlt text-ink border-2 border-[var(--border)]">06</span>
             </div>
-            <h3 class="font-display font-bold text-xl mb-2.5">Account Handling &amp; Scheduling</h3>
+            <h3 class="font-display font-bold text-xl mb-2.5 text-ink">Account Handling &amp; Scheduling</h3>
             <p class="text-sm text-muted leading-relaxed">
               Page organization, peak-time publishing, weekly cadence management, and monthly performance reviews.
             </p>
           </div>
-          <ul class="mt-5 pt-4 border-t-2 border-cream space-y-1.5 text-xs font-semibold text-ink">
+          <ul class="relative z-10 mt-5 pt-4 border-t border-[var(--glass-border)] space-y-1.5 text-xs font-semibold text-ink">
             <li>• Never dump all posts on one day</li>
             <li>• Monthly insights for next cycle</li>
           </ul>
@@ -630,9 +926,9 @@
     </section>
 
     <!-- ==================== 5. FLAGSHIP REELS & PRODUCTION COST CALCULATOR ==================== -->
-    <section id="calculator" class="py-20 sm:py-24 border-y-2 border-ink bg-white/50">
+    <section id="calculator" class="scroll-mt-20 py-20 sm:py-24 border-y-2 border-[var(--border)] bg-surfaceAlt/40 backdrop-blur-sm">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 reveal">
           <div class="max-w-2xl">
             <div class="font-mono text-xs font-bold uppercase tracking-widest text-bteal mb-2">COST ESTIMATOR • BDT (৳)</div>
             <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink leading-tight">
@@ -645,16 +941,16 @@
 
           <div class="flex flex-wrap items-center gap-2">
             <span class="font-mono text-[11px] font-bold uppercase text-muted mr-1">PRESETS:</span>
-            <button onclick="applyPreset('starter')" class="brutal-pill bg-white px-3.5 py-1.5 text-xs font-bold cursor-pointer hover:bg-byellow">
+            <button onclick="playSound('click'); applyPreset('starter')" class="brutal-pill bg-surface text-ink px-3.5 py-1.5 text-xs font-bold cursor-pointer hover:bg-byellow hover:text-charcoal">
               Starter (8 Reels)
             </button>
-            <button onclick="applyPreset('showroom')" class="brutal-pill bg-bpink text-white px-3.5 py-1.5 text-xs font-bold cursor-pointer">
+            <button onclick="playSound('click'); applyPreset('showroom')" class="brutal-pill bg-bpink text-white px-3.5 py-1.5 text-xs font-bold cursor-pointer">
               Showroom Standard (24 Reels)
             </button>
-            <button onclick="applyPreset('brand')" class="brutal-pill bg-white px-3.5 py-1.5 text-xs font-bold cursor-pointer hover:bg-bteal hover:text-white">
+            <button onclick="playSound('click'); applyPreset('brand')" class="brutal-pill bg-surface text-ink px-3.5 py-1.5 text-xs font-bold cursor-pointer hover:bg-bteal hover:text-white">
               Brand Scale (16 Reels)
             </button>
-            <button onclick="applyPreset('reset')" class="px-3 py-1.5 text-xs font-mono font-bold text-muted hover:text-ink underline cursor-pointer">
+            <button onclick="playSound('click'); applyPreset('reset')" class="px-3 py-1.5 text-xs font-mono font-bold text-muted hover:text-ink underline cursor-pointer">
               Reset
             </button>
           </div>
@@ -662,42 +958,42 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-          <!-- Left Column: Controls Card -->
-          <div class="lg:col-span-7 brutal-card bg-white p-6 sm:p-8 space-y-8">
-            <div>
-              <label class="block font-display font-bold text-lg mb-3">1. Industry / Shoot Focus</label>
+          <!-- Left Column: Glass Controls Card -->
+          <div class="lg:col-span-7 reveal glass-card glass-spotlight p-6 sm:p-8 space-y-8" style="--stagger: 80ms;">
+            <div class="relative z-10">
+              <label class="block font-display font-bold text-lg mb-3 text-ink">1. Industry / Shoot Focus</label>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="industryGroup">
-                <button type="button" onclick="setIndustry('automotive')" data-ind="automotive" class="ind-btn brutal-pill py-2.5 px-3 text-xs font-bold text-center cursor-pointer bg-ink text-cream">
+                <button type="button" onclick="playSound('click'); setIndustry('automotive')" data-ind="automotive" class="ind-btn brutal-pill py-2.5 px-3 text-xs font-bold text-center cursor-pointer bg-ink text-cream">
                   Automotive / Showroom
                 </button>
-                <button type="button" onclick="setIndustry('brand')" data-ind="brand" class="ind-btn brutal-pill py-2.5 px-3 text-xs font-bold text-center cursor-pointer bg-white text-ink">
+                <button type="button" onclick="playSound('click'); setIndustry('brand')" data-ind="brand" class="ind-btn brutal-pill py-2.5 px-3 text-xs font-bold text-center cursor-pointer bg-surface text-ink">
                   Brand &amp; E-Com
                 </button>
-                <button type="button" onclick="setIndustry('cafe')" data-ind="cafe" class="ind-btn brutal-pill py-2.5 px-3 text-xs font-bold text-center cursor-pointer bg-white text-ink">
+                <button type="button" onclick="playSound('click'); setIndustry('cafe')" data-ind="cafe" class="ind-btn brutal-pill py-2.5 px-3 text-xs font-bold text-center cursor-pointer bg-surface text-ink">
                   Cafe &amp; Lifestyle
                 </button>
-                <button type="button" onclick="setIndustry('founder')" data-ind="founder" class="ind-btn brutal-pill py-2.5 px-3 text-xs font-bold text-center cursor-pointer bg-white text-ink">
+                <button type="button" onclick="playSound('click'); setIndustry('founder')" data-ind="founder" class="ind-btn brutal-pill py-2.5 px-3 text-xs font-bold text-center cursor-pointer bg-surface text-ink">
                   Founder / Personal
                 </button>
               </div>
-              <p id="industryTip" class="mt-3 text-xs font-medium text-muted bg-cream border border-ink/20 rounded-xl px-3.5 py-2.5">
+              <p id="industryTip" class="mt-3 text-xs font-medium text-muted bg-surfaceAlt border border-[var(--glass-border)] rounded-xl px-3.5 py-2.5">
                 Tip: Automotive shoots yield 6–8 reels per vehicle—ideal for keeping showroom inventory fresh all week.
               </p>
             </div>
 
-            <div class="space-y-3">
+            <div class="relative z-10 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <label for="reelsSlider" class="font-display font-bold text-lg">2. Short-Form Reels / Month</label>
-                  <span id="weeklyCadencePill" class="ml-2 inline-block font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-byellow border border-ink">~4 reels/week</span>
+                  <label for="reelsSlider" class="font-display font-bold text-lg text-ink">2. Short-Form Reels / Month</label>
+                  <span id="weeklyCadencePill" class="ml-2 inline-block font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-byellow text-charcoal border border-charcoal">~4 reels/week</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <button type="button" onclick="stepValue('reels', -2)" class="w-9 h-9 rounded-lg border-2 border-ink bg-cream font-mono font-bold text-lg flex items-center justify-center hover:bg-byellow cursor-pointer">-</button>
-                  <span id="reelsVal" class="font-mono font-bold text-xl w-10 text-center tabular-nums">16</span>
-                  <button type="button" onclick="stepValue('reels', 2)" class="w-9 h-9 rounded-lg border-2 border-ink bg-cream font-mono font-bold text-lg flex items-center justify-center hover:bg-byellow cursor-pointer">+</button>
+                  <button type="button" onclick="stepValue('reels', -2)" class="w-9 h-9 rounded-lg border-2 border-[var(--border)] bg-surfaceAlt text-ink font-mono font-bold text-lg flex items-center justify-center hover:bg-byellow hover:text-charcoal cursor-pointer">-</button>
+                  <span id="reelsVal" class="font-mono font-bold text-xl w-10 text-center tabular-nums text-ink">16</span>
+                  <button type="button" onclick="stepValue('reels', 2)" class="w-9 h-9 rounded-lg border-2 border-[var(--border)] bg-surfaceAlt text-ink font-mono font-bold text-lg flex items-center justify-center hover:bg-byellow hover:text-charcoal cursor-pointer">+</button>
                 </div>
               </div>
-              <input id="reelsSlider" type="range" min="4" max="36" step="2" value="16" class="betar-slider" oninput="updateCalculator()" />
+              <input id="reelsSlider" type="range" min="4" max="36" step="2" value="16" class="betar-slider" oninput="playSound('tick'); updateCalculator()" />
               <div class="flex justify-between font-mono text-[11px] text-muted">
                 <span>4 Reels</span>
                 <span>20+ Reels (10% Multi-Reel Savings)</span>
@@ -705,19 +1001,19 @@
               </div>
             </div>
 
-            <div class="space-y-3">
+            <div class="relative z-10 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <label for="shootsSlider" class="font-display font-bold text-lg">3. On-Location Shoot Days / Month</label>
+                  <label for="shootsSlider" class="font-display font-bold text-lg text-ink">3. On-Location Shoot Days / Month</label>
                   <p id="shootNote" class="text-xs text-muted mt-0.5">Covers approx. 4–5 vehicles or product sets</p>
                 </div>
                 <div class="flex items-center gap-2">
-                  <button type="button" onclick="stepValue('shoots', -1)" class="w-9 h-9 rounded-lg border-2 border-ink bg-cream font-mono font-bold text-lg flex items-center justify-center hover:bg-byellow cursor-pointer">-</button>
-                  <span id="shootsVal" class="font-mono font-bold text-xl w-10 text-center tabular-nums">4</span>
-                  <button type="button" onclick="stepValue('shoots', 1)" class="w-9 h-9 rounded-lg border-2 border-ink bg-cream font-mono font-bold text-lg flex items-center justify-center hover:bg-byellow cursor-pointer">+</button>
+                  <button type="button" onclick="stepValue('shoots', -1)" class="w-9 h-9 rounded-lg border-2 border-[var(--border)] bg-surfaceAlt text-ink font-mono font-bold text-lg flex items-center justify-center hover:bg-byellow hover:text-charcoal cursor-pointer">-</button>
+                  <span id="shootsVal" class="font-mono font-bold text-xl w-10 text-center tabular-nums text-ink">4</span>
+                  <button type="button" onclick="stepValue('shoots', 1)" class="w-9 h-9 rounded-lg border-2 border-[var(--border)] bg-surfaceAlt text-ink font-mono font-bold text-lg flex items-center justify-center hover:bg-byellow hover:text-charcoal cursor-pointer">+</button>
                 </div>
               </div>
-              <input id="shootsSlider" type="range" min="1" max="8" step="1" value="4" class="betar-slider slider-yellow" oninput="updateCalculator()" />
+              <input id="shootsSlider" type="range" min="1" max="8" step="1" value="4" class="betar-slider slider-yellow" oninput="playSound('tick'); updateCalculator()" />
               <div class="flex justify-between font-mono text-[11px] text-muted">
                 <span>1 Day</span>
                 <span>4 Days</span>
@@ -725,16 +1021,16 @@
               </div>
             </div>
 
-            <div class="space-y-3">
+            <div class="relative z-10 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <label for="postersSlider" class="font-display font-bold text-lg">4. Posters &amp; Static Graphics / Month</label>
+                <label for="postersSlider" class="font-display font-bold text-lg text-ink">4. Posters &amp; Static Graphics / Month</label>
                 <div class="flex items-center gap-2">
-                  <button type="button" onclick="stepValue('posters', -2)" class="w-9 h-9 rounded-lg border-2 border-ink bg-cream font-mono font-bold text-lg flex items-center justify-center hover:bg-byellow cursor-pointer">-</button>
-                  <span id="postersVal" class="font-mono font-bold text-xl w-10 text-center tabular-nums">8</span>
-                  <button type="button" onclick="stepValue('posters', 2)" class="w-9 h-9 rounded-lg border-2 border-ink bg-cream font-mono font-bold text-lg flex items-center justify-center hover:bg-byellow cursor-pointer">+</button>
+                  <button type="button" onclick="stepValue('posters', -2)" class="w-9 h-9 rounded-lg border-2 border-[var(--border)] bg-surfaceAlt text-ink font-mono font-bold text-lg flex items-center justify-center hover:bg-byellow hover:text-charcoal cursor-pointer">-</button>
+                  <span id="postersVal" class="font-mono font-bold text-xl w-10 text-center tabular-nums text-ink">8</span>
+                  <button type="button" onclick="stepValue('posters', 2)" class="w-9 h-9 rounded-lg border-2 border-[var(--border)] bg-surfaceAlt text-ink font-mono font-bold text-lg flex items-center justify-center hover:bg-byellow hover:text-charcoal cursor-pointer">+</button>
                 </div>
               </div>
-              <input id="postersSlider" type="range" min="0" max="24" step="2" value="8" class="betar-slider slider-teal" oninput="updateCalculator()" />
+              <input id="postersSlider" type="range" min="0" max="24" step="2" value="8" class="betar-slider slider-teal" oninput="playSound('tick'); updateCalculator()" />
               <div class="flex justify-between font-mono text-[11px] text-muted">
                 <span>0 Posters</span>
                 <span>12 Posters</span>
@@ -742,61 +1038,61 @@
               </div>
             </div>
 
-            <div>
-              <label class="block font-display font-bold text-lg mb-3">5. Optional Add-Ons</label>
+            <div class="relative z-10">
+              <label class="block font-display font-bold text-lg mb-3 text-ink">5. Optional Add-Ons</label>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="addonsGrid">
-                <button type="button" onclick="toggleAddon('social')" id="addon-social" class="addon-card text-left p-3.5 rounded-xl border-2 border-ink bg-white hover:bg-cream transition-colors cursor-pointer flex items-start justify-between gap-2">
+                <button type="button" onclick="toggleAddon('social')" id="addon-social" class="addon-card text-left p-3.5 rounded-xl border-2 border-[var(--border)] bg-surface text-ink hover:bg-surfaceAlt transition-colors cursor-pointer flex items-start justify-between gap-2">
                   <div>
                     <div class="font-bold text-sm">Social Media Handling</div>
-                    <div class="text-[11px] text-muted">Scheduling &amp; page management</div>
+                    <div class="text-[11px] opacity-75">Scheduling &amp; page management</div>
                   </div>
-                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-cream border border-ink shrink-0">+৳6,000</span>
+                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-surfaceAlt text-ink border border-[var(--border)] shrink-0">+৳6,000</span>
                 </button>
 
-                <button type="button" onclick="toggleAddon('color')" id="addon-color" class="addon-card text-left p-3.5 rounded-xl border-2 border-ink bg-white hover:bg-cream transition-colors cursor-pointer flex items-start justify-between gap-2">
+                <button type="button" onclick="toggleAddon('color')" id="addon-color" class="addon-card text-left p-3.5 rounded-xl border-2 border-[var(--border)] bg-surface text-ink hover:bg-surfaceAlt transition-colors cursor-pointer flex items-start justify-between gap-2">
                   <div>
                     <div class="font-bold text-sm">Pro Color &amp; Sound Design</div>
-                    <div class="text-[11px] text-muted">Cinema grade + SFX mix</div>
+                    <div class="text-[11px] opacity-75">Cinema grade + SFX mix</div>
                   </div>
-                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-cream border border-ink shrink-0">+৳4,000</span>
+                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-surfaceAlt text-ink border border-[var(--border)] shrink-0">+৳4,000</span>
                 </button>
 
-                <button type="button" onclick="toggleAddon('captions')" id="addon-captions" class="addon-card text-left p-3.5 rounded-xl border-2 border-ink bg-white hover:bg-cream transition-colors cursor-pointer flex items-start justify-between gap-2">
+                <button type="button" onclick="toggleAddon('captions')" id="addon-captions" class="addon-card text-left p-3.5 rounded-xl border-2 border-[var(--border)] bg-surface text-ink hover:bg-surfaceAlt transition-colors cursor-pointer flex items-start justify-between gap-2">
                   <div>
                     <div class="font-bold text-sm">Caption &amp; Scriptwriting Pack</div>
-                    <div class="text-[11px] text-muted">Hooks + spec-accurate copy</div>
+                    <div class="text-[11px] opacity-75">Hooks + spec-accurate copy</div>
                   </div>
-                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-cream border border-ink shrink-0">+৳3,000</span>
+                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-surfaceAlt text-ink border border-[var(--border)] shrink-0">+৳3,000</span>
                 </button>
 
-                <button type="button" onclick="toggleAddon('rush')" id="addon-rush" class="addon-card text-left p-3.5 rounded-xl border-2 border-ink bg-white hover:bg-cream transition-colors cursor-pointer flex items-start justify-between gap-2">
+                <button type="button" onclick="toggleAddon('rush')" id="addon-rush" class="addon-card text-left p-3.5 rounded-xl border-2 border-[var(--border)] bg-surface text-ink hover:bg-surfaceAlt transition-colors cursor-pointer flex items-start justify-between gap-2">
                   <div>
                     <div class="font-bold text-sm">48-Hour Rush Turnaround</div>
-                    <div class="text-[11px] text-muted">Priority edit queue</div>
+                    <div class="text-[11px] opacity-75">Priority edit queue</div>
                   </div>
-                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-cream border border-ink shrink-0">+৳5,000</span>
+                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-surfaceAlt text-ink border border-[var(--border)] shrink-0">+৳5,000</span>
                 </button>
 
-                <button type="button" onclick="toggleAddon('ads')" id="addon-ads" class="addon-card sm:col-span-2 text-left p-3.5 rounded-xl border-2 border-ink bg-white hover:bg-cream transition-colors cursor-pointer flex items-start justify-between gap-2">
+                <button type="button" onclick="toggleAddon('ads')" id="addon-ads" class="addon-card sm:col-span-2 text-left p-3.5 rounded-xl border-2 border-[var(--border)] bg-surface text-ink hover:bg-surfaceAlt transition-colors cursor-pointer flex items-start justify-between gap-2">
                   <div>
                     <div class="font-bold text-sm">Paid Ad Campaign Setup</div>
-                    <div class="text-[11px] text-muted">Meta ad structure &amp; creative testing (ad spend excluded)</div>
+                    <div class="text-[11px] opacity-75">Meta ad structure &amp; creative testing (ad spend excluded)</div>
                   </div>
-                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-cream border border-ink shrink-0">+৳7,500</span>
+                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-surfaceAlt text-ink border border-[var(--border)] shrink-0">+৳7,500</span>
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Right Column: Sticky Live Quote Receipt Card -->
-          <div class="lg:col-span-5 lg:sticky lg:top-24">
-            <div class="brutal-card bg-white overflow-hidden">
-              <div class="bg-bpink text-white px-6 py-4 border-b-2 border-ink flex items-center justify-between gap-2">
+          <!-- Right Column: Sticky Glass Live Quote Receipt Card -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24 reveal" style="--stagger: 180ms;">
+            <div class="glass-card glass-spotlight overflow-hidden">
+              <div class="bg-bpink text-white px-6 py-4 border-b-2 border-[var(--border)] flex items-center justify-between gap-2 relative z-10">
                 <span class="font-mono text-xs font-bold uppercase tracking-wider">LIVE MONTHLY ESTIMATE</span>
-                <span id="receiptIndustryTag" class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-ink text-cream">Automotive</span>
+                <span id="receiptIndustryTag" class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-charcoal text-paper">Automotive</span>
               </div>
 
-              <div class="p-6 space-y-5">
+              <div class="p-6 space-y-5 relative z-10">
                 <div>
                   <div class="flex items-baseline gap-2">
                     <span id="totalCostDisplay" class="font-display font-bold text-4xl sm:text-5xl tabular-nums text-ink">৳36,000</span>
@@ -804,18 +1100,18 @@
                   </div>
 
                   <div class="mt-3 flex flex-wrap items-center gap-2">
-                    <span id="perReelBadge" class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-byellow border-2 border-ink text-ink tabular-nums">
+                    <span id="perReelBadge" class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-byellow border-2 border-charcoal text-charcoal tabular-nums">
                       ~৳2,250 / reel effective
                     </span>
-                    <span id="discountBadge" class="hidden font-mono text-xs font-bold px-3 py-1 rounded-full bg-bteal border-2 border-ink text-white">
+                    <span id="discountBadge" class="hidden font-mono text-xs font-bold px-3 py-1 rounded-full bg-bteal border-2 border-charcoal text-white">
                       10% Multi-Reel Savings Applied
                     </span>
                   </div>
                 </div>
 
-                <div class="border-t-2 border-dashed border-ink/30 pt-4 space-y-2.5 text-sm" id="receiptLineItems"></div>
+                <div class="border-t-2 border-dashed border-[var(--border)] pt-4 space-y-2.5 text-sm" id="receiptLineItems"></div>
 
-                <div class="bg-cream border-2 border-ink rounded-xl p-3.5 text-xs font-semibold text-ink space-y-1">
+                <div class="bg-surfaceAlt border-2 border-[var(--border)] rounded-xl p-3.5 text-xs font-semibold text-ink space-y-1">
                   <div class="font-mono text-[10px] uppercase text-muted mb-1">INCLUDED IN EVERY RETAINER</div>
                   <div>✓ 1 Revision Round / Deliverable</div>
                   <div>✓ Weekly Publishing Cadence</div>
@@ -823,14 +1119,14 @@
                 </div>
 
                 <div class="space-y-3 pt-1">
-                  <button type="button" onclick="openBriefModal(true)" class="w-full brutal-btn bg-ink text-cream font-bold py-3.5 px-5 rounded-xl text-sm cursor-pointer">
+                  <button type="button" onclick="playSound('click'); openBriefModal(true)" class="w-full brutal-btn brutal-accent-edge bg-ink text-cream font-bold py-3.5 px-5 rounded-xl text-sm cursor-pointer">
                     Lock This Quote &amp; Book Call →
                   </button>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <button type="button" id="copyQuoteBtn" onclick="copyQuoteToClipboard()" class="w-full brutal-btn bg-white text-ink font-bold py-3 px-4 rounded-xl text-xs sm:text-sm cursor-pointer flex items-center justify-center gap-1.5 hover:bg-byellow">
+                    <button type="button" id="copyQuoteBtn" onclick="copyQuoteToClipboard()" class="w-full brutal-btn bg-surface text-ink font-bold py-3 px-4 rounded-xl text-xs sm:text-sm cursor-pointer flex items-center justify-center gap-1.5 hover:bg-byellow hover:text-charcoal">
                       <span>Copy Quote</span>
                     </button>
-                    <button type="button" onclick="sendQuoteOnWhatsApp()" class="w-full brutal-btn bg-bteal text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm cursor-pointer flex items-center justify-center gap-1.5 hover:bg-ink">
+                    <button type="button" onclick="playSound('click'); sendQuoteOnWhatsApp()" class="w-full brutal-btn bg-bteal text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm cursor-pointer flex items-center justify-center gap-1.5 hover:bg-charcoal">
                       <span>Send on WhatsApp ↗</span>
                     </button>
                   </div>
@@ -844,112 +1140,112 @@
     </section>
 
     <!-- ==================== 6. SELECTED WORK & FORMATS ==================== -->
-    <section id="work" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+    <section id="work" class="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
         <div>
           <div class="font-mono text-xs font-bold uppercase tracking-widest text-bpink mb-2">SELECTED WORK &amp; FORMATS</div>
           <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink">Built for feeds that sell.</h2>
         </div>
 
         <div class="flex flex-wrap gap-2" id="workFilters">
-          <button onclick="filterWork('all')" data-filter="all" class="work-filter brutal-pill px-4 py-1.5 text-xs font-bold bg-ink text-cream cursor-pointer">All</button>
-          <button onclick="filterWork('automotive')" data-filter="automotive" class="work-filter brutal-pill px-4 py-1.5 text-xs font-bold bg-white text-ink cursor-pointer">Automotive</button>
-          <button onclick="filterWork('lifestyle')" data-filter="lifestyle" class="work-filter brutal-pill px-4 py-1.5 text-xs font-bold bg-white text-ink cursor-pointer">Lifestyle</button>
-          <button onclick="filterWork('design')" data-filter="design" class="work-filter brutal-pill px-4 py-1.5 text-xs font-bold bg-white text-ink cursor-pointer">Design</button>
+          <button onclick="playSound('click'); filterWork('all')" data-filter="all" class="work-filter brutal-pill px-4 py-1.5 text-xs font-bold bg-ink text-cream cursor-pointer">All</button>
+          <button onclick="playSound('click'); filterWork('automotive')" data-filter="automotive" class="work-filter brutal-pill px-4 py-1.5 text-xs font-bold bg-surface text-ink cursor-pointer">Automotive</button>
+          <button onclick="playSound('click'); filterWork('lifestyle')" data-filter="lifestyle" class="work-filter brutal-pill px-4 py-1.5 text-xs font-bold bg-surface text-ink cursor-pointer">Lifestyle</button>
+          <button onclick="playSound('click'); filterWork('design')" data-filter="design" class="work-filter brutal-pill px-4 py-1.5 text-xs font-bold bg-surface text-ink cursor-pointer">Design</button>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="workGrid">
-        <article data-category="automotive" class="work-card brutal-card brutal-card-hover bg-white overflow-hidden flex flex-col">
-          <div class="bg-bpink text-white p-6 border-b-2 border-ink flex items-end justify-between min-h-[160px] relative">
+        <article data-category="automotive" class="work-card reveal glass-card glass-spotlight glass-card-hover overflow-hidden flex flex-col" style="--stagger: 50ms;">
+          <div class="bg-bpink/95 text-white p-6 border-b-2 border-[var(--border)] flex items-end justify-between min-h-[160px] relative z-10">
             <div>
-              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-ink text-cream">AUTOMOTIVE</span>
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-charcoal text-paper">AUTOMOTIVE</span>
               <h3 class="font-display font-bold text-3xl mt-3">Dhaka Car House</h3>
             </div>
             <div class="font-mono text-4xl font-bold opacity-25 select-none">01</div>
           </div>
-          <div class="p-6 flex-1 flex flex-col justify-between">
+          <div class="p-6 flex-1 flex flex-col justify-between relative z-10">
             <div>
               <p class="font-bold text-base text-ink">Monthly Showroom Reel Engine</p>
               <p class="text-sm text-muted mt-1.5">Consistent weekly inventory walkthroughs, detail cuts, and full page management so buyers see fresh stock every week.</p>
-              <div class="mt-4 font-mono text-xs font-bold text-ink bg-cream border border-ink rounded-lg px-3 py-2">
+              <div class="mt-4 font-mono text-xs font-bold text-ink bg-surfaceAlt border border-[var(--border)] rounded-lg px-3 py-2">
                 4–6 Vehicles/mo • 6–8 Reels/car • Full Page Handling
               </div>
             </div>
             <div class="mt-5">
-              <button onclick="openCaseModal('dhakaCarHouse')" class="font-mono text-xs font-bold uppercase text-ink hover:text-bpink underline underline-offset-4 cursor-pointer">
+              <button onclick="playSound('click'); openCaseModal('dhakaCarHouse')" class="font-mono text-xs font-bold uppercase text-ink hover:text-bpink underline underline-offset-4 cursor-pointer">
                 View Breakdown →
               </button>
             </div>
           </div>
         </article>
 
-        <article data-category="lifestyle" class="work-card brutal-card brutal-card-hover bg-white overflow-hidden flex flex-col">
-          <div class="bg-byellow text-ink p-6 border-b-2 border-ink flex items-end justify-between min-h-[160px]">
+        <article data-category="lifestyle" class="work-card reveal glass-card glass-spotlight glass-card-hover overflow-hidden flex flex-col" style="--stagger: 140ms;">
+          <div class="bg-byellow/95 text-charcoal p-6 border-b-2 border-[var(--border)] flex items-end justify-between min-h-[160px] relative z-10">
             <div>
-              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-ink text-cream">LIFESTYLE</span>
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-charcoal text-paper">LIFESTYLE</span>
               <h3 class="font-display font-bold text-3xl mt-3">Kalo Roastery</h3>
             </div>
             <div class="font-mono text-4xl font-bold opacity-20 select-none">02</div>
           </div>
-          <div class="p-6 flex-1 flex flex-col justify-between">
+          <div class="p-6 flex-1 flex flex-col justify-between relative z-10">
             <div>
               <p class="font-bold text-base text-ink">Launch Reels &amp; Story System</p>
               <p class="text-sm text-muted mt-1.5">Fast-cut beverage cinematography, ambience reels, and drop-day story graphics built for Dhanmondi &amp; Banani footfall.</p>
-              <div class="mt-4 font-mono text-xs font-bold text-ink bg-cream border border-ink rounded-lg px-3 py-2">
+              <div class="mt-4 font-mono text-xs font-bold text-ink bg-surfaceAlt border border-[var(--border)] rounded-lg px-3 py-2">
                 12 Reels/mo • 2 Shoot Days • Cafe Visuals
               </div>
             </div>
             <div class="mt-5">
-              <button onclick="openCaseModal('kaloRoastery')" class="font-mono text-xs font-bold uppercase text-ink hover:text-bpink underline underline-offset-4 cursor-pointer">
+              <button onclick="playSound('click'); openCaseModal('kaloRoastery')" class="font-mono text-xs font-bold uppercase text-ink hover:text-bpink underline underline-offset-4 cursor-pointer">
                 View Breakdown →
               </button>
             </div>
           </div>
         </article>
 
-        <article data-category="automotive" class="work-card brutal-card brutal-card-hover bg-white overflow-hidden flex flex-col">
-          <div class="bg-bteal text-white p-6 border-b-2 border-ink flex items-end justify-between min-h-[160px]">
+        <article data-category="automotive" class="work-card reveal glass-card glass-spotlight glass-card-hover overflow-hidden flex flex-col" style="--stagger: 230ms;">
+          <div class="bg-bteal/95 text-white p-6 border-b-2 border-[var(--border)] flex items-end justify-between min-h-[160px] relative z-10">
             <div>
-              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-ink text-cream">AUTOMOTIVE</span>
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-charcoal text-paper">AUTOMOTIVE</span>
               <h3 class="font-display font-bold text-3xl mt-3">Apex Motors BD</h3>
             </div>
             <div class="font-mono text-4xl font-bold opacity-25 select-none">03</div>
           </div>
-          <div class="p-6 flex-1 flex flex-col justify-between">
+          <div class="p-6 flex-1 flex flex-col justify-between relative z-10">
             <div>
               <p class="font-bold text-base text-ink">Arrival Posters &amp; Spec Reels</p>
               <p class="text-sm text-muted mt-1.5">High-contrast arrival posters paired with 30-second spec breakdowns to answer buyer questions before they DM.</p>
-              <div class="mt-4 font-mono text-xs font-bold text-ink bg-cream border border-ink rounded-lg px-3 py-2">
+              <div class="mt-4 font-mono text-xs font-bold text-ink bg-surfaceAlt border border-[var(--border)] rounded-lg px-3 py-2">
                 16 Reels/mo • 12 Arrival Posters • Weekly Calendar
               </div>
             </div>
             <div class="mt-5">
-              <button onclick="openCaseModal('apexMotors')" class="font-mono text-xs font-bold uppercase text-ink hover:text-bpink underline underline-offset-4 cursor-pointer">
+              <button onclick="playSound('click'); openCaseModal('apexMotors')" class="font-mono text-xs font-bold uppercase text-ink hover:text-bpink underline underline-offset-4 cursor-pointer">
                 View Breakdown →
               </button>
             </div>
           </div>
         </article>
 
-        <article data-category="design" class="work-card brutal-card brutal-card-hover bg-white overflow-hidden flex flex-col">
-          <div class="bg-ink text-cream p-6 border-b-2 border-ink flex items-end justify-between min-h-[160px]">
+        <article data-category="design" class="work-card reveal glass-card glass-spotlight glass-card-hover overflow-hidden flex flex-col" style="--stagger: 320ms;">
+          <div class="bg-charcoal text-paper p-6 border-b-2 border-[var(--border)] flex items-end justify-between min-h-[160px] relative z-10">
             <div>
-              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-byellow text-ink">DESIGN</span>
+              <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-byellow text-charcoal">DESIGN</span>
               <h3 class="font-display font-bold text-3xl mt-3">Studio Bare</h3>
             </div>
             <div class="font-mono text-4xl font-bold opacity-25 select-none">04</div>
           </div>
-          <div class="p-6 flex-1 flex flex-col justify-between">
+          <div class="p-6 flex-1 flex flex-col justify-between relative z-10">
             <div>
               <p class="font-bold text-base text-ink">Brand Refresh &amp; Carousel System</p>
               <p class="text-sm text-muted mt-1.5">Editorial static templates, reusable reels typography kits, and a structured caption playbook for an apparel label.</p>
-              <div class="mt-4 font-mono text-xs font-bold text-ink bg-cream border border-ink rounded-lg px-3 py-2">
+              <div class="mt-4 font-mono text-xs font-bold text-ink bg-surfaceAlt border border-[var(--border)] rounded-lg px-3 py-2">
                 20 Static Assets • Reels Templates • Caption Playbook
               </div>
             </div>
             <div class="mt-5">
-              <button onclick="openCaseModal('studioBare')" class="font-mono text-xs font-bold uppercase text-ink hover:text-bpink underline underline-offset-4 cursor-pointer">
+              <button onclick="playSound('click'); openCaseModal('studioBare')" class="font-mono text-xs font-bold uppercase text-ink hover:text-bpink underline underline-offset-4 cursor-pointer">
                 View Breakdown →
               </button>
             </div>
@@ -959,67 +1255,67 @@
     </section>
 
     <!-- ==================== 7. HOW WE WORK (6-STEP PROCESS) ==================== -->
-    <section id="process" class="py-20 sm:py-24 border-y-2 border-ink bg-cream">
+    <section id="process" class="scroll-mt-20 py-20 sm:py-24 border-y-2 border-[var(--border)] bg-surfaceAlt/40 backdrop-blur-sm">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-12">
+        <div class="max-w-2xl mb-12 reveal">
           <div class="font-mono text-xs font-bold uppercase tracking-widest text-bteal mb-2">HOW WE WORK</div>
           <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink">Six steps. No chaos.</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="brutal-card bg-white p-6 relative">
-            <span class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-bpink text-white border-2 border-ink mb-4">STEP 01</span>
-            <h3 class="font-display font-bold text-xl mb-2">Monthly Planning</h3>
-            <p class="text-sm text-muted">Confirm priorities, inventory/vehicles, hooks, and exact shoot dates before the month kicks off.</p>
+          <div class="reveal glass-card glass-spotlight glass-card-hover p-6" style="--stagger: 40ms;">
+            <span class="relative z-10 inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-bpink text-white border-2 border-charcoal mb-4">STEP 01</span>
+            <h3 class="relative z-10 font-display font-bold text-xl mb-2 text-ink">Monthly Planning</h3>
+            <p class="relative z-10 text-sm text-muted">Confirm priorities, inventory/vehicles, hooks, and exact shoot dates before the month kicks off.</p>
           </div>
 
-          <div class="brutal-card bg-white p-6 relative">
-            <span class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-byellow text-ink border-2 border-ink mb-4">STEP 02</span>
-            <h3 class="font-display font-bold text-xl mb-2">Production Shoot</h3>
-            <p class="text-sm text-muted">On-location filming capturing multiple angles, details, and reel variations in each session.</p>
+          <div class="reveal glass-card glass-spotlight glass-card-hover p-6" style="--stagger: 110ms;">
+            <span class="relative z-10 inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-byellow text-charcoal border-2 border-charcoal mb-4">STEP 02</span>
+            <h3 class="relative z-10 font-display font-bold text-xl mb-2 text-ink">Production Shoot</h3>
+            <p class="relative z-10 text-sm text-muted">On-location filming capturing multiple angles, details, and reel variations in each session.</p>
           </div>
 
-          <div class="brutal-card bg-white p-6 relative">
-            <span class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-bteal text-white border-2 border-ink mb-4">STEP 03</span>
-            <h3 class="font-display font-bold text-xl mb-2">Post-Production</h3>
-            <p class="text-sm text-muted">Editing, pacing, color correction, audio treatment, captions, and matching posters.</p>
+          <div class="reveal glass-card glass-spotlight glass-card-hover p-6" style="--stagger: 180ms;">
+            <span class="relative z-10 inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-bteal text-white border-2 border-charcoal mb-4">STEP 03</span>
+            <h3 class="relative z-10 font-display font-bold text-xl mb-2 text-ink">Post-Production</h3>
+            <p class="relative z-10 text-sm text-muted">Editing, pacing, color correction, audio treatment, captions, and matching posters.</p>
           </div>
 
-          <div class="brutal-card bg-white p-6 relative">
-            <span class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-bpink text-white border-2 border-ink mb-4">STEP 04</span>
-            <h3 class="font-display font-bold text-xl mb-2">Client Review</h3>
-            <p class="text-sm text-muted">You verify prices, specs, offers, and details before anything goes live on your page.</p>
+          <div class="reveal glass-card glass-spotlight glass-card-hover p-6" style="--stagger: 250ms;">
+            <span class="relative z-10 inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-bpink text-white border-2 border-charcoal mb-4">STEP 04</span>
+            <h3 class="relative z-10 font-display font-bold text-xl mb-2 text-ink">Client Review</h3>
+            <p class="relative z-10 text-sm text-muted">You verify prices, specs, offers, and details before anything goes live on your page.</p>
           </div>
 
-          <div class="brutal-card bg-white p-6 relative">
-            <span class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-byellow text-ink border-2 border-ink mb-4">STEP 05</span>
-            <h3 class="font-display font-bold text-xl mb-2">Weekly Publishing</h3>
-            <p class="text-sm text-muted">Content rolls out consistently across the week—never dumped all at once.</p>
+          <div class="reveal glass-card glass-spotlight glass-card-hover p-6" style="--stagger: 320ms;">
+            <span class="relative z-10 inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-byellow text-charcoal border-2 border-charcoal mb-4">STEP 05</span>
+            <h3 class="relative z-10 font-display font-bold text-xl mb-2 text-ink">Weekly Publishing</h3>
+            <p class="relative z-10 text-sm text-muted">Content rolls out consistently across the week—never dumped all at once.</p>
           </div>
 
-          <div class="brutal-card bg-white p-6 relative">
-            <span class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-bteal text-white border-2 border-ink mb-4">STEP 06</span>
-            <h3 class="font-display font-bold text-xl mb-2">Reporting &amp; Next Cycle</h3>
-            <p class="text-sm text-muted">We review reach, retention, and buyer feedback to sharpen next month's shoots.</p>
+          <div class="reveal glass-card glass-spotlight glass-card-hover p-6" style="--stagger: 390ms;">
+            <span class="relative z-10 inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-bteal text-white border-2 border-charcoal mb-4">STEP 06</span>
+            <h3 class="relative z-10 font-display font-bold text-xl mb-2 text-ink">Reporting &amp; Next Cycle</h3>
+            <p class="relative z-10 text-sm text-muted">We review reach, retention, and buyer feedback to sharpen next month's shoots.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ==================== 8. TRANSPARENT PACKAGES ==================== -->
-    <section id="pricing" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
-      <div class="max-w-2xl mb-12">
+    <section id="pricing" class="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+      <div class="max-w-2xl mb-12 reveal">
         <div class="font-mono text-xs font-bold uppercase tracking-widest text-bpink mb-2">READY-MADE RETAINERS</div>
         <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink">Transparent monthly plans.</h2>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-        <div class="brutal-card bg-white p-7 flex flex-col justify-between">
-          <div>
+        <div class="reveal glass-card glass-spotlight glass-card-hover p-7 flex flex-col justify-between" style="--stagger: 50ms;">
+          <div class="relative z-10">
             <div class="font-mono text-xs font-bold uppercase text-muted">STARTER DROP</div>
-            <div class="font-display font-bold text-4xl mt-2 tabular-nums">৳22,000<span class="text-base font-mono text-muted">/mo</span></div>
+            <div class="font-display font-bold text-4xl mt-2 tabular-nums text-ink">৳22,000<span class="text-base font-mono text-muted">/mo</span></div>
             <p class="text-sm text-muted mt-2">For cafes, founders, and growing brands starting a consistent weekly rhythm.</p>
-            <ul class="mt-6 space-y-2.5 text-sm font-medium border-t-2 border-cream pt-5">
+            <ul class="mt-6 space-y-2.5 text-sm font-medium border-t border-[var(--glass-border)] pt-5 text-ink">
               <li>✓ 8 Short-Form Reels / month</li>
               <li>✓ 2 On-Location Shoot Days</li>
               <li>✓ 6 Posters / Static Graphics</li>
@@ -1027,26 +1323,26 @@
               <li>✓ 1 Revision Round / deliverable</li>
             </ul>
           </div>
-          <div class="mt-8 space-y-2.5">
-            <button onclick="loadPlanInCalculator('starter')" class="w-full brutal-btn bg-white text-ink font-bold py-3 rounded-xl text-sm cursor-pointer">
+          <div class="relative z-10 mt-8 space-y-2.5">
+            <button onclick="playSound('click'); loadPlanInCalculator('starter')" class="w-full brutal-btn bg-surface text-ink font-bold py-3 rounded-xl text-sm cursor-pointer hover:bg-surfaceAlt">
               Customize in Calculator
             </button>
-            <button onclick="openBriefModal(false, 'Starter Drop (৳22,000/mo)')" class="w-full brutal-btn bg-ink text-cream font-bold py-3 rounded-xl text-sm cursor-pointer">
+            <button onclick="playSound('click'); openBriefModal(false, 'Starter Drop (৳22,000/mo)')" class="w-full brutal-btn brutal-accent-edge bg-ink text-cream font-bold py-3 rounded-xl text-sm cursor-pointer">
               Book This Plan
             </button>
           </div>
         </div>
 
-        <div class="brutal-card bg-white overflow-hidden flex flex-col justify-between relative">
-          <div class="bg-bpink text-white px-7 py-3 border-b-2 border-ink flex items-center justify-between">
+        <div class="reveal glass-card glass-spotlight glass-card-hover overflow-hidden flex flex-col justify-between relative" style="--stagger: 150ms;">
+          <div class="bg-bpink text-white px-7 py-3 border-b-2 border-[var(--border)] flex items-center justify-between relative z-10">
             <span class="font-mono text-xs font-bold uppercase">SHOWROOM STANDARD</span>
-            <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-byellow text-ink border border-ink">MOST POPULAR</span>
+            <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-byellow text-charcoal border border-charcoal">MOST POPULAR</span>
           </div>
-          <div class="p-7 flex-1 flex flex-col justify-between">
+          <div class="p-7 flex-1 flex flex-col justify-between relative z-10">
             <div>
-              <div class="font-display font-bold text-4xl tabular-nums">৳45,000<span class="text-base font-mono text-muted">/mo</span></div>
+              <div class="font-display font-bold text-4xl tabular-nums text-ink">৳45,000<span class="text-base font-mono text-muted">/mo</span></div>
               <p class="text-sm text-muted mt-2">Our flagship engine for car showrooms &amp; high-volume retail teams in Dhaka.</p>
-              <ul class="mt-6 space-y-2.5 text-sm font-medium border-t-2 border-cream pt-5">
+              <ul class="mt-6 space-y-2.5 text-sm font-medium border-t border-[var(--glass-border)] pt-5 text-ink">
                 <li>✓ 20–24 Short-Form Reels / month</li>
                 <li>✓ 4–5 On-Location Shoot Days</li>
                 <li>✓ 10 Arrival &amp; Offer Posters</li>
@@ -1055,22 +1351,22 @@
               </ul>
             </div>
             <div class="mt-8 space-y-2.5">
-              <button onclick="loadPlanInCalculator('showroom')" class="w-full brutal-btn bg-byellow text-ink font-bold py-3 rounded-xl text-sm cursor-pointer">
+              <button onclick="playSound('click'); loadPlanInCalculator('showroom')" class="w-full brutal-btn bg-byellow text-charcoal font-bold py-3 rounded-xl text-sm cursor-pointer">
                 Customize in Calculator
               </button>
-              <button onclick="openBriefModal(false, 'Showroom Standard (৳45,000/mo)')" class="w-full brutal-btn bg-ink text-cream font-bold py-3 rounded-xl text-sm cursor-pointer">
+              <button onclick="playSound('click'); openBriefModal(false, 'Showroom Standard (৳45,000/mo)')" class="w-full brutal-btn brutal-accent-edge bg-ink text-cream font-bold py-3 rounded-xl text-sm cursor-pointer">
                 Book This Plan
               </button>
             </div>
           </div>
         </div>
 
-        <div class="brutal-card bg-white p-7 flex flex-col justify-between">
-          <div>
+        <div class="reveal glass-card glass-spotlight glass-card-hover p-7 flex flex-col justify-between" style="--stagger: 250ms;">
+          <div class="relative z-10">
             <div class="font-mono text-xs font-bold uppercase text-bteal">FULL STUDIO PARTNER</div>
-            <div class="font-display font-bold text-4xl mt-2">Custom</div>
+            <div class="font-display font-bold text-4xl mt-2 text-ink">Custom</div>
             <p class="text-sm text-muted mt-2">For multi-branch showrooms and brands needing a dedicated monthly crew.</p>
-            <ul class="mt-6 space-y-2.5 text-sm font-medium border-t-2 border-cream pt-5">
+            <ul class="mt-6 space-y-2.5 text-sm font-medium border-t border-[var(--glass-border)] pt-5 text-ink">
               <li>✓ 30+ Short-Form Reels / month</li>
               <li>✓ Multi-Location / Showroom Shoots</li>
               <li>✓ Paid Ad Creative Testing</li>
@@ -1078,8 +1374,8 @@
               <li>✓ Dedicated Account Lead</li>
             </ul>
           </div>
-          <div class="mt-8 space-y-2.5">
-            <button onclick="openBriefModal(false, 'Full Studio Partner (Custom)')" class="w-full brutal-btn bg-bteal text-white font-bold py-3 rounded-xl text-sm cursor-pointer">
+          <div class="relative z-10 mt-8 space-y-2.5">
+            <button onclick="playSound('click'); openBriefModal(false, 'Full Studio Partner (Custom)')" class="w-full brutal-btn bg-bteal text-white font-bold py-3 rounded-xl text-sm cursor-pointer hover:bg-charcoal">
               Request Custom Scope →
             </button>
           </div>
@@ -1088,86 +1384,86 @@
     </section>
 
     <!-- ==================== 9. HONEST FAQ ACCORDION ==================== -->
-    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-24">
-      <div class="text-center mb-10">
+    <section id="faq" class="scroll-mt-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-24">
+      <div class="text-center mb-10 reveal">
         <div class="font-mono text-xs font-bold uppercase tracking-widest text-muted mb-2">STRAIGHT ANSWERS</div>
         <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink">Questions clients actually ask.</h2>
       </div>
 
       <div class="space-y-3.5" id="faqList">
-        <div class="brutal-card bg-white overflow-hidden">
-          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg cursor-pointer">
+        <div class="reveal glass-card overflow-hidden" style="--stagger: 40ms;">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-ink cursor-pointer">
             <span>How many reels do you produce per vehicle or shoot day?</span>
             <span class="faq-icon font-mono text-xl shrink-0 transition-transform">+</span>
           </button>
-          <div class="faq-body hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t-2 border-cream pt-3">
+          <div class="faq-body hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t border-[var(--glass-border)] pt-3">
             We aim for approximately 6–8 short-form reels per vehicle or structured shoot session, depending on available footage, vehicle features, and your approved monthly scope.
           </div>
         </div>
 
-        <div class="brutal-card bg-white overflow-hidden">
-          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg cursor-pointer">
+        <div class="reveal glass-card overflow-hidden" style="--stagger: 100ms;">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-ink cursor-pointer">
             <span>How do revisions work?</span>
             <span class="faq-icon font-mono text-xl shrink-0 transition-transform">+</span>
           </button>
-          <div class="faq-body hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t-2 border-cream pt-3">
+          <div class="faq-body hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t border-[var(--glass-border)] pt-3">
             Every package includes 1 focused revision round per deliverable (fixing specs, pacing tweaks, or text updates). Major concept pivots or re-edits after approval are quoted separately.
           </div>
         </div>
 
-        <div class="brutal-card bg-white overflow-hidden">
-          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg cursor-pointer">
+        <div class="reveal glass-card overflow-hidden" style="--stagger: 160ms;">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-ink cursor-pointer">
             <span>Is paid ad spend or boosting included in the package?</span>
             <span class="faq-icon font-mono text-xl shrink-0 transition-transform">+</span>
           </button>
-          <div class="faq-body hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t-2 border-cream pt-3">
+          <div class="faq-body hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t border-[var(--glass-border)] pt-3">
             No—ad spend, influencer/talent fees, location fees, and out-of-area travel are excluded so our production pricing stays completely transparent. Paid ad setup can be added separately.
           </div>
         </div>
 
-        <div class="brutal-card bg-white overflow-hidden">
-          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg cursor-pointer">
+        <div class="reveal glass-card overflow-hidden" style="--stagger: 220ms;">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-ink cursor-pointer">
             <span>What do you need from us before a shoot?</span>
             <span class="faq-icon font-mono text-xl shrink-0 transition-transform">+</span>
           </button>
-          <div class="faq-body hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t-2 border-cream pt-3">
+          <div class="faq-body hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t border-[var(--glass-border)] pt-3">
             Clean, ready vehicles or products at the scheduled time, accurate prices &amp; specs, social account publishing access (if we handle posting), and timely review approvals so your calendar never stalls.
           </div>
         </div>
 
-        <div class="brutal-card bg-white overflow-hidden">
-          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg cursor-pointer">
+        <div class="reveal glass-card overflow-hidden" style="--stagger: 280ms;">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-ink cursor-pointer">
             <span>What is the contract &amp; cancellation policy?</span>
             <span class="faq-icon font-mono text-xl shrink-0 transition-transform">+</span>
           </button>
-          <div class="faq-body hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t-2 border-cream pt-3">
+          <div class="faq-body hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t border-[var(--glass-border)] pt-3">
             Simple monthly retainers with zero lock-in traps. Either party can pause or stop with 30 days' written notice.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 10. BOTTOM CTA BANNER ==================== -->
+    <!-- ==================== 10. BOTTOM GLASS CTA BANNER ==================== -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-      <div class="brutal-card bg-byellow p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+      <div class="reveal glass-card !bg-byellow/95 text-charcoal p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
         <div class="max-w-2xl">
-          <span class="font-mono text-xs font-bold uppercase px-3 py-1 rounded-full bg-ink text-cream">READY WHEN YOU ARE</span>
-          <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink mt-4 leading-tight">
+          <span class="font-mono text-xs font-bold uppercase px-3 py-1 rounded-full bg-charcoal text-paper">READY WHEN YOU ARE</span>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-charcoal mt-4 leading-tight">
             Tired of posting once every two weeks?
           </h2>
-          <p class="text-ink/80 font-medium mt-2 text-base">
+          <p class="text-charcoal/80 font-medium mt-2 text-base">
             Let's map out your next 30 days of reels and shoot dates in 15 minutes.
           </p>
         </div>
         <div class="flex flex-wrap gap-3.5 shrink-0">
-          <button onclick="openBriefModal(false)" class="brutal-btn bg-ink text-cream font-bold px-6 py-4 rounded-xl text-sm sm:text-base cursor-pointer">
+          <button onclick="playSound('click'); openBriefModal(false)" class="brutal-btn bg-charcoal text-paper font-bold px-6 py-4 rounded-xl text-sm sm:text-base cursor-pointer">
             Book a 15-Min Discovery Call
           </button>
-          <a href="https://wa.me/8801890368833" target="_blank" rel="noopener noreferrer" class="brutal-btn bg-bteal text-white font-bold px-6 py-4 rounded-xl text-sm sm:text-base inline-flex items-center gap-2 hover:bg-ink">
+          <a href="https://wa.me/8801890368833" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" class="brutal-btn bg-bteal text-white font-bold px-6 py-4 rounded-xl text-sm sm:text-base inline-flex items-center gap-2 hover:bg-charcoal">
             <span>WhatsApp: +880 1890-368833</span>
             <span aria-hidden="true">↗</span>
           </a>
-          <a href="#calculator" class="brutal-btn bg-white text-ink font-bold px-6 py-4 rounded-xl text-sm sm:text-base">
+          <a href="#calculator" onclick="playSound('click')" class="brutal-btn bg-paper text-charcoal font-bold px-6 py-4 rounded-xl text-sm sm:text-base">
             Estimate Your Budget
           </a>
         </div>
@@ -1175,44 +1471,134 @@
     </section>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="border-t-2 border-ink bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-8">
-        <div>
-          <div class="font-display font-bold text-5xl sm:text-6xl tracking-tight text-ink leading-none">BETAR</div>
-          <p class="font-mono text-xs text-muted mt-3">
+  <!-- ==================== 11. ORGANIZED 4-COLUMN FROSTED GLASS FOOTER ==================== -->
+  <footer class="relative z-10 border-t-2 border-[var(--border)] bg-surface backdrop-blur-xl transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+
+        <!-- Column 1: Brand & Socials -->
+        <div class="lg:col-span-4 space-y-4 reveal" style="--stagger: 40ms;">
+          <a href="#" onclick="playSound('click')" class="inline-block font-display font-bold text-5xl tracking-tight text-ink leading-none">BETAR</a>
+          <p class="font-mono text-xs text-muted leading-relaxed">
             Short-Form Production &amp; Marketing Agency • Dhaka, Bangladesh
           </p>
-          <a href="https://wa.me/8801890368833" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-3 font-mono text-xs font-bold text-ink bg-byellow px-3 py-1.5 rounded-full border-2 border-ink hover:bg-bpink hover:text-white transition-colors">
-            <span>WhatsApp: +880 1890-368833</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+
+          <!-- Live Status Badge -->
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border-2 border-[var(--border)] bg-surfaceAlt">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-bteal opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-bteal"></span>
+            </span>
+            <span class="font-mono text-[11px] font-bold text-ink">Accepting New Clients • Monthly Retainers Open</span>
+          </div>
+
+          <!-- Tactile Social Links -->
+          <div class="flex items-center gap-2.5 pt-2">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" aria-label="Instagram" class="brutal-pill bg-surfaceAlt text-ink w-10 h-10 flex items-center justify-center hover:bg-bpink hover:text-white">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" aria-label="Facebook" class="brutal-pill bg-surfaceAlt text-ink w-10 h-10 flex items-center justify-center hover:bg-bteal hover:text-white">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" aria-label="YouTube" class="brutal-pill bg-surfaceAlt text-ink w-10 h-10 flex items-center justify-center hover:bg-bpink hover:text-white">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2 31.4 31.4 0 000 12a31.4 31.4 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1A31.4 31.4 0 0024 12a31.4 31.4 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" aria-label="LinkedIn" class="brutal-pill bg-surfaceAlt text-ink w-10 h-10 flex items-center justify-center hover:bg-byellow hover:text-charcoal">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+          </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-4 text-sm font-semibold">
-          <a href="#services" class="hover:text-bpink">Services</a>
-          <a href="#work" class="hover:text-bpink">Work</a>
-          <a href="#calculator" class="hover:text-bpink">Calculator</a>
-          <a href="#pricing" class="hover:text-bpink">Pricing</a>
-          <button onclick="showToast('Team Leaderboard is an internal portal for BETAR crew members.')" class="brutal-pill bg-cream px-3.5 py-1.5 font-mono text-xs font-bold cursor-pointer hover:bg-byellow">
-            Team Leaderboard ↗
-          </button>
+        <!-- Column 2: Explore -->
+        <div class="lg:col-span-2 space-y-3 reveal" style="--stagger: 120ms;">
+          <div class="font-mono text-xs font-bold uppercase tracking-wider text-bpink">Explore</div>
+          <ul class="space-y-2.5 text-sm font-semibold text-ink">
+            <li><a href="#services" onclick="playSound('click')" class="hover:text-bpink transition-colors">Services</a></li>
+            <li><a href="#work" onclick="playSound('click')" class="hover:text-bpink transition-colors">Selected Work</a></li>
+            <li><a href="#calculator" onclick="playSound('click')" class="hover:text-bpink transition-colors">Cost Calculator ৳</a></li>
+            <li><a href="#process" onclick="playSound('click')" class="hover:text-bpink transition-colors">6-Step Process</a></li>
+            <li><a href="#pricing" onclick="playSound('click')" class="hover:text-bpink transition-colors">Monthly Pricing</a></li>
+            <li><a href="#faq" onclick="playSound('click')" class="hover:text-bpink transition-colors">FAQ</a></li>
+          </ul>
         </div>
+
+        <!-- Column 3: Studio & Contact -->
+        <div class="lg:col-span-3 space-y-3 reveal" style="--stagger: 200ms;">
+          <div class="font-mono text-xs font-bold uppercase tracking-wider text-bteal">Studio &amp; Contact</div>
+          <div class="space-y-2.5 text-sm">
+            <div>
+              <a href="https://wa.me/8801890368833" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" class="inline-flex items-center gap-2 font-mono text-xs font-bold text-charcoal bg-byellow px-3.5 py-1.5 rounded-full border-2 border-charcoal hover:bg-bpink hover:text-white transition-colors">
+                <span>WhatsApp: +880 1890-368833</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="text-ink font-semibold">
+              Call: <a href="tel:+8801890368833" onclick="playSound('click')" class="hover:text-bpink underline underline-offset-4">+880 1890-368833</a>
+            </div>
+            <div class="text-ink font-semibold">
+              Email: <a href="mailto:hello@betar.agency" onclick="playSound('click')" class="hover:text-bpink underline underline-offset-4">hello@betar.agency</a>
+            </div>
+            <div class="text-xs text-muted font-mono pt-1">
+              Sat – Thu • 10:00 AM – 8:00 PM BST
+            </div>
+            <div class="text-xs text-muted">
+              Dhaka Metro • On-Location Shoots Across BD
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 4: Client & Crew -->
+        <div class="lg:col-span-3 space-y-3 reveal" style="--stagger: 280ms;">
+          <div class="font-mono text-xs font-bold uppercase tracking-wider text-ink">Client &amp; Crew</div>
+          <div class="space-y-2.5">
+            <button onclick="playSound('click'); openBriefModal(false)" class="w-full brutal-btn bg-bpink text-white font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm cursor-pointer">
+              Book a Discovery Call →
+            </button>
+            <button onclick="playSound('click'); showToast('Team Leaderboard is an internal portal for BETAR crew members.')" class="w-full brutal-pill bg-surfaceAlt text-ink px-4 py-2 font-mono text-xs font-bold cursor-pointer hover:bg-byellow hover:text-charcoal">
+              Team Leaderboard ↗
+            </button>
+            <div class="flex flex-wrap gap-3 pt-2 text-xs font-mono font-bold text-muted">
+              <button onclick="playSound('click'); openTermsModal('terms')" class="hover:text-ink underline underline-offset-4 cursor-pointer">Scope &amp; Terms</button>
+              <span>•</span>
+              <button onclick="playSound('click'); openTermsModal('privacy')" class="hover:text-ink underline underline-offset-4 cursor-pointer">Privacy Policy</button>
+            </div>
+          </div>
+        </div>
+
       </div>
-      <div class="mt-8 pt-6 border-t-2 border-cream flex flex-col sm:flex-row justify-between gap-2 text-xs text-muted font-mono">
+
+      <!-- Bottom Legal Bar -->
+      <div class="mt-12 pt-6 border-t border-[var(--glass-border)] flex flex-col sm:flex-row justify-between gap-2 text-xs text-muted font-mono">
         <span>© 2026 BETAR Marketing Agency. All rights reserved.</span>
         <span>Built in Dhaka • BDT ৳ Transparent Pricing</span>
       </div>
     </div>
   </footer>
 
+  <!-- ==================== FLOATING FROSTED-GLASS BACK-TO-TOP WITH CIRCULAR PROGRESS RING ==================== -->
+  <button id="backToTopBtn" onclick="scrollToTop()" aria-label="Back to top" title="Back to top" class="fixed bottom-6 right-6 z-40 glass-card !rounded-full w-14 h-14 flex items-center justify-center cursor-pointer opacity-0 pointer-events-none translate-y-4 hover:scale-105 group">
+    <svg class="w-12 h-12 -rotate-90 absolute inset-0 m-auto" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="20" fill="none" stroke="var(--glass-border)" stroke-width="3" />
+      <circle id="scrollRingCircle" cx="24" cy="24" r="20" fill="none" stroke="url(#betarRingGrad)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66" />
+      <defs>
+        <linearGradient id="betarRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#EF3B74" />
+          <stop offset="50%" stop-color="#F2C12E" />
+          <stop offset="100%" stop-color="#27A5B5" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <svg class="w-5 h-5 text-ink group-hover:text-bpink transition-colors relative z-10" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
   <!-- ==================== CASE STUDY BREAKDOWN MODAL ==================== -->
   <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
-    <div class="brutal-card bg-white w-full max-w-lg overflow-hidden">
-      <div id="caseModalHeader" class="bg-bpink text-white px-6 py-4 border-b-2 border-ink flex items-center justify-between">
+    <div class="glass-card w-full max-w-lg overflow-hidden">
+      <div id="caseModalHeader" class="bg-bpink text-white px-6 py-4 border-b-2 border-[var(--border)] flex items-center justify-between">
         <span id="caseModalTag" class="font-mono text-xs font-bold uppercase">CASE STUDY</span>
-        <button onclick="closeModal('caseModal')" class="w-8 h-8 rounded-lg bg-ink text-cream font-mono font-bold cursor-pointer">✕</button>
+        <button onclick="playSound('click'); closeModal('caseModal')" class="w-8 h-8 rounded-lg bg-charcoal text-paper font-mono font-bold cursor-pointer">✕</button>
       </div>
       <div class="p-6 space-y-4">
         <h3 id="caseModalTitle" class="font-display font-bold text-2xl text-ink">Project Title</h3>
@@ -1221,17 +1607,17 @@
           <p id="caseModalObj" class="text-sm text-ink mt-1"></p>
         </div>
         <div class="grid grid-cols-2 gap-3">
-          <div class="p-3 rounded-xl bg-cream border-2 border-ink">
+          <div class="p-3 rounded-xl bg-surfaceAlt border-2 border-[var(--border)]">
             <div class="font-mono text-[10px] font-bold uppercase text-muted">DELIVERABLES</div>
-            <div id="caseModalDeliv" class="text-xs font-bold mt-1"></div>
+            <div id="caseModalDeliv" class="text-xs font-bold mt-1 text-ink"></div>
           </div>
-          <div class="p-3 rounded-xl bg-cream border-2 border-ink">
+          <div class="p-3 rounded-xl bg-surfaceAlt border-2 border-[var(--border)]">
             <div class="font-mono text-[10px] font-bold uppercase text-muted">SHOOT CADENCE</div>
-            <div id="caseModalCadence" class="text-xs font-bold mt-1"></div>
+            <div id="caseModalCadence" class="text-xs font-bold mt-1 text-ink"></div>
           </div>
         </div>
         <div class="pt-2 flex flex-wrap gap-3">
-          <button id="caseLoadCalcBtn" class="flex-1 brutal-btn bg-byellow text-ink font-bold py-3 px-4 rounded-xl text-sm cursor-pointer">
+          <button id="caseLoadCalcBtn" class="flex-1 brutal-btn bg-byellow text-charcoal font-bold py-3 px-4 rounded-xl text-sm cursor-pointer">
             Load Similar Setup in Calculator
           </button>
         </div>
@@ -1241,40 +1627,40 @@
 
   <!-- ==================== PROJECT BRIEF / BOOK A SHOOT MODAL ==================== -->
   <div id="briefModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
-    <div class="brutal-card bg-white w-full max-w-lg max-h-[90vh] overflow-y-auto">
-      <div class="bg-ink text-cream px-6 py-4 border-b-2 border-ink flex items-center justify-between sticky top-0">
+    <div class="glass-card w-full max-w-lg max-h-[90vh] overflow-y-auto">
+      <div class="bg-charcoal text-paper px-6 py-4 border-b-2 border-[var(--border)] flex items-center justify-between sticky top-0 z-20">
         <div>
           <span class="font-mono text-[11px] font-bold uppercase text-byellow">BOOK A SHOOT / PROJECT BRIEF</span>
           <h3 class="font-display font-bold text-xl">Tell us what you're building.</h3>
         </div>
-        <button onclick="closeModal('briefModal')" class="w-8 h-8 rounded-lg bg-white text-ink font-mono font-bold cursor-pointer">✕</button>
+        <button onclick="playSound('click'); closeModal('briefModal')" class="w-8 h-8 rounded-lg bg-paper text-charcoal font-mono font-bold cursor-pointer">✕</button>
       </div>
 
       <!-- Form View -->
       <form id="briefForm" onsubmit="submitBrief(event)" class="p-6 space-y-4">
-        <div id="attachedEstimateBox" class="hidden bg-cream border-2 border-ink rounded-xl p-3.5 text-xs space-y-1">
+        <div id="attachedEstimateBox" class="hidden bg-surfaceAlt border-2 border-[var(--border)] rounded-xl p-3.5 text-xs space-y-1">
           <div class="font-mono text-[10px] font-bold uppercase text-bpink">ATTACHED ESTIMATE</div>
           <div id="attachedEstimateText" class="font-bold text-ink"></div>
         </div>
 
         <div>
-          <label class="block font-mono text-xs font-bold uppercase mb-1.5">Your Name *</label>
-          <input id="briefName" type="text" required placeholder="e.g. Shahian" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-ink bg-cream focus:bg-white focus:outline-none text-sm font-medium" />
+          <label class="block font-mono text-xs font-bold uppercase mb-1.5 text-ink">Your Name *</label>
+          <input id="briefName" type="text" required placeholder="e.g. Shahian" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[var(--border)] bg-surfaceAlt text-ink focus:bg-surface focus:outline-none text-sm font-medium" />
         </div>
 
         <div>
-          <label class="block font-mono text-xs font-bold uppercase mb-1.5">Brand / Showroom Name *</label>
-          <input id="briefBrand" type="text" required placeholder="e.g. Dhaka Car House" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-ink bg-cream focus:bg-white focus:outline-none text-sm font-medium" />
+          <label class="block font-mono text-xs font-bold uppercase mb-1.5 text-ink">Brand / Showroom Name *</label>
+          <input id="briefBrand" type="text" required placeholder="e.g. Dhaka Car House" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[var(--border)] bg-surfaceAlt text-ink focus:bg-surface focus:outline-none text-sm font-medium" />
         </div>
 
         <div>
-          <label class="block font-mono text-xs font-bold uppercase mb-1.5">WhatsApp Number *</label>
-          <input id="briefPhone" type="tel" required placeholder="e.g. 017XX-XXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-ink bg-cream focus:bg-white focus:outline-none text-sm font-medium" />
+          <label class="block font-mono text-xs font-bold uppercase mb-1.5 text-ink">WhatsApp Number *</label>
+          <input id="briefPhone" type="tel" required placeholder="e.g. 017XX-XXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[var(--border)] bg-surfaceAlt text-ink focus:bg-surface focus:outline-none text-sm font-medium" />
         </div>
 
         <div>
-          <label class="block font-mono text-xs font-bold uppercase mb-1.5">Service / Package</label>
-          <select id="briefService" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-ink bg-cream focus:bg-white focus:outline-none text-sm font-medium cursor-pointer">
+          <label class="block font-mono text-xs font-bold uppercase mb-1.5 text-ink">Service / Package</label>
+          <select id="briefService" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[var(--border)] bg-surfaceAlt text-ink focus:bg-surface focus:outline-none text-sm font-medium cursor-pointer">
             <option value="Custom Calculator Quote">Custom Calculator Quote</option>
             <option value="Showroom Standard (৳45,000/mo)">Showroom Standard (৳45,000/mo)</option>
             <option value="Starter Drop (৳22,000/mo)">Starter Drop (৳22,000/mo)</option>
@@ -1285,8 +1671,8 @@
         </div>
 
         <div>
-          <label class="block font-mono text-xs font-bold uppercase mb-1.5">Notes / Shoot Goals</label>
-          <textarea id="briefNotes" rows="3" placeholder="Tell us about your inventory, target start date, or preferred shoot days..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-ink bg-cream focus:bg-white focus:outline-none text-sm font-medium"></textarea>
+          <label class="block font-mono text-xs font-bold uppercase mb-1.5 text-ink">Notes / Shoot Goals</label>
+          <textarea id="briefNotes" rows="3" placeholder="Tell us about your inventory, target start date, or preferred shoot days..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[var(--border)] bg-surfaceAlt text-ink focus:bg-surface focus:outline-none text-sm font-medium"></textarea>
         </div>
 
         <button type="submit" id="briefSubmitBtn" class="w-full brutal-btn bg-bpink text-white font-bold py-3.5 rounded-xl text-sm cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
@@ -1296,21 +1682,21 @@
 
       <!-- Success Confirmation View -->
       <div id="briefSuccess" class="hidden p-6 text-center space-y-4">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-bteal text-white border-2 border-ink flex items-center justify-center font-mono text-2xl font-bold shadow-[3px_3px_0px_#181818]">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-bteal text-white border-2 border-charcoal flex items-center justify-center font-mono text-2xl font-bold shadow-[3px_3px_0px_var(--shadow)]">
           ✓
         </div>
-        <h4 class="font-display font-bold text-2xl">Saved! Opening WhatsApp...</h4>
+        <h4 class="font-display font-bold text-2xl text-ink">Saved! Opening WhatsApp...</h4>
         <p class="text-sm text-muted">
           Your project brief has been logged to our sheet. If WhatsApp didn't open automatically, tap the button below.
         </p>
         <div class="space-y-2.5 pt-2">
-          <a id="openWhatsappFallbackBtn" href="https://wa.me/8801890368833" target="_blank" rel="noopener noreferrer" class="block w-full brutal-btn bg-bteal text-white font-bold py-3 rounded-xl text-sm cursor-pointer text-center">
+          <a id="openWhatsappFallbackBtn" href="https://wa.me/8801890368833" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" class="block w-full brutal-btn bg-bteal text-white font-bold py-3 rounded-xl text-sm cursor-pointer text-center">
             Open WhatsApp Chat ↗
           </a>
-          <button type="button" id="copyBriefBtn" onclick="copySubmittedBrief()" class="w-full brutal-btn bg-byellow text-ink font-bold py-3 rounded-xl text-sm cursor-pointer">
+          <button type="button" id="copyBriefBtn" onclick="copySubmittedBrief()" class="w-full brutal-btn bg-byellow text-charcoal font-bold py-3 rounded-xl text-sm cursor-pointer">
             Copy WhatsApp-Ready Brief
           </button>
-          <button type="button" onclick="closeModal('briefModal')" class="w-full py-2.5 text-xs font-mono font-bold text-muted hover:text-ink cursor-pointer">
+          <button type="button" onclick="playSound('click'); closeModal('briefModal')" class="w-full py-2.5 text-xs font-mono font-bold text-muted hover:text-ink cursor-pointer">
             Close Window
           </button>
         </div>
@@ -1318,18 +1704,231 @@
     </div>
   </div>
 
-  <!-- ==================== FLOATING TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden brutal-card bg-ink text-cream px-4 py-3 font-mono text-xs font-bold max-w-xs">
+  <!-- ==================== SCOPE, TERMS & PRIVACY INFO MODAL ==================== -->
+  <div id="termsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="glass-card w-full max-w-lg max-h-[85vh] overflow-y-auto">
+      <div class="bg-bteal text-white px-6 py-4 border-b-2 border-[var(--border)] flex items-center justify-between sticky top-0 z-20">
+        <span id="termsModalTitle" class="font-mono text-xs font-bold uppercase">SCOPE &amp; AGENCY TERMS</span>
+        <button onclick="playSound('click'); closeModal('termsModal')" class="w-8 h-8 rounded-lg bg-charcoal text-paper font-mono font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="termsModalBody" class="p-6 space-y-4 text-sm text-ink leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING TOAST NOTIFICATION (BOTTOM-LEFT) ==================== -->
+  <div id="toast" class="fixed bottom-6 left-6 z-50 hidden glass-card !bg-charcoal/95 text-paper px-4 py-3 font-mono text-xs font-bold max-w-xs">
     Copied!
   </div>
 
   <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
   <script>
-    // ---------- LIVE INTEGRATIONS CONFIG ----------
+    // ---------- LIVE INTEGRATIONS CONFIG (EXACT) ----------
     const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxNjX_FXkdG9JszoxWF3DEt3oxoO12_e0GoTcXbGDq3eMdEh_rFL_ipJ2TxVtlUjOqhCg/exec";
     const WHATSAPP_NUMBER = "8801890368833";
 
-    // ---------- STATE ----------
+    // ---------- WEB AUDIO API SYNTHESIZED SOUND ENGINE ----------
+    let audioCtx = null;
+    let soundEnabled = true;
+    let lastTickTime = 0;
+
+    try {
+      const savedSound = localStorage.getItem('betar-sound');
+      if (savedSound === 'off') soundEnabled = false;
+    } catch (e) {}
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+
+      if (type === 'tick') {
+        // Rate-limit slider ticks to keep drags silky smooth
+        if (now - lastTickTime < 0.045) return;
+        lastTickTime = now;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(620, now);
+        osc.frequency.exponentialRampToValueAtTime(340, now + 0.025);
+        gain.gain.setValueAtTime(0.045, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.03);
+      } else if (type === 'click') {
+        // Crisp, soft mechanical click
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(190, now + 0.045);
+        gain.gain.setValueAtTime(0.075, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.048);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.05);
+      } else if (type === 'toggle') {
+        // Warm tactile pop for theme & add-ons
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(660, now + 0.065);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.08);
+      } else if (type === 'success') {
+        // Pleasant two-note confirmation chime
+        [523.25, 659.25].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const t = now + idx * 0.085;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.085, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.24);
+        });
+      }
+    }
+
+    function syncSoundUI() {
+      document.getElementById('iconSoundOn').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('iconSoundOff').classList.toggle('hidden', soundEnabled);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      try {
+        localStorage.setItem('betar-sound', soundEnabled ? 'on' : 'off');
+      } catch (e) {}
+      syncSoundUI();
+      if (soundEnabled) playSound('toggle');
+    }
+
+    // ---------- THEME (DARK / LIGHT MODE) ----------
+    function syncThemeUI() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const iconMoon = document.getElementById('iconMoon');
+      const iconSun = document.getElementById('iconSun');
+      const themeLabel = document.getElementById('themeLabel');
+      const mobileThemeLabel = document.getElementById('mobileThemeLabel');
+
+      iconMoon.classList.toggle('hidden', isDark);
+      iconSun.classList.toggle('hidden', !isDark);
+      if (themeLabel) themeLabel.textContent = isDark ? 'Light' : 'Dark';
+      if (mobileThemeLabel) mobileThemeLabel.textContent = isDark ? '☀ Light Mode' : '☾ Dark Mode';
+    }
+
+    function toggleTheme() {
+      playSound('toggle');
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('betar-theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+      syncThemeUI();
+    }
+
+    // ---------- INTERSECTION OBSERVER SCROLL-REVEAL ENGINE ----------
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // ---------- CURSOR-TRACKING GLASS SPOTLIGHT SHEEN ----------
+    document.querySelectorAll('.glass-spotlight').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // ---------- SCROLL PROGRESS BAR + CIRCULAR BACK-TO-TOP + SCROLLSPY ----------
+    const progressBar = document.getElementById('scrollProgressBar');
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    const scrollRingCircle = document.getElementById('scrollRingCircle');
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 20; // r = 20 => ~125.66
+    const navLinks = document.querySelectorAll('#desktopNav .nav-link');
+    const spySections = ['services', 'work', 'calculator', 'process', 'pricing'];
+
+    function handleScroll() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+
+      progressBar.style.width = `${ratio * 100}%`;
+      if (scrollRingCircle) {
+        scrollRingCircle.style.strokeDashoffset = `${RING_CIRCUMFERENCE * (1 - ratio)}`;
+      }
+
+      if (scrollTop > 350) {
+        backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+        backToTopBtn.classList.add('opacity-100', 'translate-y-0');
+      } else {
+        backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+        backToTopBtn.classList.remove('opacity-100', 'translate-y-0');
+      }
+
+      let currentSection = '';
+      for (const id of spySections) {
+        const el = document.getElementById(id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 160 && rect.bottom >= 160) {
+            currentSection = id;
+            break;
+          }
+        }
+      }
+
+      navLinks.forEach((link) => {
+        const active = link.dataset.section === currentSection;
+        link.classList.toggle('bg-ink', active);
+        link.classList.toggle('text-cream', active);
+        link.classList.toggle('text-ink', !active);
+      });
+    }
+
+    function scrollToTop() {
+      playSound('click');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    // ---------- CALCULATOR STATE & ANIMATED NUMBER COUNTER ----------
     const calcState = {
       industry: 'automotive',
       reels: 16,
@@ -1387,7 +1986,7 @@
       },
       kaloRoastery: {
         tag: 'LIFESTYLE',
-        headerBg: 'bg-byellow text-ink',
+        headerBg: 'bg-byellow text-charcoal',
         title: 'Kalo Roastery',
         objective: 'Drive weekend footfall and seasonal cold-brew orders with punchy visual reels and story drop graphics.',
         deliverables: '12 Reels/mo, 6 Posters, Caption Pack',
@@ -1405,7 +2004,7 @@
       },
       studioBare: {
         tag: 'DESIGN',
-        headerBg: 'bg-ink text-cream',
+        headerBg: 'bg-charcoal text-paper',
         title: 'Studio Bare',
         objective: 'Build a cohesive visual grid and repeatable short-form template system for monthly apparel drops.',
         deliverables: '16 Reels/mo, 20 Static Assets, Caption Playbook',
@@ -1417,10 +2016,38 @@
     let lastQuoteSummary = '';
     let submittedBriefText = '';
     let reelPlaying = true;
+    let displayedTotal = 36000;
+    let totalAnimFrame = null;
 
-    // ---------- FORMAT BDT ----------
     function formatBDT(amount) {
       return '৳' + Math.round(amount).toLocaleString('en-IN');
+    }
+
+    function animateTotalCost(target) {
+      const el = document.getElementById('totalCostDisplay');
+      const start = displayedTotal;
+      const diff = target - start;
+      if (diff === 0) {
+        el.textContent = formatBDT(target);
+        return;
+      }
+      if (totalAnimFrame) cancelAnimationFrame(totalAnimFrame);
+      const duration = 220;
+      const startTime = performance.now();
+
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const current = start + diff * eased;
+        el.textContent = formatBDT(current);
+        if (t < 1) {
+          totalAnimFrame = requestAnimationFrame(step);
+        } else {
+          displayedTotal = target;
+          el.textContent = formatBDT(target);
+        }
+      }
+      totalAnimFrame = requestAnimationFrame(step);
     }
 
     // ---------- MOBILE MENU ----------
@@ -1430,13 +2057,15 @@
     const menuIconClose = document.getElementById('menuIconClose');
 
     mobileMenuBtn.addEventListener('click', () => {
+      playSound('click');
       const isHidden = mobileMenu.classList.toggle('hidden');
       menuIconOpen.classList.toggle('hidden', !isHidden);
       menuIconClose.classList.toggle('hidden', isHidden);
     });
 
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
       link.addEventListener('click', () => {
+        playSound('click');
         mobileMenu.classList.add('hidden');
         menuIconOpen.classList.remove('hidden');
         menuIconClose.classList.add('hidden');
@@ -1445,40 +2074,42 @@
 
     // ---------- STUDIO PREVIEW TABS ----------
     function switchStudioTab(mode) {
-      ['reel', 'brand', 'grid'].forEach(t => {
+      playSound('click');
+      ['reel', 'brand', 'grid'].forEach((t) => {
         const panel = document.getElementById(`preview-${t}`);
         const btn = document.getElementById(`tab-${t}`);
         if (t === mode) {
           panel.classList.remove('hidden');
-          btn.classList.add('bg-ink', 'text-cream', 'border-ink');
+          btn.classList.add('bg-ink', 'text-cream', 'border-[var(--border)]');
           btn.classList.remove('border-transparent', 'text-ink');
         } else {
           panel.classList.add('hidden');
-          btn.classList.remove('bg-ink', 'text-cream', 'border-ink');
+          btn.classList.remove('bg-ink', 'text-cream', 'border-[var(--border)]');
           btn.classList.add('border-transparent', 'text-ink');
         }
       });
     }
 
     function toggleReelPlayback() {
+      playSound('click');
       reelPlaying = !reelPlaying;
       const bar = document.getElementById('reelProgressBar');
       const btn = document.getElementById('reelPlayBtn');
       const waves = document.querySelectorAll('#reelWaveform .wave-bar');
 
       bar.classList.toggle('paused-anim', !reelPlaying);
-      waves.forEach(w => w.classList.toggle('paused-anim', !reelPlaying));
+      waves.forEach((w) => w.classList.toggle('paused-anim', !reelPlaying));
       btn.textContent = reelPlaying ? '❚❚ PAUSE' : '▶ PLAY';
     }
 
     // ---------- CALCULATOR LOGIC ----------
     function setIndustry(ind) {
       calcState.industry = ind;
-      document.querySelectorAll('.ind-btn').forEach(btn => {
+      document.querySelectorAll('.ind-btn').forEach((btn) => {
         const active = btn.dataset.ind === ind;
         btn.classList.toggle('bg-ink', active);
         btn.classList.toggle('text-cream', active);
-        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('bg-surface', !active);
         btn.classList.toggle('text-ink', !active);
       });
       document.getElementById('industryTip').textContent = INDUSTRY_META[ind].tip;
@@ -1487,6 +2118,7 @@
     }
 
     function stepValue(field, delta) {
+      playSound('tick');
       const slider = document.getElementById(field + 'Slider');
       const min = parseInt(slider.min, 10);
       const max = parseInt(slider.max, 10);
@@ -1497,18 +2129,21 @@
     }
 
     function toggleAddon(key) {
+      playSound('toggle');
       calcState.addons[key] = !calcState.addons[key];
       syncAddonUI();
       updateCalculator();
     }
 
     function syncAddonUI() {
-      Object.keys(calcState.addons).forEach(key => {
+      Object.keys(calcState.addons).forEach((key) => {
         const el = document.getElementById(`addon-${key}`);
         const active = calcState.addons[key];
         el.classList.toggle('bg-byellow', active);
-        el.classList.toggle('shadow-[3px_3px_0px_#181818]', active);
-        el.classList.toggle('bg-white', !active);
+        el.classList.toggle('text-charcoal', active);
+        el.classList.toggle('shadow-[3px_3px_0px_var(--shadow)]', active);
+        el.classList.toggle('bg-surface', !active);
+        el.classList.toggle('text-ink', !active);
       });
     }
 
@@ -1577,7 +2212,7 @@
 
       let addonsTotal = 0;
       const activeAddons = [];
-      Object.keys(calcState.addons).forEach(key => {
+      Object.keys(calcState.addons).forEach((key) => {
         if (calcState.addons[key]) {
           addonsTotal += ADDON_PRICES[key].price;
           activeAddons.push(ADDON_PRICES[key]);
@@ -1587,7 +2222,7 @@
       const grandTotal = reelsCost - discount + shootsCost + postersCost + addonsTotal;
       const effectivePerReel = Math.round(grandTotal / reels);
 
-      document.getElementById('totalCostDisplay').textContent = formatBDT(grandTotal);
+      animateTotalCost(grandTotal);
       document.getElementById('perReelBadge').textContent = `~${formatBDT(effectivePerReel)} / reel effective`;
 
       const discountBadge = document.getElementById('discountBadge');
@@ -1596,11 +2231,11 @@
       let linesHTML = `
         <div class="flex justify-between">
           <span class="text-muted">Reels Production &amp; Editing (${reels} reels)</span>
-          <span class="font-mono font-bold tabular-nums">${formatBDT(reelsCost)}</span>
+          <span class="font-mono font-bold tabular-nums text-ink">${formatBDT(reelsCost)}</span>
         </div>
         <div class="flex justify-between">
           <span class="text-muted">Shoot Days &amp; Cinematography (${shoots} ${shoots === 1 ? 'day' : 'days'})</span>
-          <span class="font-mono font-bold tabular-nums">${formatBDT(shootsCost)}</span>
+          <span class="font-mono font-bold tabular-nums text-ink">${formatBDT(shootsCost)}</span>
         </div>
       `;
 
@@ -1608,16 +2243,16 @@
         linesHTML += `
           <div class="flex justify-between">
             <span class="text-muted">Posters &amp; Graphics (${posters} designs)</span>
-            <span class="font-mono font-bold tabular-nums">${formatBDT(postersCost)}</span>
+            <span class="font-mono font-bold tabular-nums text-ink">${formatBDT(postersCost)}</span>
           </div>
         `;
       }
 
-      activeAddons.forEach(a => {
+      activeAddons.forEach((a) => {
         linesHTML += `
           <div class="flex justify-between">
             <span class="text-muted">${a.name}</span>
-            <span class="font-mono font-bold tabular-nums">+${formatBDT(a.price)}</span>
+            <span class="font-mono font-bold tabular-nums text-ink">+${formatBDT(a.price)}</span>
           </div>
         `;
       });
@@ -1634,7 +2269,7 @@
       document.getElementById('receiptLineItems').innerHTML = linesHTML;
 
       const addonListText = activeAddons.length
-        ? activeAddons.map(a => a.name).join(', ')
+        ? activeAddons.map((a) => a.name).join(', ')
         : 'None';
 
       lastQuoteSummary =
@@ -1646,7 +2281,7 @@
         `• Estimated Total: ${formatBDT(grandTotal)}/month (~${formatBDT(effectivePerReel)}/reel)`;
     }
 
-    // ---------- CLIPBOARD HELPER ----------
+    // ---------- CLIPBOARD HELPER (iFrame Safe) ----------
     function copyTextSafe(text) {
       const textarea = document.createElement('textarea');
       textarea.value = text;
@@ -1662,15 +2297,16 @@
     }
 
     function copyQuoteToClipboard() {
+      playSound('success');
       copyTextSafe(lastQuoteSummary);
       const btn = document.getElementById('copyQuoteBtn');
       const original = btn.innerHTML;
       btn.innerHTML = '<span>✓ Copied!</span>';
-      btn.classList.add('bg-byellow');
+      btn.classList.add('bg-byellow', 'text-charcoal');
       showToast('Quote copied! Paste directly into WhatsApp.');
       setTimeout(() => {
         btn.innerHTML = original;
-        btn.classList.remove('bg-byellow');
+        btn.classList.remove('bg-byellow', 'text-charcoal');
       }, 2200);
     }
 
@@ -1682,15 +2318,15 @@
 
     // ---------- WORK FILTER ----------
     function filterWork(category) {
-      document.querySelectorAll('.work-filter').forEach(btn => {
+      document.querySelectorAll('.work-filter').forEach((btn) => {
         const active = btn.dataset.filter === category;
         btn.classList.toggle('bg-ink', active);
         btn.classList.toggle('text-cream', active);
-        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('bg-surface', !active);
         btn.classList.toggle('text-ink', !active);
       });
 
-      document.querySelectorAll('.work-card').forEach(card => {
+      document.querySelectorAll('.work-card').forEach((card) => {
         const match = category === 'all' || card.dataset.category === category;
         card.classList.toggle('hidden', !match);
       });
@@ -1702,7 +2338,7 @@
       if (!data) return;
 
       const header = document.getElementById('caseModalHeader');
-      header.className = `${data.headerBg} px-6 py-4 border-b-2 border-ink flex items-center justify-between`;
+      header.className = `${data.headerBg} px-6 py-4 border-b-2 border-[var(--border)] flex items-center justify-between`;
       document.getElementById('caseModalTag').textContent = `CASE STUDY • ${data.tag}`;
       document.getElementById('caseModalTitle').textContent = data.title;
       document.getElementById('caseModalObj').textContent = data.objective;
@@ -1711,11 +2347,39 @@
 
       const loadBtn = document.getElementById('caseLoadCalcBtn');
       loadBtn.onclick = () => {
+        playSound('click');
         closeModal('caseModal');
         loadPlanInCalculator(data.preset);
       };
 
       const modal = document.getElementById('caseModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // ---------- SCOPE / PRIVACY INFO MODAL ----------
+    function openTermsModal(type) {
+      const titleEl = document.getElementById('termsModalTitle');
+      const bodyEl = document.getElementById('termsModalBody');
+
+      if (type === 'terms') {
+        titleEl.textContent = 'SCOPE & AGENCY TERMS';
+        bodyEl.innerHTML = `
+          <p><strong>1. Deliverables &amp; Estimates:</strong> Monthly reel counts (typically 6–8 reels per vehicle or shoot session) and poster quantities are confirmed in writing before production begins.</p>
+          <p><strong>2. Revisions:</strong> Every retainer includes 1 focused revision round per deliverable. Major concept pivots after approval are quoted separately.</p>
+          <p><strong>3. Exclusions:</strong> Paid ad spend, boosting budgets, influencer/talent fees, location permits, and out-of-Dhaka travel are excluded unless explicitly listed in writing.</p>
+          <p><strong>4. Notice Period:</strong> Monthly retainers are flexible—either party may pause or conclude with 30 days' written notice.</p>
+        `;
+      } else {
+        titleEl.textContent = 'PRIVACY POLICY';
+        bodyEl.innerHTML = `
+          <p><strong>Lead Information:</strong> Details submitted through our Project Brief form (Name, Business, WhatsApp number, and project goals) are used solely to prepare your production proposal and schedule shoots.</p>
+          <p><strong>No Third-Party Selling:</strong> BETAR never sells, rents, or shares your contact details or showroom inventory data with third parties.</p>
+          <p><strong>Contact:</strong> To update or remove your inquiry data, message us on WhatsApp at <strong>+880 1890-368833</strong> or email <strong>hello@betar.agency</strong>.</p>
+        `;
+      }
+
+      const modal = document.getElementById('termsModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
@@ -1769,11 +2433,10 @@
 
       const combinedDetails = [attached, notes].filter(Boolean).join(' — ') || 'No additional notes';
 
-      // 1. Show loading state
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending...';
 
-      // 2. Send URL-encoded parameters to Google Sheets Apps Script Webhook
+      // Send URLSearchParams to Google Sheets Apps Script Webhook (survives 302 redirect reliably)
       const params = new URLSearchParams({
         name: name,
         phone: phone,
@@ -1788,11 +2451,8 @@
           mode: 'no-cors',
           keepalive: true
         });
-      } catch (err) {
-        // Proceed to WhatsApp fallback even if network hiccups
-      }
+      } catch (err) {}
 
-      // 3. Build formatted WhatsApp message
       submittedBriefText =
         `Hi BETAR Team! New Project Brief:\n` +
         `• Name: ${name}\n` +
@@ -1804,7 +2464,7 @@
       const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(submittedBriefText)}`;
       document.getElementById('openWhatsappFallbackBtn').href = whatsappUrl;
 
-      // 4. Show success view & open WhatsApp in new tab
+      playSound('success');
       document.getElementById('briefForm').classList.add('hidden');
       document.getElementById('briefSuccess').classList.remove('hidden');
       submitBtn.disabled = false;
@@ -1814,6 +2474,7 @@
     }
 
     function copySubmittedBrief() {
+      playSound('success');
       copyTextSafe(submittedBriefText);
       const btn = document.getElementById('copyBriefBtn');
       btn.textContent = '✓ Copied for WhatsApp!';
@@ -1829,14 +2490,25 @@
       modal.classList.remove('flex');
     }
 
-    ['caseModal', 'briefModal'].forEach(id => {
+    ['caseModal', 'briefModal', 'termsModal'].forEach((id) => {
       document.getElementById(id).addEventListener('click', (e) => {
-        if (e.target.id === id) closeModal(id);
+        if (e.target.id === id) {
+          playSound('click');
+          closeModal(id);
+        }
       });
+    });
+
+    // Close open modals with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['caseModal', 'briefModal', 'termsModal'].forEach(closeModal);
+      }
     });
 
     // ---------- FAQ ACCORDION ----------
     function toggleFaq(btn) {
+      playSound('click');
       const body = btn.nextElementSibling;
       const icon = btn.querySelector('.faq-icon');
       const isOpen = !body.classList.contains('hidden');
@@ -1857,8 +2529,11 @@
       }, 2800);
     }
 
-    // Initialize Calculator on Load
+    // Initialize on Load
+    syncThemeUI();
+    syncSoundUI();
     updateCalculator();
+    handleScroll();
   </script>
 </body>
 </html>
