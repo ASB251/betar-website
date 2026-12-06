@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BETAR — Short-Form Production &amp; Marketing Agency • Dhaka</title>
-  <meta name="description" content="BETAR is a Dhaka-based short-form video production and marketing agency. We plan, shoot, edit, and manage high-converting Reels &amp; social feeds for car showrooms, brands, and founders." />
+  <title>BETAR Inc. — Short-Form Production &amp; Marketing Agency • Dhaka</title>
+  <meta name="description" content="BETAR Inc. is a Dhaka-based short-form video production and marketing agency in Bashundhara. Reels, photos, and brand strategy built for car showrooms, brands, and founders." />
 
   <!-- OpenGraph / Social Sharing Meta -->
-  <meta property="og:title" content="BETAR — Short-Form Production &amp; Marketing Agency • Dhaka" />
+  <meta property="og:title" content="BETAR Inc. — Short-Form Production &amp; Marketing Agency • Dhaka" />
   <meta property="og:description" content="Reels &amp; content that actually move inventory. Estimate your monthly BDT production stack instantly." />
   <meta property="og:type" content="website" />
 
@@ -66,9 +66,9 @@
     /* ==================== THEME DESIGN TOKENS ==================== */
     :root {
       --bg: #FAF8F3;
-      --surface: rgba(255, 255, 255, 0.72);
+      --surface: rgba(255, 255, 255, 0.74);
       --surface-solid: #FFFFFF;
-      --surface-alt: rgba(243, 240, 232, 0.72);
+      --surface-alt: rgba(243, 240, 232, 0.74);
       --ink: #161618;
       --muted: #57534E;
       --border: #161618;
@@ -85,12 +85,12 @@
 
     html.dark {
       --bg: #0B0B0F;
-      --surface: rgba(22, 22, 28, 0.68);
+      --surface: rgba(22, 22, 28, 0.7);
       --surface-solid: #16161C;
-      --surface-alt: rgba(34, 34, 44, 0.65);
+      --surface-alt: rgba(34, 34, 44, 0.68);
       --ink: #F5F4F0;
       --muted: #A1A1AA;
-      --border: rgba(255, 255, 255, 0.16);
+      --border: rgba(255, 255, 255, 0.18);
       --glass-border: rgba(255, 255, 255, 0.14);
       --glass-highlight: rgba(255, 255, 255, 0.14);
       --shadow: #000000;
@@ -102,10 +102,12 @@
       --orb-opacity: 0.28;
     }
 
-    /* ==================== BASE & VIBRANT CUSTOM SCROLLBAR ==================== */
+    /* ==================== BASE & ZERO HORIZONTAL OVERFLOW ==================== */
     html {
       scrollbar-width: thin;
       scrollbar-color: #EF3B74 var(--scroll-track);
+      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     body {
@@ -113,8 +115,16 @@
       color: var(--ink);
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
+      overflow-x: clip;
+      width: 100%;
+      max-width: 100%;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    main {
+      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     h1, h2, h3, .font-display {
@@ -157,6 +167,8 @@
     .ambient-mesh {
       position: fixed;
       inset: 0;
+      width: 100vw;
+      max-width: 100%;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
@@ -242,7 +254,6 @@
                   border-color 0.25s ease;
     }
 
-    /* Cursor-tracking spotlight sheen on glass cards */
     .glass-spotlight::before {
       content: "";
       position: absolute;
@@ -326,7 +337,6 @@
       filter: blur(0);
     }
 
-    /* Hero choreographed entrance on load */
     .hero-enter {
       opacity: 0;
       transform: translateY(22px);
@@ -456,7 +466,6 @@
       -webkit-backdrop-filter: blur(8px);
     }
 
-    /* Back-to-Top Floating Button Transition */
     #backToTopBtn {
       transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.15s ease, box-shadow 0.12s ease;
     }
@@ -477,13 +486,13 @@
   </div>
 
   <!-- ==================== 1. STICKY FROSTED GLASS TOP NAVIGATION ==================== -->
-  <header class="sticky top-0 z-40 glass-nav transition-colors">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <!-- Left: BETAR Radio Logo Badge + Wordmark + DHAKA Pill -->
-      <a href="#" onclick="playSound('click')" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
-        <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border-2 border-[var(--border)] bg-paper shadow-[2px_2px_0px_var(--shadow)] flex items-center justify-center overflow-hidden group-hover:-rotate-6 transition-transform shrink-0">
+  <header class="sticky top-0 z-40 glass-nav transition-colors w-full">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <!-- Left: BETAR Radio Logo Badge + Wordmark + DHAKA Pill (hidden on narrow phones) -->
+      <a href="#" onclick="playSound('click')" class="flex items-center gap-2 group focus:outline-none shrink-0">
+        <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-full border-2 border-[var(--border)] bg-paper shadow-[2px_2px_0px_var(--shadow)] flex items-center justify-center overflow-hidden group-hover:-rotate-6 transition-transform shrink-0">
           <img id="navLogoImg" alt="BETAR Logo" class="hidden w-full h-full object-contain p-0.5" />
-          <svg id="navLogoSvg" viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <svg id="navLogoSvg" viewBox="0 0 64 64" class="w-7 h-7 sm:w-8 sm:h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M17 12 L44 24" stroke="#EF3B74" stroke-width="5.5" stroke-linecap="round"/>
             <path d="M17 12 L44 24" stroke="#161618" stroke-width="2.5" stroke-linecap="round"/>
             <path d="M17 24 V19 C17 17.5 18.2 16.5 20 16.5 H44 C45.8 16.5 47 17.5 47 19 V24" stroke="#27A5B5" stroke-width="3.5" stroke-linecap="round"/>
@@ -498,8 +507,8 @@
             <circle cx="45" cy="44.5" r="4.2" fill="#161618" stroke="#EF3B74" stroke-width="2"/>
           </svg>
         </span>
-        <span class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink">BETAR</span>
-        <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full border-2 border-[var(--border)] bg-surface text-ink group-hover:bg-byellow group-hover:text-charcoal transition-colors">
+        <span class="font-display font-bold text-xl sm:text-3xl tracking-tight text-ink">BETAR</span>
+        <span class="hidden sm:inline-block font-mono text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full border-2 border-[var(--border)] bg-surface text-ink group-hover:bg-byellow group-hover:text-charcoal transition-colors">
           DHAKA
         </span>
       </a>
@@ -513,10 +522,10 @@
         <a href="#pricing" data-section="pricing" onclick="playSound('click')" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold text-ink hover:bg-ink hover:text-cream transition-colors">Pricing</a>
       </nav>
 
-      <!-- Right: Sound Toggle + Dark/Light Mode Toggle + Book a Shoot + WhatsApp + Mobile Menu -->
-      <div class="flex items-center gap-2">
+      <!-- Right: Sound Toggle + Dark/Light Mode Toggle + Book CTA + WhatsApp + Mobile Menu -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <!-- Sound On/Off Toggle -->
-        <button id="soundToggleBtn" onclick="toggleSound()" aria-label="Toggle UI Sound Effects" title="Toggle UI Sounds" class="brutal-pill bg-surface text-ink w-10 h-10 flex items-center justify-center cursor-pointer hover:bg-bteal hover:text-white">
+        <button id="soundToggleBtn" onclick="toggleSound()" aria-label="Toggle UI Sound Effects" title="Toggle UI Sounds" class="brutal-pill bg-surface text-ink w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center cursor-pointer hover:bg-bteal hover:text-white shrink-0">
           <svg id="iconSoundOn" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
@@ -528,7 +537,7 @@
         </button>
 
         <!-- Theme Toggle Button -->
-        <button id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Dark or Light Mode" title="Switch Dark / Light Mode" class="brutal-pill bg-surface text-ink w-10 h-10 sm:w-auto sm:px-3.5 sm:h-10 flex items-center justify-center gap-1.5 cursor-pointer hover:bg-byellow hover:text-charcoal">
+        <button id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Dark or Light Mode" title="Switch Dark / Light Mode" class="brutal-pill bg-surface text-ink w-9 h-9 sm:w-auto sm:px-3.5 sm:h-10 flex items-center justify-center gap-1.5 cursor-pointer hover:bg-byellow hover:text-charcoal shrink-0">
           <svg id="iconMoon" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
           </svg>
@@ -539,16 +548,18 @@
           <span id="themeLabel" class="hidden lg:inline font-mono text-[11px] font-bold uppercase">Dark</span>
         </button>
 
-        <button onclick="playSound('click'); openBriefModal(false)" class="brutal-btn brutal-accent-edge bg-bpink text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-5 py-2.5 rounded-full cursor-pointer">
-          Book a Shoot
+        <!-- Single-line 'Book' on narrow mobile, 'Book a Shoot' on sm+ -->
+        <button onclick="playSound('click'); openBriefModal(false)" class="brutal-btn brutal-accent-edge bg-bpink text-white font-semibold text-xs sm:text-sm px-3 sm:px-5 py-2 sm:py-2.5 rounded-full cursor-pointer whitespace-nowrap shrink-0">
+          <span class="sm:hidden">Book</span>
+          <span class="hidden sm:inline">Book a Shoot</span>
         </button>
 
-        <a href="https://wa.me/8801890368833" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" class="hidden sm:inline-flex brutal-btn bg-bteal text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-full items-center gap-1.5 hover:bg-charcoal">
+        <a href="https://wa.me/8801890368833" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" class="hidden sm:inline-flex brutal-btn bg-bteal text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-full items-center gap-1.5 hover:bg-charcoal whitespace-nowrap shrink-0">
           <span>WhatsApp</span>
           <span aria-hidden="true">↗</span>
         </a>
 
-        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden w-10 h-10 flex items-center justify-center rounded-xl border-2 border-[var(--border)] bg-surface text-ink shadow-[2px_2px_0px_var(--shadow)] active:translate-x-[1px] active:translate-y-[1px]">
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden w-9 h-9 flex items-center justify-center rounded-xl border-2 border-[var(--border)] bg-surface text-ink shadow-[2px_2px_0px_var(--shadow)] active:translate-x-[1px] active:translate-y-[1px] shrink-0">
           <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
           </svg>
@@ -579,43 +590,44 @@
 
   <main class="flex-1 relative z-10">
     <!-- ==================== 2. HERO SECTION ==================== -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pt-14 sm:pb-24">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-        <!-- Left Column: Editorial Copy + CTAs + Dashboard Metric Chips -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="hero-enter inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border-2 border-[var(--border)] bg-surface backdrop-blur-md shadow-[2px_2px_0px_var(--shadow)]" style="--hero-delay: 40ms;">
+        <!-- Left Column: Editorial Copy + CTAs + Metric Chips -->
+        <div class="lg:col-span-7 space-y-5 sm:space-y-6 min-w-0">
+          <div class="hero-enter inline-flex items-center gap-2 px-3 py-1.5 rounded-full border-2 border-[var(--border)] bg-surface backdrop-blur-md shadow-[2px_2px_0px_var(--shadow)]" style="--hero-delay: 40ms;">
             <span class="w-2.5 h-2.5 rounded-full bg-bpink border border-charcoal animate-pulse"></span>
-            <span class="font-mono text-xs font-bold tracking-wide uppercase text-ink">SHORT-FORM PRODUCTION • DHAKA, BD</span>
+            <span class="font-mono text-[11px] sm:text-xs font-bold tracking-wide uppercase text-ink">SHORT-FORM PRODUCTION • DHAKA, BD</span>
           </div>
 
-          <h1 class="hero-enter font-display font-bold text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.06] text-ink" style="--hero-delay: 120ms;">
+          <h1 class="hero-enter font-display font-bold text-[2.15rem] sm:text-5xl lg:text-[3.75rem] leading-[1.08] text-ink" style="--hero-delay: 120ms;">
             Reels &amp; content that
-            <span class="inline-block bg-byellow text-charcoal px-3 py-0.5 rounded-xl border-2 border-charcoal shadow-[3px_3px_0px_var(--shadow)] -rotate-1 my-1">actually move</span>
+            <span class="inline-block bg-byellow text-charcoal px-2.5 sm:px-3 py-0.5 rounded-xl border-2 border-charcoal shadow-[3px_3px_0px_var(--shadow)] -rotate-1 my-1">actually move</span>
             inventory.
           </h1>
 
-          <p class="hero-enter text-base sm:text-lg text-muted max-w-xl leading-relaxed font-medium" style="--hero-delay: 200ms;">
+          <p class="hero-enter text-sm sm:text-lg text-muted max-w-xl leading-relaxed font-medium" style="--hero-delay: 200ms;">
             We plan, shoot, edit, and run short-form video and social feeds for showrooms, brands, and founders who are done with inconsistent posting.
           </p>
 
           <!-- Primary CTA Buttons -->
-          <div class="hero-enter flex flex-wrap items-center gap-3.5 pt-1" style="--hero-delay: 280ms;">
-            <a href="#calculator" onclick="playSound('click')" class="brutal-btn brutal-accent-edge bg-ink text-cream font-semibold px-6 py-3.5 rounded-xl inline-flex items-center gap-2 text-sm sm:text-base">
+          <div class="hero-enter flex flex-wrap items-center gap-3 pt-1" style="--hero-delay: 280ms;">
+            <a href="#calculator" onclick="playSound('click')" class="brutal-btn brutal-accent-edge bg-ink text-cream font-semibold px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl inline-flex items-center gap-2 text-sm sm:text-base whitespace-nowrap">
               Calculate Your Cost
               <span aria-hidden="true">→</span>
             </a>
-            <a href="https://wa.me/8801890368833" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" class="brutal-btn bg-byellow text-charcoal font-semibold px-5 py-3.5 rounded-xl inline-flex items-center gap-2 text-sm sm:text-base">
+            <a href="https://wa.me/8801890368833" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" class="brutal-btn bg-byellow text-charcoal font-semibold px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl inline-flex items-center gap-2 text-sm sm:text-base whitespace-nowrap">
               <span>WhatsApp Us</span>
-              <span class="font-mono text-xs">+880 1890-368833 ↗</span>
+              <span class="font-mono text-xs hidden sm:inline">+880 1890-368833 ↗</span>
+              <span class="sm:hidden" aria-hidden="true">↗</span>
             </a>
-            <a href="#work" onclick="playSound('click')" class="brutal-btn bg-surface backdrop-blur-md text-ink font-semibold px-5 py-3.5 rounded-xl inline-flex items-center gap-2 text-sm sm:text-base">
+            <a href="#work" onclick="playSound('click')" class="brutal-btn bg-surface backdrop-blur-md text-ink font-semibold px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl inline-flex items-center gap-2 text-sm sm:text-base whitespace-nowrap">
               See Our Work
             </a>
           </div>
 
-          <!-- Three Compact Dashboard-Inspired Metric Chips -->
-          <div class="hero-enter grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4" style="--hero-delay: 360ms;">
+          <!-- Three Compact Metric Chips -->
+          <div class="hero-enter grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-3" style="--hero-delay: 360ms;">
             <div class="glass-card glass-card-hover !bg-bpink/95 text-white p-4">
               <div class="font-mono text-[11px] uppercase tracking-wider opacity-90">OUTPUT / SHOOT</div>
               <div class="font-display font-bold text-2xl mt-0.5 tabular-nums">6–8 Reels</div>
@@ -635,11 +647,11 @@
         </div>
 
         <!-- Right Column: Interactive Glass Studio Preview Board -->
-        <div class="lg:col-span-5 hero-enter" style="--hero-delay: 260ms;">
+        <div class="lg:col-span-5 hero-enter min-w-0" style="--hero-delay: 260ms;">
           <div class="glass-card glass-spotlight overflow-hidden">
             <!-- Top Studio Tab Bar -->
             <div class="bg-surfaceAlt border-b-2 border-[var(--border)] p-3 flex items-center justify-between gap-2 flex-wrap relative z-10">
-              <div class="flex items-center gap-1.5" role="tablist" aria-label="Studio Preview Modes">
+              <div class="flex items-center gap-1.5 flex-wrap" role="tablist" aria-label="Studio Preview Modes">
                 <button onclick="switchStudioTab('reel')" id="tab-reel" class="studio-tab px-3 py-1.5 rounded-full text-xs font-mono font-bold border-2 border-[var(--border)] bg-ink text-cream cursor-pointer transition-colors">
                   Automotive Reel
                 </button>
@@ -654,7 +666,7 @@
             </div>
 
             <!-- Studio Canvas Area -->
-            <div class="p-5 studio-grid-bg min-h-[430px] flex items-center justify-center relative z-10">
+            <div class="p-4 sm:p-5 studio-grid-bg min-h-[420px] flex items-center justify-center relative z-10">
 
               <!-- MODE 1: Automotive Reel -->
               <div id="preview-reel" class="w-full max-w-[300px] mx-auto">
@@ -688,7 +700,6 @@
                       <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-bteal text-white border border-charcoal">COLOR GRADED</span>
                     </div>
 
-                    <!-- Auto-populated by BETAR_CONFIG.heroReelVideo if configured; otherwise shows stylized SVG -->
                     <div id="heroMediaSlot">
                       <svg viewBox="0 0 260 110" class="w-full h-24 my-1" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <rect x="8" y="88" width="244" height="4" rx="2" fill="#161618"/>
@@ -945,7 +956,7 @@
       </div>
     </section>
 
-    <!-- ==================== 5. FLAGSHIP REELS & PRODUCTION COST CALCULATOR ==================== -->
+    <!-- ==================== 5. INTERACTIVE BDT (৳) REELS & PRODUCTION COST CALCULATOR ==================== -->
     <section id="calculator" class="scroll-mt-20 py-20 sm:py-24 border-y-2 border-[var(--border)] bg-surfaceAlt/40 backdrop-blur-sm">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 reveal">
@@ -955,20 +966,20 @@
               Build your monthly content stack.
             </h2>
             <p class="text-muted mt-3 text-base">
-              Slide the numbers, toggle what you need, see an honest BDT estimate instantly.
+              Pick a reel tier or customize your shoot days &amp; add-ons to see an honest BDT range instantly.
             </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
             <span class="font-mono text-[11px] font-bold uppercase text-muted mr-1">PRESETS:</span>
-            <button onclick="playSound('click'); applyPreset('starter')" class="brutal-pill bg-surface text-ink px-3.5 py-1.5 text-xs font-bold cursor-pointer hover:bg-byellow hover:text-charcoal">
-              Starter (8 Reels)
+            <button onclick="playSound('click'); applyPreset('basic')" class="brutal-pill bg-surface text-ink px-3.5 py-1.5 text-xs font-bold cursor-pointer hover:bg-byellow hover:text-charcoal">
+              Basic (4 Reels)
             </button>
-            <button onclick="playSound('click'); applyPreset('showroom')" class="brutal-pill bg-bpink text-white px-3.5 py-1.5 text-xs font-bold cursor-pointer">
-              Showroom Standard (24 Reels)
+            <button onclick="playSound('click'); applyPreset('standard')" class="brutal-pill bg-bpink text-white px-3.5 py-1.5 text-xs font-bold cursor-pointer">
+              Standard (8 Reels)
             </button>
-            <button onclick="playSound('click'); applyPreset('brand')" class="brutal-pill bg-surface text-ink px-3.5 py-1.5 text-xs font-bold cursor-pointer hover:bg-bteal hover:text-white">
-              Brand Scale (16 Reels)
+            <button onclick="playSound('click'); applyPreset('premium')" class="brutal-pill bg-surface text-ink px-3.5 py-1.5 text-xs font-bold cursor-pointer hover:bg-bteal hover:text-white">
+              Premium (12 Reels)
             </button>
             <button onclick="playSound('click'); applyPreset('reset')" class="px-3 py-1.5 text-xs font-mono font-bold text-muted hover:text-ink underline cursor-pointer">
               Reset
@@ -979,7 +990,8 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
           <!-- Left Column: Glass Controls Card -->
-          <div class="lg:col-span-7 reveal glass-card glass-spotlight p-6 sm:p-8 space-y-8" style="--stagger: 80ms;">
+          <div class="lg:col-span-7 min-w-0 reveal glass-card glass-spotlight p-5 sm:p-8 space-y-7" style="--stagger: 80ms;">
+            <!-- 1. Industry Focus -->
             <div class="relative z-10">
               <label class="block font-display font-bold text-lg mb-3 text-ink">1. Industry / Shoot Focus</label>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="industryGroup">
@@ -997,145 +1009,128 @@
                 </button>
               </div>
               <p id="industryTip" class="mt-3 text-xs font-medium text-muted bg-surfaceAlt border border-[var(--glass-border)] rounded-xl px-3.5 py-2.5">
-                Tip: Automotive shoots yield 6–8 reels per vehicle—ideal for keeping showroom inventory fresh all week.
+                Tip: Automotive shoots are built to showcase showroom inventory with crisp walkthroughs, specs, and weekly reels.
               </p>
             </div>
 
+            <!-- 2. Short-Form Reels / Month (4 - 16) -->
             <div class="relative z-10 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <label for="reelsSlider" class="font-display font-bold text-lg text-ink">2. Short-Form Reels / Month</label>
-                  <span id="weeklyCadencePill" class="ml-2 inline-block font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-byellow text-charcoal border border-charcoal">~4 reels/week</span>
+                  <span id="weeklyCadencePill" class="ml-2 inline-block font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-byellow text-charcoal border border-charcoal">~2 reels/week</span>
                 </div>
                 <div class="flex items-center gap-2">
                   <button type="button" onclick="stepValue('reels', -2)" class="w-9 h-9 rounded-lg border-2 border-[var(--border)] bg-surfaceAlt text-ink font-mono font-bold text-lg flex items-center justify-center hover:bg-byellow hover:text-charcoal cursor-pointer">-</button>
-                  <span id="reelsVal" class="font-mono font-bold text-xl w-10 text-center tabular-nums text-ink">16</span>
+                  <span id="reelsVal" class="font-mono font-bold text-xl w-10 text-center tabular-nums text-ink">8</span>
                   <button type="button" onclick="stepValue('reels', 2)" class="w-9 h-9 rounded-lg border-2 border-[var(--border)] bg-surfaceAlt text-ink font-mono font-bold text-lg flex items-center justify-center hover:bg-byellow hover:text-charcoal cursor-pointer">+</button>
                 </div>
               </div>
-              <input id="reelsSlider" type="range" min="4" max="36" step="2" value="16" class="betar-slider" oninput="playSound('tick'); updateCalculator()" />
+              <input id="reelsSlider" type="range" min="4" max="16" step="2" value="8" class="betar-slider" oninput="playSound('tick'); updateCalculator()" />
               <div class="flex justify-between font-mono text-[11px] text-muted">
-                <span>4 Reels</span>
-                <span>20+ Reels (10% Multi-Reel Savings)</span>
-                <span>36 Reels</span>
+                <span>4 Reels (Basic)</span>
+                <span>8 Reels (Standard)</span>
+                <span>12–16 Reels (Premium)</span>
               </div>
             </div>
 
+            <!-- 3. Editing & Production Level -->
+            <div class="relative z-10">
+              <label class="block font-display font-bold text-lg mb-3 text-ink">3. Editing &amp; Production Level</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="levelGroup">
+                <button type="button" onclick="playSound('click'); setLevel('basic')" data-level="basic" class="level-btn text-left p-3 rounded-xl border-2 border-[var(--border)] bg-surface text-ink cursor-pointer transition-colors">
+                  <div class="font-bold text-sm">Basic</div>
+                  <div class="text-[11px] opacity-75">Music &amp; basic effects</div>
+                </button>
+                <button type="button" onclick="playSound('click'); setLevel('standard')" data-level="standard" class="level-btn text-left p-3 rounded-xl border-2 border-[var(--border)] bg-ink text-cream cursor-pointer transition-colors">
+                  <div class="font-bold text-sm">Standard</div>
+                  <div class="text-[11px] opacity-80">Effects &amp; better planning</div>
+                </button>
+                <button type="button" onclick="playSound('click'); setLevel('premium')" data-level="premium" class="level-btn text-left p-3 rounded-xl border-2 border-[var(--border)] bg-surface text-ink cursor-pointer transition-colors">
+                  <div class="font-bold text-sm">Premium</div>
+                  <div class="text-[11px] opacity-75">Transitions &amp; full calendar</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4. Shoot Days / Month (1 - 4) -->
             <div class="relative z-10 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <label for="shootsSlider" class="font-display font-bold text-lg text-ink">3. On-Location Shoot Days / Month</label>
-                  <p id="shootNote" class="text-xs text-muted mt-0.5">Covers approx. 4–5 vehicles or product sets</p>
+                  <label for="shootsSlider" class="font-display font-bold text-lg text-ink">4. On-Location Shoot Days / Month</label>
+                  <p id="shootNote" class="text-xs text-muted mt-0.5">2 shoot days — ideal for steady weekly showroom posting</p>
                 </div>
                 <div class="flex items-center gap-2">
                   <button type="button" onclick="stepValue('shoots', -1)" class="w-9 h-9 rounded-lg border-2 border-[var(--border)] bg-surfaceAlt text-ink font-mono font-bold text-lg flex items-center justify-center hover:bg-byellow hover:text-charcoal cursor-pointer">-</button>
-                  <span id="shootsVal" class="font-mono font-bold text-xl w-10 text-center tabular-nums text-ink">4</span>
+                  <span id="shootsVal" class="font-mono font-bold text-xl w-10 text-center tabular-nums text-ink">2</span>
                   <button type="button" onclick="stepValue('shoots', 1)" class="w-9 h-9 rounded-lg border-2 border-[var(--border)] bg-surfaceAlt text-ink font-mono font-bold text-lg flex items-center justify-center hover:bg-byellow hover:text-charcoal cursor-pointer">+</button>
                 </div>
               </div>
-              <input id="shootsSlider" type="range" min="1" max="8" step="1" value="4" class="betar-slider slider-yellow" oninput="playSound('tick'); updateCalculator()" />
+              <input id="shootsSlider" type="range" min="1" max="4" step="1" value="2" class="betar-slider slider-yellow" oninput="playSound('tick'); updateCalculator()" />
               <div class="flex justify-between font-mono text-[11px] text-muted">
                 <span>1 Day</span>
+                <span>2 Days</span>
+                <span>3 Days</span>
                 <span>4 Days</span>
-                <span>8 Days</span>
               </div>
             </div>
 
-            <div class="relative z-10 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <label for="postersSlider" class="font-display font-bold text-lg text-ink">4. Posters &amp; Static Graphics / Month</label>
-                <div class="flex items-center gap-2">
-                  <button type="button" onclick="stepValue('posters', -2)" class="w-9 h-9 rounded-lg border-2 border-[var(--border)] bg-surfaceAlt text-ink font-mono font-bold text-lg flex items-center justify-center hover:bg-byellow hover:text-charcoal cursor-pointer">-</button>
-                  <span id="postersVal" class="font-mono font-bold text-xl w-10 text-center tabular-nums text-ink">8</span>
-                  <button type="button" onclick="stepValue('posters', 2)" class="w-9 h-9 rounded-lg border-2 border-[var(--border)] bg-surfaceAlt text-ink font-mono font-bold text-lg flex items-center justify-center hover:bg-byellow hover:text-charcoal cursor-pointer">+</button>
-                </div>
-              </div>
-              <input id="postersSlider" type="range" min="0" max="24" step="2" value="8" class="betar-slider slider-teal" oninput="playSound('tick'); updateCalculator()" />
-              <div class="flex justify-between font-mono text-[11px] text-muted">
-                <span>0 Posters</span>
-                <span>12 Posters</span>
-                <span>24 Posters</span>
-              </div>
-            </div>
-
+            <!-- 5. Official Add-On Services -->
             <div class="relative z-10">
-              <label class="block font-display font-bold text-lg mb-3 text-ink">5. Optional Add-Ons</label>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="addonsGrid">
-                <button type="button" onclick="toggleAddon('social')" id="addon-social" class="addon-card text-left p-3.5 rounded-xl border-2 border-[var(--border)] bg-surface text-ink hover:bg-surfaceAlt transition-colors cursor-pointer flex items-start justify-between gap-2">
+              <label class="block font-display font-bold text-lg mb-3 text-ink">5. Official Add-On Services</label>
+              <div class="grid grid-cols-1 gap-3" id="addonsGrid">
+                <button type="button" onclick="toggleAddon('captions')" id="addon-captions" class="addon-card text-left p-3.5 rounded-xl border-2 border-[var(--border)] bg-surface text-ink hover:bg-surfaceAlt transition-colors cursor-pointer flex items-center justify-between gap-3">
                   <div>
-                    <div class="font-bold text-sm">Social Media Handling</div>
-                    <div class="text-[11px] opacity-75">Scheduling &amp; page management</div>
+                    <div class="font-bold text-sm">Caption Writing (per reel)</div>
+                    <div class="text-[11px] opacity-75">Spec-accurate hooks &amp; buyer CTAs for every reel</div>
                   </div>
-                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-surfaceAlt text-ink border border-[var(--border)] shrink-0">+৳6,000</span>
+                  <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-surfaceAlt text-ink border border-[var(--border)] shrink-0">৳400–500/reel</span>
                 </button>
 
-                <button type="button" onclick="toggleAddon('color')" id="addon-color" class="addon-card text-left p-3.5 rounded-xl border-2 border-[var(--border)] bg-surface text-ink hover:bg-surfaceAlt transition-colors cursor-pointer flex items-start justify-between gap-2">
+                <button type="button" onclick="toggleAddon('photoshoot')" id="addon-photoshoot" class="addon-card text-left p-3.5 rounded-xl border-2 border-[var(--border)] bg-surface text-ink hover:bg-surfaceAlt transition-colors cursor-pointer flex items-center justify-between gap-3">
                   <div>
-                    <div class="font-bold text-sm">Pro Color &amp; Sound Design</div>
-                    <div class="text-[11px] opacity-75">Cinema grade + SFX mix</div>
+                    <div class="font-bold text-sm">Product / Car Photoshoot</div>
+                    <div class="text-[11px] opacity-75">Crisp exterior, interior &amp; detail stills for showroom feeds</div>
                   </div>
-                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-surfaceAlt text-ink border border-[var(--border)] shrink-0">+৳4,000</span>
+                  <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-surfaceAlt text-ink border border-[var(--border)] shrink-0">+৳4,000–5,000</span>
                 </button>
 
-                <button type="button" onclick="toggleAddon('captions')" id="addon-captions" class="addon-card text-left p-3.5 rounded-xl border-2 border-[var(--border)] bg-surface text-ink hover:bg-surfaceAlt transition-colors cursor-pointer flex items-start justify-between gap-2">
+                <button type="button" onclick="toggleAddon('strategy')" id="addon-strategy" class="addon-card text-left p-3.5 rounded-xl border-2 border-[var(--border)] bg-surface text-ink hover:bg-surfaceAlt transition-colors cursor-pointer flex items-center justify-between gap-3">
                   <div>
-                    <div class="font-bold text-sm">Caption &amp; Scriptwriting Pack</div>
-                    <div class="text-[11px] opacity-75">Hooks + spec-accurate copy</div>
+                    <div class="font-bold text-sm">Marketing &amp; Branding Strategy</div>
+                    <div class="text-[11px] opacity-75">Creative direction, logo, brand identity &amp; guideline doc</div>
                   </div>
-                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-surfaceAlt text-ink border border-[var(--border)] shrink-0">+৳3,000</span>
-                </button>
-
-                <button type="button" onclick="toggleAddon('rush')" id="addon-rush" class="addon-card text-left p-3.5 rounded-xl border-2 border-[var(--border)] bg-surface text-ink hover:bg-surfaceAlt transition-colors cursor-pointer flex items-start justify-between gap-2">
-                  <div>
-                    <div class="font-bold text-sm">48-Hour Rush Turnaround</div>
-                    <div class="text-[11px] opacity-75">Priority edit queue</div>
-                  </div>
-                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-surfaceAlt text-ink border border-[var(--border)] shrink-0">+৳5,000</span>
-                </button>
-
-                <button type="button" onclick="toggleAddon('ads')" id="addon-ads" class="addon-card sm:col-span-2 text-left p-3.5 rounded-xl border-2 border-[var(--border)] bg-surface text-ink hover:bg-surfaceAlt transition-colors cursor-pointer flex items-start justify-between gap-2">
-                  <div>
-                    <div class="font-bold text-sm">Paid Ad Campaign Setup</div>
-                    <div class="text-[11px] opacity-75">Meta ad structure &amp; creative testing (ad spend excluded)</div>
-                  </div>
-                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-surfaceAlt text-ink border border-[var(--border)] shrink-0">+৳7,500</span>
+                  <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-surfaceAlt text-ink border border-[var(--border)] shrink-0">+৳8,000–10,000</span>
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Right Column: Sticky Glass Live Quote Receipt Card -->
-          <div class="lg:col-span-5 lg:sticky lg:top-24 reveal" style="--stagger: 180ms;">
+          <!-- Right Column: Sticky Glass Live BDT Range Receipt Card -->
+          <div class="lg:col-span-5 min-w-0 lg:sticky lg:top-24 reveal" style="--stagger: 180ms;">
             <div class="glass-card glass-spotlight overflow-hidden">
               <div class="bg-bpink text-white px-6 py-4 border-b-2 border-[var(--border)] flex items-center justify-between gap-2 relative z-10">
-                <span class="font-mono text-xs font-bold uppercase tracking-wider">LIVE MONTHLY ESTIMATE</span>
+                <span class="font-mono text-xs font-bold uppercase tracking-wider">ESTIMATED BDT RANGE</span>
                 <span id="receiptIndustryTag" class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-charcoal text-paper">Automotive</span>
               </div>
 
               <div class="p-6 space-y-5 relative z-10">
                 <div>
-                  <div class="flex items-baseline gap-2">
-                    <span id="totalCostDisplay" class="font-display font-bold text-4xl sm:text-5xl tabular-nums text-ink">৳36,000</span>
-                    <span class="font-mono text-sm font-bold text-muted">/ month</span>
+                  <div class="font-display font-bold text-3xl sm:text-4xl tabular-nums text-ink leading-tight" id="totalCostDisplay">
+                    ৳18,000 – ৳25,000
                   </div>
-
-                  <div class="mt-3 flex flex-wrap items-center gap-2">
-                    <span id="perReelBadge" class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-byellow border-2 border-charcoal text-charcoal tabular-nums">
-                      ~৳2,250 / reel effective
-                    </span>
-                    <span id="discountBadge" class="hidden font-mono text-xs font-bold px-3 py-1 rounded-full bg-bteal border-2 border-charcoal text-white">
-                      10% Multi-Reel Savings Applied
-                    </span>
+                  <div class="font-mono text-xs font-bold text-muted mt-1" id="matchedTierLabel">
+                    Matched Tier: Standard – 8 Reels
                   </div>
                 </div>
 
                 <div class="border-t-2 border-dashed border-[var(--border)] pt-4 space-y-2.5 text-sm" id="receiptLineItems"></div>
 
                 <div class="bg-surfaceAlt border-2 border-[var(--border)] rounded-xl p-3.5 text-xs font-semibold text-ink space-y-1">
-                  <div class="font-mono text-[10px] uppercase text-muted mb-1">INCLUDED IN EVERY RETAINER</div>
-                  <div>✓ 1 Revision Round / Deliverable</div>
-                  <div>✓ Weekly Publishing Cadence</div>
-                  <div>✓ Licensed Audio &amp; Fonts</div>
+                  <div class="font-mono text-[10px] uppercase text-muted mb-1">PRICING NOTE</div>
+                  <p class="font-medium text-muted leading-relaxed">
+                    Final price depends on location, shoot days and editing level. Contact us for an exact quote.
+                  </p>
                 </div>
 
                 <div class="space-y-3 pt-1">
@@ -1189,9 +1184,9 @@
           <div class="p-6 flex-1 flex flex-col justify-between relative z-10">
             <div>
               <p class="font-bold text-base text-ink">Monthly Showroom Reel Engine</p>
-              <p class="text-sm text-muted mt-1.5">Consistent weekly inventory walkthroughs, detail cuts, and full page management so buyers see fresh stock every week.</p>
+              <p class="text-sm text-muted mt-1.5">Consistent weekly inventory walkthroughs, detail cuts, and full content calendar so buyers see fresh stock every week.</p>
               <div class="mt-4 font-mono text-xs font-bold text-ink bg-surfaceAlt border border-[var(--border)] rounded-lg px-3 py-2">
-                4–6 Vehicles/mo • 6–8 Reels/car • Full Page Handling
+                12 Reels/mo • Full Calendar • Car Photoshoot
               </div>
             </div>
             <div class="mt-5">
@@ -1215,9 +1210,9 @@
           <div class="p-6 flex-1 flex flex-col justify-between relative z-10">
             <div>
               <p class="font-bold text-base text-ink">Launch Reels &amp; Story System</p>
-              <p class="text-sm text-muted mt-1.5">Fast-cut beverage cinematography, ambience reels, and drop-day story graphics built for Dhanmondi &amp; Banani footfall.</p>
+              <p class="text-sm text-muted mt-1.5">Fast-cut beverage cinematography, ambience reels, and drop-day story graphics built for Dhaka footfall.</p>
               <div class="mt-4 font-mono text-xs font-bold text-ink bg-surfaceAlt border border-[var(--border)] rounded-lg px-3 py-2">
-                12 Reels/mo • 2 Shoot Days • Cafe Visuals
+                4–8 Reels/mo • Caption Writing • Cafe Visuals
               </div>
             </div>
             <div class="mt-5">
@@ -1240,10 +1235,10 @@
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between relative z-10">
             <div>
-              <p class="font-bold text-base text-ink">Arrival Posters &amp; Spec Reels</p>
-              <p class="text-sm text-muted mt-1.5">High-contrast arrival posters paired with 30-second spec breakdowns to answer buyer questions before they DM.</p>
+              <p class="font-bold text-base text-ink">Arrival Photos &amp; Spec Reels</p>
+              <p class="text-sm text-muted mt-1.5">High-contrast car photoshoots paired with 30-second spec breakdowns to answer buyer questions before they DM.</p>
               <div class="mt-4 font-mono text-xs font-bold text-ink bg-surfaceAlt border border-[var(--border)] rounded-lg px-3 py-2">
-                16 Reels/mo • 12 Arrival Posters • Weekly Calendar
+                8 Reels/mo • Car Photoshoot • Weekly Planning
               </div>
             </div>
             <div class="mt-5">
@@ -1266,10 +1261,10 @@
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between relative z-10">
             <div>
-              <p class="font-bold text-base text-ink">Brand Refresh &amp; Carousel System</p>
-              <p class="text-sm text-muted mt-1.5">Editorial static templates, reusable reels typography kits, and a structured caption playbook for an apparel label.</p>
+              <p class="font-bold text-base text-ink">Brand Strategy &amp; Identity System</p>
+              <p class="text-sm text-muted mt-1.5">Logo design, brand guideline document, and repeatable short-form visual templates for monthly drops.</p>
               <div class="mt-4 font-mono text-xs font-bold text-ink bg-surfaceAlt border border-[var(--border)] rounded-lg px-3 py-2">
-                20 Static Assets • Reels Templates • Caption Playbook
+                Brand Strategy Package • Logo &amp; Guideline Doc
               </div>
             </div>
             <div class="mt-5">
@@ -1330,82 +1325,164 @@
       </div>
     </section>
 
-    <!-- ==================== 8. TRANSPARENT PACKAGES ==================== -->
+    <!-- ==================== 8. OFFICIAL SERVICES & PRICING SECTION ==================== -->
     <section id="pricing" class="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
-      <div class="max-w-2xl mb-12 reveal">
-        <div class="font-mono text-xs font-bold uppercase tracking-widest text-bpink mb-2">READY-MADE RETAINERS</div>
-        <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink">Transparent monthly plans.</h2>
+      <div class="max-w-3xl mb-12 reveal">
+        <div class="font-mono text-xs font-bold uppercase tracking-widest text-bpink mb-2">SERVICES &amp; PRICING</div>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink leading-tight">
+          Social Media Reel Packages.
+        </h2>
+        <p class="text-muted mt-3 text-base sm:text-lg font-medium">
+          Content that moves your showroom. Reels, photos and brand strategy built for the automotive industry.
+        </p>
       </div>
 
+      <!-- 3 Social Media Reel Packages -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        <!-- Basic Reels – 4 Reels -->
         <div class="reveal glass-card glass-spotlight glass-card-hover p-7 flex flex-col justify-between" style="--stagger: 50ms;">
           <div class="relative z-10">
-            <div class="font-mono text-xs font-bold uppercase text-muted">STARTER DROP</div>
-            <div class="font-display font-bold text-4xl mt-2 tabular-nums text-ink">৳22,000<span class="text-base font-mono text-muted">/mo</span></div>
-            <p class="text-sm text-muted mt-2">For cafes, founders, and growing brands starting a consistent weekly rhythm.</p>
+            <div class="font-mono text-xs font-bold uppercase text-muted">BASIC REELS – 4 REELS</div>
+            <div class="font-display font-bold text-3xl sm:text-4xl mt-2 tabular-nums text-ink">৳8,000 – 12,000</div>
+            <p class="text-sm text-muted mt-2">Good for showrooms starting out with short-form video.</p>
             <ul class="mt-6 space-y-2.5 text-sm font-medium border-t border-[var(--glass-border)] pt-5 text-ink">
-              <li>✓ 8 Short-Form Reels / month</li>
-              <li>✓ 2 On-Location Shoot Days</li>
-              <li>✓ 6 Posters / Static Graphics</li>
-              <li>✓ Tailored Captions</li>
-              <li>✓ 1 Revision Round / deliverable</li>
+              <li>✓ 4 professional reels</li>
+              <li>✓ Shooting and editing</li>
+              <li>✓ Music and basic effects</li>
             </ul>
           </div>
           <div class="relative z-10 mt-8 space-y-2.5">
-            <button onclick="playSound('click'); loadPlanInCalculator('starter')" class="w-full brutal-btn bg-surface text-ink font-bold py-3 rounded-xl text-sm cursor-pointer hover:bg-surfaceAlt">
+            <button onclick="playSound('click'); loadPlanInCalculator('basic')" class="w-full brutal-btn bg-surface text-ink font-bold py-3 rounded-xl text-sm cursor-pointer hover:bg-surfaceAlt">
               Customize in Calculator
             </button>
-            <button onclick="playSound('click'); openBriefModal(false, 'Starter Drop (৳22,000/mo)')" class="w-full brutal-btn brutal-accent-edge bg-ink text-cream font-bold py-3 rounded-xl text-sm cursor-pointer">
-              Book This Plan
+            <button onclick="playSound('click'); openBriefModal(false, 'Basic Reels – 4 Reels (৳8,000 – 12,000)')" class="w-full brutal-btn brutal-accent-edge bg-ink text-cream font-bold py-3 rounded-xl text-sm cursor-pointer">
+              Book Basic Reels
             </button>
           </div>
         </div>
 
+        <!-- Standard – 8 Reels (Most Popular) -->
         <div class="reveal glass-card glass-spotlight glass-card-hover overflow-hidden flex flex-col justify-between relative" style="--stagger: 150ms;">
           <div class="bg-bpink text-white px-7 py-3 border-b-2 border-[var(--border)] flex items-center justify-between relative z-10">
-            <span class="font-mono text-xs font-bold uppercase">SHOWROOM STANDARD</span>
+            <span class="font-mono text-xs font-bold uppercase">STANDARD – 8 REELS</span>
             <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-byellow text-charcoal border border-charcoal">MOST POPULAR</span>
           </div>
           <div class="p-7 flex-1 flex flex-col justify-between relative z-10">
             <div>
-              <div class="font-display font-bold text-4xl tabular-nums text-ink">৳45,000<span class="text-base font-mono text-muted">/mo</span></div>
-              <p class="text-sm text-muted mt-2">Our flagship engine for car showrooms &amp; high-volume retail teams in Dhaka.</p>
+              <div class="font-display font-bold text-3xl sm:text-4xl tabular-nums text-ink">৳18,000 – 25,000</div>
+              <p class="text-sm text-muted mt-2">Good for showrooms that want steady weekly posting.</p>
               <ul class="mt-6 space-y-2.5 text-sm font-medium border-t border-[var(--glass-border)] pt-5 text-ink">
-                <li>✓ 20–24 Short-Form Reels / month</li>
-                <li>✓ 4–5 On-Location Shoot Days</li>
-                <li>✓ 10 Arrival &amp; Offer Posters</li>
-                <li>✓ Full Social Handling &amp; Scheduling</li>
-                <li>✓ Monthly Performance Review</li>
+                <li>✓ 8 professional reels</li>
+                <li>✓ Shooting and editing</li>
+                <li>✓ Music and effects</li>
+                <li>✓ Better planning of content</li>
               </ul>
             </div>
             <div class="mt-8 space-y-2.5">
-              <button onclick="playSound('click'); loadPlanInCalculator('showroom')" class="w-full brutal-btn bg-byellow text-charcoal font-bold py-3 rounded-xl text-sm cursor-pointer">
+              <button onclick="playSound('click'); loadPlanInCalculator('standard')" class="w-full brutal-btn bg-byellow text-charcoal font-bold py-3 rounded-xl text-sm cursor-pointer">
                 Customize in Calculator
               </button>
-              <button onclick="playSound('click'); openBriefModal(false, 'Showroom Standard (৳45,000/mo)')" class="w-full brutal-btn brutal-accent-edge bg-ink text-cream font-bold py-3 rounded-xl text-sm cursor-pointer">
-                Book This Plan
+              <button onclick="playSound('click'); openBriefModal(false, 'Standard – 8 Reels (৳18,000 – 25,000)')" class="w-full brutal-btn brutal-accent-edge bg-ink text-cream font-bold py-3 rounded-xl text-sm cursor-pointer">
+                Book Standard Plan
               </button>
             </div>
           </div>
         </div>
 
+        <!-- Premium – 12 Reels -->
         <div class="reveal glass-card glass-spotlight glass-card-hover p-7 flex flex-col justify-between" style="--stagger: 250ms;">
           <div class="relative z-10">
-            <div class="font-mono text-xs font-bold uppercase text-bteal">FULL STUDIO PARTNER</div>
-            <div class="font-display font-bold text-4xl mt-2 text-ink">Custom</div>
-            <p class="text-sm text-muted mt-2">For multi-branch showrooms and brands needing a dedicated monthly crew.</p>
+            <div class="font-mono text-xs font-bold uppercase text-bteal">PREMIUM – 12 REELS</div>
+            <div class="font-display font-bold text-3xl sm:text-4xl mt-2 tabular-nums text-ink">৳28,000 – 40,000</div>
+            <p class="text-sm text-muted mt-2">Good for showrooms that want to dominate their local market online.</p>
             <ul class="mt-6 space-y-2.5 text-sm font-medium border-t border-[var(--glass-border)] pt-5 text-ink">
-              <li>✓ 30+ Short-Form Reels / month</li>
-              <li>✓ Multi-Location / Showroom Shoots</li>
-              <li>✓ Paid Ad Creative Testing</li>
-              <li>✓ Priority 48-Hour Turnaround</li>
-              <li>✓ Dedicated Account Lead</li>
+              <li>✓ 12 professional reels</li>
+              <li>✓ Shooting and editing</li>
+              <li>✓ Music, effects and transitions</li>
+              <li>✓ Full content calendar</li>
             </ul>
           </div>
           <div class="relative z-10 mt-8 space-y-2.5">
-            <button onclick="playSound('click'); openBriefModal(false, 'Full Studio Partner (Custom)')" class="w-full brutal-btn bg-bteal text-white font-bold py-3 rounded-xl text-sm cursor-pointer hover:bg-charcoal">
-              Request Custom Scope →
+            <button onclick="playSound('click'); loadPlanInCalculator('premium')" class="w-full brutal-btn bg-surface text-ink font-bold py-3 rounded-xl text-sm cursor-pointer hover:bg-surfaceAlt">
+              Customize in Calculator
             </button>
+            <button onclick="playSound('click'); openBriefModal(false, 'Premium – 12 Reels (৳28,000 – 40,000)')" class="w-full brutal-btn bg-bteal text-white font-bold py-3 rounded-xl text-sm cursor-pointer hover:bg-charcoal">
+              Book Premium Plan →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exact Quote Note -->
+      <p class="reveal text-center font-mono text-xs text-muted mt-6">
+        Final price depends on location, shoot days and editing level. Contact us for an exact quote.
+      </p>
+
+      <!-- Add-On Services Table + Brand Strategy Package -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-12">
+        <!-- Add-On Services Table -->
+        <div class="lg:col-span-6 reveal glass-card glass-spotlight overflow-hidden flex flex-col justify-between" style="--stagger: 80ms;">
+          <div class="bg-surfaceAlt px-6 py-4 border-b-2 border-[var(--border)] flex items-center justify-between relative z-10">
+            <span class="font-display font-bold text-lg text-ink">Add-On Services</span>
+            <span class="font-mono text-[11px] font-bold uppercase text-bpink">BDT (৳)</span>
+          </div>
+          <div class="p-6 relative z-10 flex-1 flex flex-col justify-between">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b-2 border-[var(--border)] font-mono text-[11px] uppercase text-muted">
+                    <th class="pb-3 pr-4">Service</th>
+                    <th class="pb-3 text-right">Price (৳)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--glass-border)] text-sm font-semibold text-ink">
+                  <tr>
+                    <td class="py-3.5 pr-4">Caption writing (per reel)</td>
+                    <td class="py-3.5 text-right font-mono font-bold tabular-nums">৳400 – 500</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3.5 pr-4">Product / car photoshoot</td>
+                    <td class="py-3.5 text-right font-mono font-bold tabular-nums">৳4,000 – 5,000</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3.5 pr-4">Marketing &amp; branding strategy</td>
+                    <td class="py-3.5 text-right font-mono font-bold tabular-nums">৳8,000 – 10,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="mt-6">
+              <button onclick="playSound('click'); openBriefModal(false, 'Product / Car Photoshoot (৳4,000 – 5,000)')" class="w-full brutal-btn bg-surface text-ink font-bold py-3 rounded-xl text-sm cursor-pointer hover:bg-byellow hover:text-charcoal">
+                Book an Add-On Service →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Brand Strategy Package Card -->
+        <div class="lg:col-span-6 reveal glass-card glass-spotlight overflow-hidden flex flex-col justify-between" style="--stagger: 160ms;">
+          <div class="bg-bteal text-white px-6 py-4 border-b-2 border-[var(--border)] flex items-center justify-between relative z-10">
+            <span class="font-display font-bold text-lg">Brand Strategy Package</span>
+            <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-charcoal text-paper">IDENTITY</span>
+          </div>
+          <div class="p-6 relative z-10 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-xs font-bold uppercase text-muted">STARTING FROM</div>
+              <div class="font-display font-bold text-3xl sm:text-4xl mt-1 tabular-nums text-ink">৳8,000 – 10,000</div>
+              <p class="text-sm text-muted mt-2">Build a brand that people remember. Our strategy package includes:</p>
+              <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm font-medium text-ink">
+                <li>✓ Marketing and branding strategy</li>
+                <li>✓ Creative direction</li>
+                <li>✓ Logo design</li>
+                <li>✓ Brand identity</li>
+                <li class="sm:col-span-2">✓ Brand guideline document</li>
+              </ul>
+            </div>
+            <div class="mt-6">
+              <button onclick="playSound('click'); openBriefModal(false, 'Brand Strategy Package (৳8,000 – 10,000)')" class="w-full brutal-btn brutal-accent-edge bg-ink text-cream font-bold py-3 rounded-xl text-sm cursor-pointer">
+                Book Brand Strategy Package →
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1445,7 +1522,7 @@
             <span class="faq-icon font-mono text-xl shrink-0 transition-transform">+</span>
           </button>
           <div class="faq-body hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t border-[var(--glass-border)] pt-3">
-            No—ad spend, influencer/talent fees, location fees, and out-of-area travel are excluded so our production pricing stays completely transparent. Paid ad setup can be added separately.
+            No—ad spend, influencer/talent fees, location fees, and out-of-area travel are excluded so our production pricing stays completely transparent.
           </div>
         </div>
 
@@ -1473,7 +1550,7 @@
 
     <!-- ==================== 10. BOTTOM GLASS CTA BANNER ==================== -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-      <div class="reveal glass-card !bg-byellow/95 text-charcoal p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+      <div class="reveal glass-card !bg-byellow/95 text-charcoal p-7 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
         <div class="max-w-2xl">
           <span class="font-mono text-xs font-bold uppercase px-3 py-1 rounded-full bg-charcoal text-paper">READY WHEN YOU ARE</span>
           <h2 class="font-display font-bold text-3xl sm:text-5xl text-charcoal mt-4 leading-tight">
@@ -1483,7 +1560,7 @@
             Let's map out your next 30 days of reels and shoot dates in 15 minutes.
           </p>
         </div>
-        <div class="flex flex-wrap gap-3.5 shrink-0">
+        <div class="flex flex-wrap gap-3 shrink-0">
           <button onclick="playSound('click'); openBriefModal(false)" class="brutal-btn bg-charcoal text-paper font-bold px-6 py-4 rounded-xl text-sm sm:text-base cursor-pointer">
             Book a 15-Min Discovery Call
           </button>
@@ -1524,13 +1601,12 @@
                 <circle cx="45" cy="44.5" r="4.2" fill="#161618" stroke="#EF3B74" stroke-width="2"/>
               </svg>
             </span>
-            <span class="font-display font-bold text-5xl tracking-tight text-ink leading-none">BETAR</span>
+            <span class="font-display font-bold text-4xl sm:text-5xl tracking-tight text-ink leading-none">BETAR Inc.</span>
           </a>
           <p class="font-mono text-xs text-muted leading-relaxed">
-            Short-Form Production &amp; Marketing Agency • Dhaka, Bangladesh
+            Short-Form Production &amp; Marketing Agency • Bashundhara, Dhaka
           </p>
 
-          <!-- Live Status Badge -->
           <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border-2 border-[var(--border)] bg-surfaceAlt">
             <span class="relative flex h-2.5 w-2.5">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-bteal opacity-75"></span>
@@ -1539,7 +1615,6 @@
             <span class="font-mono text-[11px] font-bold text-ink">Accepting New Clients • Monthly Retainers Open</span>
           </div>
 
-          <!-- Tactile Social Links -->
           <div class="flex items-center gap-2.5 pt-2">
             <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" aria-label="Instagram" class="brutal-pill bg-surfaceAlt text-ink w-10 h-10 flex items-center justify-center hover:bg-bpink hover:text-white">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
@@ -1564,7 +1639,7 @@
             <li><a href="#work" onclick="playSound('click')" class="hover:text-bpink transition-colors">Selected Work</a></li>
             <li><a href="#calculator" onclick="playSound('click')" class="hover:text-bpink transition-colors">Cost Calculator ৳</a></li>
             <li><a href="#process" onclick="playSound('click')" class="hover:text-bpink transition-colors">6-Step Process</a></li>
-            <li><a href="#pricing" onclick="playSound('click')" class="hover:text-bpink transition-colors">Monthly Pricing</a></li>
+            <li><a href="#pricing" onclick="playSound('click')" class="hover:text-bpink transition-colors">Pricing &amp; Packages</a></li>
             <li><a href="#faq" onclick="playSound('click')" class="hover:text-bpink transition-colors">FAQ</a></li>
           </ul>
         </div>
@@ -1582,14 +1657,16 @@
             <div class="text-ink font-semibold">
               Call: <a href="tel:+8801890368833" onclick="playSound('click')" class="hover:text-bpink underline underline-offset-4">+880 1890-368833</a>
             </div>
-            <div class="text-ink font-semibold">
-              Email: <a href="mailto:hello@betar.agency" onclick="playSound('click')" class="hover:text-bpink underline underline-offset-4">hello@betar.agency</a>
+            <div class="text-ink font-semibold break-all">
+              Email: <a href="mailto:betar.inc0000@gmail.com" onclick="playSound('click')" class="hover:text-bpink underline underline-offset-4">betar.inc0000@gmail.com</a>
             </div>
-            <div class="text-xs text-muted font-mono pt-1">
+            <div class="text-xs text-muted pt-1 leading-relaxed">
+              <span class="font-mono font-bold text-ink block uppercase">Office Location</span>
+              Plot: 15, Block: B, Bashundhara<br/>
+              Dhaka-1229, Bangladesh
+            </div>
+            <div class="text-xs text-muted font-mono">
               Sat – Thu • 10:00 AM – 8:00 PM BST
-            </div>
-            <div class="text-xs text-muted">
-              Dhaka Metro • On-Location Shoots Across BD
             </div>
           </div>
         </div>
@@ -1616,15 +1693,15 @@
 
       <!-- Bottom Legal Bar -->
       <div class="mt-12 pt-6 border-t border-[var(--glass-border)] flex flex-col sm:flex-row justify-between gap-2 text-xs text-muted font-mono">
-        <span>© 2026 BETAR Marketing Agency. All rights reserved.</span>
-        <span>Built in Dhaka • BDT ৳ Transparent Pricing</span>
+        <span>© 2026 BETAR Inc. All rights reserved.</span>
+        <span>Bashundhara, Dhaka-1229 • BDT ৳ Transparent Pricing</span>
       </div>
     </div>
   </footer>
 
   <!-- ==================== FLOATING FROSTED-GLASS BACK-TO-TOP WITH CIRCULAR PROGRESS RING ==================== -->
-  <button id="backToTopBtn" onclick="scrollToTop()" aria-label="Back to top" title="Back to top" class="fixed bottom-6 right-6 z-40 glass-card !rounded-full w-14 h-14 flex items-center justify-center cursor-pointer opacity-0 pointer-events-none translate-y-4 hover:scale-105 group">
-    <svg class="w-12 h-12 -rotate-90 absolute inset-0 m-auto" viewBox="0 0 48 48" aria-hidden="true">
+  <button id="backToTopBtn" onclick="scrollToTop()" aria-label="Back to top" title="Back to top" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 glass-card !rounded-full w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center cursor-pointer opacity-0 pointer-events-none translate-y-4 hover:scale-105 group">
+    <svg class="w-11 h-11 sm:w-12 sm:h-12 -rotate-90 absolute inset-0 m-auto" viewBox="0 0 48 48" aria-hidden="true">
       <circle cx="24" cy="24" r="20" fill="none" stroke="var(--glass-border)" stroke-width="3" />
       <circle id="scrollRingCircle" cx="24" cy="24" r="20" fill="none" stroke="url(#betarRingGrad)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66" />
       <defs>
@@ -1641,15 +1718,14 @@
   </button>
 
   <!-- ==================== CASE STUDY BREAKDOWN MODAL ==================== -->
-  <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
-    <div class="glass-card w-full max-w-lg max-h-[90vh] overflow-y-auto">
+  <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="glass-card w-full max-w-lg max-h-[90dvh] overflow-y-auto">
       <div id="caseModalHeader" class="bg-bpink text-white px-6 py-4 border-b-2 border-[var(--border)] flex items-center justify-between sticky top-0 z-20">
         <span id="caseModalTag" class="font-mono text-xs font-bold uppercase">CASE STUDY</span>
         <button onclick="playSound('click'); closeModal('caseModal')" class="w-8 h-8 rounded-lg bg-charcoal text-paper font-mono font-bold cursor-pointer">✕</button>
       </div>
       <div class="p-6 space-y-4">
         <h3 id="caseModalTitle" class="font-display font-bold text-2xl text-ink">Project Title</h3>
-        <!-- Optional Real Reel / Video Embed (populated via BETAR_CONFIG.workMedia) -->
         <div id="caseModalMedia" class="hidden rounded-xl overflow-hidden border-2 border-[var(--border)] bg-charcoal"></div>
         <div>
           <div class="font-mono text-[11px] font-bold uppercase text-muted">OBJECTIVE</div>
@@ -1675,8 +1751,8 @@
   </div>
 
   <!-- ==================== PROJECT BRIEF / BOOK A SHOOT MODAL ==================== -->
-  <div id="briefModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
-    <div class="glass-card w-full max-w-lg max-h-[90vh] overflow-y-auto">
+  <div id="briefModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="glass-card w-full max-w-lg max-h-[90dvh] overflow-y-auto">
       <div class="bg-charcoal text-paper px-6 py-4 border-b-2 border-[var(--border)] flex items-center justify-between sticky top-0 z-20">
         <div>
           <span class="font-mono text-[11px] font-bold uppercase text-byellow">BOOK A SHOOT / PROJECT BRIEF</span>
@@ -1711,17 +1787,18 @@
           <label class="block font-mono text-xs font-bold uppercase mb-1.5 text-ink">Service / Package</label>
           <select id="briefService" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[var(--border)] bg-surfaceAlt text-ink focus:bg-surface focus:outline-none text-sm font-medium cursor-pointer">
             <option value="Custom Calculator Quote">Custom Calculator Quote</option>
-            <option value="Showroom Standard (৳45,000/mo)">Showroom Standard (৳45,000/mo)</option>
-            <option value="Starter Drop (৳22,000/mo)">Starter Drop (৳22,000/mo)</option>
-            <option value="Full Studio Partner (Custom)">Full Studio Partner (Custom)</option>
-            <option value="Automotive Reels & Cinematography">Automotive Reels &amp; Cinematography</option>
-            <option value="Social Media Account Handling">Social Media Account Handling</option>
+            <option value="Basic Reels – 4 Reels (৳8,000 – 12,000)">Basic Reels – 4 Reels (৳8,000 – 12,000)</option>
+            <option value="Standard – 8 Reels (৳18,000 – 25,000)">Standard – 8 Reels (৳18,000 – 25,000)</option>
+            <option value="Premium – 12 Reels (৳28,000 – 40,000)">Premium – 12 Reels (৳28,000 – 40,000)</option>
+            <option value="Brand Strategy Package (৳8,000 – 10,000)">Brand Strategy Package (৳8,000 – 10,000)</option>
+            <option value="Product / Car Photoshoot (৳4,000 – 5,000)">Product / Car Photoshoot (৳4,000 – 5,000)</option>
+            <option value="Caption Writing (৳400 – 500/reel)">Caption Writing (৳400 – 500/reel)</option>
           </select>
         </div>
 
         <div>
           <label class="block font-mono text-xs font-bold uppercase mb-1.5 text-ink">Notes / Shoot Goals</label>
-          <textarea id="briefNotes" rows="3" placeholder="Tell us about your inventory, target start date, or preferred shoot days..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[var(--border)] bg-surfaceAlt text-ink focus:bg-surface focus:outline-none text-sm font-medium"></textarea>
+          <textarea id="briefNotes" rows="3" placeholder="Tell us about your showroom location, vehicles, or preferred shoot days..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[var(--border)] bg-surfaceAlt text-ink focus:bg-surface focus:outline-none text-sm font-medium"></textarea>
         </div>
 
         <button type="submit" id="briefSubmitBtn" class="w-full brutal-btn bg-bpink text-white font-bold py-3.5 rounded-xl text-sm cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
@@ -1754,8 +1831,8 @@
   </div>
 
   <!-- ==================== SCOPE, TERMS & PRIVACY INFO MODAL ==================== -->
-  <div id="termsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
-    <div class="glass-card w-full max-w-lg max-h-[85vh] overflow-y-auto">
+  <div id="termsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="glass-card w-full max-w-lg max-h-[85dvh] overflow-y-auto">
       <div class="bg-bteal text-white px-6 py-4 border-b-2 border-[var(--border)] flex items-center justify-between sticky top-0 z-20">
         <span id="termsModalTitle" class="font-mono text-xs font-bold uppercase">SCOPE &amp; AGENCY TERMS</span>
         <button onclick="playSound('click'); closeModal('termsModal')" class="w-8 h-8 rounded-lg bg-charcoal text-paper font-mono font-bold cursor-pointer">✕</button>
@@ -1765,18 +1842,16 @@
   </div>
 
   <!-- ==================== FLOATING TOAST NOTIFICATION (BOTTOM-LEFT) ==================== -->
-  <div id="toast" class="fixed bottom-6 left-6 z-50 hidden glass-card !bg-charcoal/95 text-paper px-4 py-3 font-mono text-xs font-bold max-w-xs">
+  <div id="toast" class="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-50 hidden glass-card !bg-charcoal/95 text-paper px-4 py-3 font-mono text-xs font-bold max-w-xs">
     Copied!
   </div>
 
   <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
   <script>
     // ---------- CENTRALIZED BRAND & MEDIA CONFIG ----------
-    // Upload your logo.png or media files to GitHub, then paste paths/URLs below.
-    // Leave any media field empty ("") to keep the built-in editorial SVG / color blocks.
     const BETAR_CONFIG = {
-      logoUrl: "logo.png",     // Auto-loads in Navbar, Footer & Favicon; falls back to SVG radio emblem if not uploaded yet
-      heroReelVideo: "",       // Optional: "assets/hero-reel.mp4" or YouTube Shorts embed URL
+      logoUrl: "logo.png",
+      heroReelVideo: "",
       workMedia: {
         dhakaCarHouse: { coverImage: "", reelEmbedUrl: "" },
         kaloRoastery:  { coverImage: "", reelEmbedUrl: "" },
@@ -1785,7 +1860,7 @@
       }
     };
 
-    // ---------- LIVE INTEGRATIONS CONFIG (EXACT) ----------
+    // ---------- LIVE INTEGRATIONS CONFIG ----------
     const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxNjX_FXkdG9JszoxWF3DEt3oxoO12_e0GoTcXbGDq3eMdEh_rFL_ipJ2TxVtlUjOqhCg/exec";
     const WHATSAPP_NUMBER = "8801890368833";
 
@@ -1800,7 +1875,6 @@
     }
 
     function applyBetarConfig() {
-      // 1. Auto-upgrade Logo in Navbar, Footer & Browser Tab Favicon if logo.png exists
       if (BETAR_CONFIG.logoUrl) {
         const probe = new Image();
         probe.onload = () => {
@@ -1828,7 +1902,6 @@
         probe.src = BETAR_CONFIG.logoUrl;
       }
 
-      // 2. Optional Hero Reel Video
       if (BETAR_CONFIG.heroReelVideo) {
         const slot = document.getElementById('heroMediaSlot');
         if (slot) {
@@ -1836,7 +1909,6 @@
         }
       }
 
-      // 3. Optional Work Card Cover Photos
       Object.keys(BETAR_CONFIG.workMedia || {}).forEach((key) => {
         const media = BETAR_CONFIG.workMedia[key];
         if (!media || !media.coverImage) return;
@@ -1886,10 +1958,8 @@
       const now = ctx.currentTime;
 
       if (type === 'tick') {
-        // Rate-limit slider ticks to keep drags silky smooth
         if (now - lastTickTime < 0.045) return;
         lastTickTime = now;
-
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'triangle';
@@ -1902,7 +1972,6 @@
         osc.start(now);
         osc.stop(now + 0.03);
       } else if (type === 'click') {
-        // Crisp, soft mechanical click
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
@@ -1915,7 +1984,6 @@
         osc.start(now);
         osc.stop(now + 0.05);
       } else if (type === 'toggle') {
-        // Warm tactile pop for theme & add-ons
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
@@ -1928,7 +1996,6 @@
         osc.start(now);
         osc.stop(now + 0.08);
       } else if (type === 'success') {
-        // Pleasant two-note confirmation chime
         [523.25, 659.25].forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -1992,7 +2059,7 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
     );
 
     document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
@@ -2010,7 +2077,7 @@
     const progressBar = document.getElementById('scrollProgressBar');
     const backToTopBtn = document.getElementById('backToTopBtn');
     const scrollRingCircle = document.getElementById('scrollRingCircle');
-    const RING_CIRCUMFERENCE = 2 * Math.PI * 20; // r = 20 => ~125.66
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 20;
     const navLinks = document.querySelectorAll('#desktopNav .nav-link');
     const spySections = ['services', 'work', 'calculator', 'process', 'pricing'];
 
@@ -2059,50 +2126,42 @@
 
     window.addEventListener('scroll', handleScroll, { passive: true });
 
-    // ---------- CALCULATOR STATE & ANIMATED NUMBER COUNTER ----------
+    // ---------- OFFICIAL BDT RANGE CALCULATOR STATE & LOGIC ----------
     const calcState = {
       industry: 'automotive',
-      reels: 16,
-      shoots: 4,
-      posters: 8,
+      reels: 8,
+      level: 'standard',
+      shoots: 2,
       addons: {
-        social: false,
-        color: false,
         captions: false,
-        rush: false,
-        ads: false
+        photoshoot: false,
+        strategy: false
       }
     };
 
     const INDUSTRY_META = {
       automotive: {
         label: 'Automotive',
-        multiplier: 1.0,
-        tip: 'Tip: Automotive shoots yield 6–8 reels per vehicle—ideal for keeping showroom inventory fresh all week.'
+        tip: 'Tip: Automotive shoots are built to showcase showroom inventory with crisp walkthroughs, specs, and weekly reels.'
       },
       brand: {
         label: 'Brand & E-Com',
-        multiplier: 1.0,
-        tip: 'Tip: Pair 12–16 product reels with 8+ static posters for clean catalog & launch drops.'
+        tip: 'Tip: Pair 8–12 product reels with a Product Photoshoot or Brand Strategy Package for launch drops.'
       },
       cafe: {
         label: 'Cafe & Lifestyle',
-        multiplier: 0.95,
-        tip: 'Tip: 2–3 shoot days per month easily capture menu highlights, ambience, and weekend crowd energy.'
+        tip: 'Tip: Standard 8 Reels keeps your weekly feed active with menu highlights, ambience, and weekend crowd energy.'
       },
       founder: {
         label: 'Founder / Personal',
-        multiplier: 0.9,
-        tip: 'Tip: Batch-film 12–16 talking-head & BTS reels in just 2 focused shoot days.'
+        tip: 'Tip: Batch-film 4–8 talking-head & BTS reels in 1–2 focused shoot days with Caption Writing added.'
       }
     };
 
-    const ADDON_PRICES = {
-      social: { name: 'Social Media Handling & Scheduling', price: 6000 },
-      color: { name: 'Pro Color Grading & Sound Design', price: 4000 },
-      captions: { name: 'Caption & Scriptwriting Pack', price: 3000 },
-      rush: { name: '48-Hour Rush Turnaround', price: 5000 },
-      ads: { name: 'Paid Ad Campaign Setup', price: 7500 }
+    const LEVEL_META = {
+      basic:    { label: 'Basic Editing',    desc: 'Music & basic effects',         minPerReel: 2000, maxPerReel: 3000 },
+      standard: { label: 'Standard Editing', desc: 'Music, effects & planning',     minPerReel: 2250, maxPerReel: 3125 },
+      premium:  { label: 'Premium Editing',  desc: 'Transitions & full calendar',   minPerReel: 2333.33, maxPerReel: 3333.33 }
     };
 
     const CASE_STUDIES = {
@@ -2111,57 +2170,62 @@
         headerBg: 'bg-bpink text-white',
         title: 'Dhaka Car House',
         objective: 'Maintain a consistent weekly online showroom presence so buyers can inspect fresh inventory without waiting for occasional uploads.',
-        deliverables: '24 Reels/mo, 10 Posters, Full Social Handling & Captions',
-        cadence: '4–5 Shoot Days/mo (4–6 vehicles covered)',
-        preset: 'showroom'
+        deliverables: '12 Reels/mo, Full Content Calendar, Captions & Car Photoshoot',
+        cadence: '3 Shoot Days/mo (Showroom Inventory)',
+        preset: 'premium'
       },
       kaloRoastery: {
         tag: 'LIFESTYLE',
         headerBg: 'bg-byellow text-charcoal',
         title: 'Kalo Roastery',
         objective: 'Drive weekend footfall and seasonal cold-brew orders with punchy visual reels and story drop graphics.',
-        deliverables: '12 Reels/mo, 6 Posters, Caption Pack',
-        cadence: '2 Shoot Days/mo (Menu & Ambience)',
-        preset: 'starter'
+        deliverables: '4–8 Reels/mo, Music & Effects, Caption Writing',
+        cadence: '1–2 Shoot Days/mo (Menu & Ambience)',
+        preset: 'basic'
       },
       apexMotors: {
         tag: 'AUTOMOTIVE',
         headerBg: 'bg-bteal text-white',
         title: 'Apex Motors BD',
-        objective: 'Turn every new unit arrival into a structured week of spec reels and high-contrast arrival posters.',
-        deliverables: '16 Reels/mo, 12 Arrival Posters, Weekly Calendar',
-        cadence: '4 Shoot Days/mo',
-        preset: 'brand'
+        objective: 'Turn every new unit arrival into a structured week of spec reels and high-contrast arrival photos.',
+        deliverables: '8 Reels/mo, Better Planning, Car Photoshoot',
+        cadence: '2 Shoot Days/mo',
+        preset: 'standard'
       },
       studioBare: {
         tag: 'DESIGN',
         headerBg: 'bg-charcoal text-paper',
         title: 'Studio Bare',
-        objective: 'Build a cohesive visual grid and repeatable short-form template system for monthly apparel drops.',
-        deliverables: '16 Reels/mo, 20 Static Assets, Caption Playbook',
-        cadence: '3 Shoot Days/mo',
-        preset: 'brand'
+        objective: 'Build a cohesive visual grid, brand identity, and repeatable short-form reels system for monthly drops.',
+        deliverables: '8 Reels/mo + Brand Strategy Package (Logo & Guideline Doc)',
+        cadence: '2 Shoot Days/mo',
+        preset: 'standard'
       }
     };
 
     let lastQuoteSummary = '';
     let submittedBriefText = '';
     let reelPlaying = true;
-    let displayedTotal = 36000;
+    let displayedMin = 18000;
+    let displayedMax = 25000;
     let totalAnimFrame = null;
 
     function formatBDT(amount) {
       return '৳' + Math.round(amount).toLocaleString('en-IN');
     }
 
-    function animateTotalCost(target) {
+    function animateTotalRange(targetMin, targetMax) {
       const el = document.getElementById('totalCostDisplay');
-      const start = displayedTotal;
-      const diff = target - start;
-      if (diff === 0) {
-        el.textContent = formatBDT(target);
+      const startMin = displayedMin;
+      const startMax = displayedMax;
+      const diffMin = targetMin - startMin;
+      const diffMax = targetMax - startMax;
+
+      if (diffMin === 0 && diffMax === 0) {
+        el.textContent = `${formatBDT(targetMin)} – ${formatBDT(targetMax)}`;
         return;
       }
+
       if (totalAnimFrame) cancelAnimationFrame(totalAnimFrame);
       const duration = 220;
       const startTime = performance.now();
@@ -2169,13 +2233,15 @@
       function step(now) {
         const t = Math.min(1, (now - startTime) / duration);
         const eased = 1 - Math.pow(1 - t, 3);
-        const current = start + diff * eased;
-        el.textContent = formatBDT(current);
+        const curMin = startMin + diffMin * eased;
+        const curMax = startMax + diffMax * eased;
+        el.textContent = `${formatBDT(curMin)} – ${formatBDT(curMax)}`;
         if (t < 1) {
           totalAnimFrame = requestAnimationFrame(step);
         } else {
-          displayedTotal = target;
-          el.textContent = formatBDT(target);
+          displayedMin = targetMin;
+          displayedMax = targetMax;
+          el.textContent = `${formatBDT(targetMin)} – ${formatBDT(targetMax)}`;
         }
       }
       totalAnimFrame = requestAnimationFrame(step);
@@ -2233,7 +2299,7 @@
       btn.textContent = reelPlaying ? '❚❚ PAUSE' : '▶ PLAY';
     }
 
-    // ---------- CALCULATOR LOGIC ----------
+    // ---------- CALCULATOR CONTROLS ----------
     function setIndustry(ind) {
       calcState.industry = ind;
       document.querySelectorAll('.ind-btn').forEach((btn) => {
@@ -2245,6 +2311,18 @@
       });
       document.getElementById('industryTip').textContent = INDUSTRY_META[ind].tip;
       document.getElementById('receiptIndustryTag').textContent = INDUSTRY_META[ind].label;
+      updateCalculator();
+    }
+
+    function setLevel(lvl) {
+      calcState.level = lvl;
+      document.querySelectorAll('.level-btn').forEach((btn) => {
+        const active = btn.dataset.level === lvl;
+        btn.classList.toggle('bg-ink', active);
+        btn.classList.toggle('text-cream', active);
+        btn.classList.toggle('bg-surface', !active);
+        btn.classList.toggle('text-ink', !active);
+      });
       updateCalculator();
     }
 
@@ -2279,32 +2357,27 @@
     }
 
     function applyPreset(preset) {
-      if (preset === 'starter') {
-        calcState.industry = 'cafe';
+      if (preset === 'basic') {
+        calcState.industry = 'automotive';
+        calcState.level = 'basic';
+        document.getElementById('reelsSlider').value = 4;
+        document.getElementById('shootsSlider').value = 1;
+        calcState.addons = { captions: false, photoshoot: false, strategy: false };
+      } else if (preset === 'standard' || preset === 'reset') {
+        calcState.industry = 'automotive';
+        calcState.level = 'standard';
         document.getElementById('reelsSlider').value = 8;
         document.getElementById('shootsSlider').value = 2;
-        document.getElementById('postersSlider').value = 6;
-        calcState.addons = { social: false, color: false, captions: true, rush: false, ads: false };
-      } else if (preset === 'showroom') {
+        calcState.addons = { captions: false, photoshoot: false, strategy: false };
+      } else if (preset === 'premium') {
         calcState.industry = 'automotive';
-        document.getElementById('reelsSlider').value = 24;
-        document.getElementById('shootsSlider').value = 4;
-        document.getElementById('postersSlider').value = 10;
-        calcState.addons = { social: true, color: false, captions: true, rush: false, ads: false };
-      } else if (preset === 'brand') {
-        calcState.industry = 'brand';
-        document.getElementById('reelsSlider').value = 16;
+        calcState.level = 'premium';
+        document.getElementById('reelsSlider').value = 12;
         document.getElementById('shootsSlider').value = 3;
-        document.getElementById('postersSlider').value = 10;
-        calcState.addons = { social: true, color: true, captions: false, rush: false, ads: false };
-      } else {
-        calcState.industry = 'automotive';
-        document.getElementById('reelsSlider').value = 16;
-        document.getElementById('shootsSlider').value = 4;
-        document.getElementById('postersSlider').value = 8;
-        calcState.addons = { social: false, color: false, captions: false, rush: false, ads: false };
+        calcState.addons = { captions: false, photoshoot: false, strategy: false };
       }
       setIndustry(calcState.industry);
+      setLevel(calcState.level);
       syncAddonUI();
       updateCalculator();
     }
@@ -2317,99 +2390,120 @@
     function updateCalculator() {
       const reels = parseInt(document.getElementById('reelsSlider').value, 10);
       const shoots = parseInt(document.getElementById('shootsSlider').value, 10);
-      const posters = parseInt(document.getElementById('postersSlider').value, 10);
+      const lvl = LEVEL_META[calcState.level];
 
       calcState.reels = reels;
       calcState.shoots = shoots;
-      calcState.posters = posters;
 
       document.getElementById('reelsVal').textContent = reels;
       document.getElementById('shootsVal').textContent = shoots;
-      document.getElementById('postersVal').textContent = posters;
 
       const weekly = (reels / 4).toFixed(reels % 4 === 0 ? 0 : 1);
       document.getElementById('weeklyCadencePill').textContent = `~${weekly} reels/week`;
-      document.getElementById('shootNote').textContent =
-        shoots === 1
-          ? 'Covers approx. 1–2 vehicles or product sets'
-          : `Covers approx. ${shoots}–${shoots + 1} vehicles or product sets`;
 
-      const mult = INDUSTRY_META[calcState.industry].multiplier;
-      const reelsCost = Math.round(reels * 1200 * mult);
-      const shootsCost = Math.round(shoots * 3500 * mult);
-      const postersCost = posters * 450;
+      const shootNotes = {
+        1: '1 shoot day — great for starter reels & single showroom visit',
+        2: '2 shoot days — ideal for steady weekly showroom posting',
+        3: '3 shoot days — built for high-volume inventory & full calendar',
+        4: '4 shoot days — maximum weekly coverage across multiple drops'
+      };
+      document.getElementById('shootNote').textContent = shootNotes[shoots] || `${shoots} shoot days/month`;
 
-      const discount = reels >= 20 ? Math.round(reelsCost * 0.10) : 0;
+      // Base Reels & Editing Range (matches exact official tiers)
+      let baseMin = Math.round((reels * lvl.minPerReel) / 500) * 500;
+      let baseMax = Math.round((reels * lvl.maxPerReel) / 500) * 500;
 
-      let addonsTotal = 0;
-      const activeAddons = [];
-      Object.keys(calcState.addons).forEach((key) => {
-        if (calcState.addons[key]) {
-          addonsTotal += ADDON_PRICES[key].price;
-          activeAddons.push(ADDON_PRICES[key]);
-        }
-      });
+      // Snap exact official package combinations
+      let matchedTier = `Custom (${reels} Reels • ${lvl.label})`;
+      if (reels === 4 && calcState.level === 'basic') {
+        baseMin = 8000; baseMax = 12000;
+        matchedTier = 'Matched Tier: Basic Reels – 4 Reels';
+      } else if (reels === 8 && calcState.level === 'standard') {
+        baseMin = 18000; baseMax = 25000;
+        matchedTier = 'Matched Tier: Standard – 8 Reels (Most Popular)';
+      } else if (reels === 12 && calcState.level === 'premium') {
+        baseMin = 28000; baseMax = 40000;
+        matchedTier = 'Matched Tier: Premium – 12 Reels';
+      }
 
-      const grandTotal = reelsCost - discount + shootsCost + postersCost + addonsTotal;
-      const effectivePerReel = Math.round(grandTotal / reels);
+      // Extra shoot day adjustment beyond expected tier cadence
+      const includedShoots = reels <= 4 ? 1 : reels <= 8 ? 2 : 3;
+      const extraShoots = Math.max(0, shoots - includedShoots);
+      const extraShootMin = extraShoots * 2000;
+      const extraShootMax = extraShoots * 3000;
 
-      animateTotalCost(grandTotal);
-      document.getElementById('perReelBadge').textContent = `~${formatBDT(effectivePerReel)} / reel effective`;
-
-      const discountBadge = document.getElementById('discountBadge');
-      discountBadge.classList.toggle('hidden', discount === 0);
+      let totalMin = baseMin + extraShootMin;
+      let totalMax = baseMax + extraShootMax;
 
       let linesHTML = `
-        <div class="flex justify-between">
-          <span class="text-muted">Reels Production &amp; Editing (${reels} reels)</span>
-          <span class="font-mono font-bold tabular-nums text-ink">${formatBDT(reelsCost)}</span>
-        </div>
-        <div class="flex justify-between">
-          <span class="text-muted">Shoot Days &amp; Cinematography (${shoots} ${shoots === 1 ? 'day' : 'days'})</span>
-          <span class="font-mono font-bold tabular-nums text-ink">${formatBDT(shootsCost)}</span>
+        <div class="flex justify-between gap-2">
+          <span class="text-muted">${reels} Reels (${lvl.label})</span>
+          <span class="font-mono font-bold tabular-nums text-ink">${formatBDT(baseMin)} – ${formatBDT(baseMax)}</span>
         </div>
       `;
 
-      if (posters > 0) {
+      if (extraShoots > 0) {
         linesHTML += `
-          <div class="flex justify-between">
-            <span class="text-muted">Posters &amp; Graphics (${posters} designs)</span>
-            <span class="font-mono font-bold tabular-nums text-ink">${formatBDT(postersCost)}</span>
+          <div class="flex justify-between gap-2">
+            <span class="text-muted">Extra Shoot Day (${extraShoots})</span>
+            <span class="font-mono font-bold tabular-nums text-ink">+${formatBDT(extraShootMin)} – ${formatBDT(extraShootMax)}</span>
           </div>
         `;
       }
 
-      activeAddons.forEach((a) => {
-        linesHTML += `
-          <div class="flex justify-between">
-            <span class="text-muted">${a.name}</span>
-            <span class="font-mono font-bold tabular-nums text-ink">+${formatBDT(a.price)}</span>
-          </div>
-        `;
-      });
+      const activeAddons = [];
 
-      if (discount > 0) {
+      if (calcState.addons.captions) {
+        const capMin = reels * 400;
+        const capMax = reels * 500;
+        totalMin += capMin;
+        totalMax += capMax;
+        activeAddons.push(`Caption Writing (${reels} reels)`);
         linesHTML += `
-          <div class="flex justify-between text-bteal font-semibold">
-            <span>Multi-Reel Volume Discount (10%)</span>
-            <span class="font-mono font-bold tabular-nums">-${formatBDT(discount)}</span>
+          <div class="flex justify-between gap-2">
+            <span class="text-muted">Caption Writing (${reels} × ৳400–500)</span>
+            <span class="font-mono font-bold tabular-nums text-ink">+${formatBDT(capMin)} – ${formatBDT(capMax)}</span>
           </div>
         `;
       }
 
+      if (calcState.addons.photoshoot) {
+        totalMin += 4000;
+        totalMax += 5000;
+        activeAddons.push('Product / Car Photoshoot');
+        linesHTML += `
+          <div class="flex justify-between gap-2">
+            <span class="text-muted">Product / Car Photoshoot</span>
+            <span class="font-mono font-bold tabular-nums text-ink">+৳4,000 – ৳5,000</span>
+          </div>
+        `;
+      }
+
+      if (calcState.addons.strategy) {
+        totalMin += 8000;
+        totalMax += 10000;
+        activeAddons.push('Marketing & Branding Strategy');
+        linesHTML += `
+          <div class="flex justify-between gap-2">
+            <span class="text-muted">Marketing &amp; Branding Strategy</span>
+            <span class="font-mono font-bold tabular-nums text-ink">+৳8,000 – ৳10,000</span>
+          </div>
+        `;
+      }
+
+      animateTotalRange(totalMin, totalMax);
+      document.getElementById('matchedTierLabel').textContent = matchedTier;
       document.getElementById('receiptLineItems').innerHTML = linesHTML;
 
-      const addonListText = activeAddons.length
-        ? activeAddons.map((a) => a.name).join(', ')
-        : 'None';
+      const addonListText = activeAddons.length ? activeAddons.join(', ') : 'None';
 
       lastQuoteSummary =
-        `BETAR Monthly Estimate (${INDUSTRY_META[calcState.industry].label})\n` +
+        `BETAR Inc. Estimate (${INDUSTRY_META[calcState.industry].label})\n` +
         `• Reels: ${reels}/month (~${weekly}/week)\n` +
+        `• Level: ${lvl.label} (${lvl.desc})\n` +
         `• Shoot Days: ${shoots}/month\n` +
-        `• Posters: ${posters}/month\n` +
         `• Add-Ons: ${addonListText}\n` +
-        `• Estimated Total: ${formatBDT(grandTotal)}/month (~${formatBDT(effectivePerReel)}/reel)`;
+        `• Estimated Range: ${formatBDT(totalMin)} – ${formatBDT(totalMax)}`;
     }
 
     // ---------- CLIPBOARD HELPER (iFrame Safe) ----------
@@ -2442,7 +2536,7 @@
     }
 
     function sendQuoteOnWhatsApp() {
-      const msg = `Hi BETAR Team! Here is my monthly estimate from the website:\n\n${lastQuoteSummary}`;
+      const msg = `Hi BETAR Inc. Team! Here is my estimate from the website:\n\n${lastQuoteSummary}`;
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
       window.open(url, '_blank', 'noopener,noreferrer');
     }
@@ -2506,7 +2600,7 @@
       if (type === 'terms') {
         titleEl.textContent = 'SCOPE & AGENCY TERMS';
         bodyEl.innerHTML = `
-          <p><strong>1. Deliverables &amp; Estimates:</strong> Monthly reel counts (typically 6–8 reels per vehicle or shoot session) and poster quantities are confirmed in writing before production begins.</p>
+          <p><strong>1. Deliverables &amp; Estimates:</strong> Final package pricing depends on showroom location, shoot days, and editing level, and is confirmed in writing before production begins.</p>
           <p><strong>2. Revisions:</strong> Every retainer includes 1 focused revision round per deliverable. Major concept pivots after approval are quoted separately.</p>
           <p><strong>3. Exclusions:</strong> Paid ad spend, boosting budgets, influencer/talent fees, location permits, and out-of-Dhaka travel are excluded unless explicitly listed in writing.</p>
           <p><strong>4. Notice Period:</strong> Monthly retainers are flexible—either party may pause or conclude with 30 days' written notice.</p>
@@ -2514,9 +2608,9 @@
       } else {
         titleEl.textContent = 'PRIVACY POLICY';
         bodyEl.innerHTML = `
-          <p><strong>Lead Information:</strong> Details submitted through our Project Brief form (Name, Business, WhatsApp number, and project goals) are used solely to prepare your production proposal and schedule shoots.</p>
-          <p><strong>No Third-Party Selling:</strong> BETAR never sells, rents, or shares your contact details or showroom inventory data with third parties.</p>
-          <p><strong>Contact:</strong> To update or remove your inquiry data, message us on WhatsApp at <strong>+880 1890-368833</strong> or email <strong>hello@betar.agency</strong>.</p>
+          <p><strong>Lead Information:</strong> Details submitted through our Project Brief form (Name, Business, WhatsApp number, and project goals) are used solely by <strong>BETAR Inc.</strong> to prepare your production proposal and schedule shoots.</p>
+          <p><strong>No Third-Party Selling:</strong> BETAR Inc. never sells, rents, or shares your contact details or showroom inventory data with third parties.</p>
+          <p><strong>Contact:</strong> Plot: 15, Block: B, Bashundhara, Dhaka-1229, Bangladesh • WhatsApp: <strong>+880 1890-368833</strong> • Email: <strong>betar.inc0000@gmail.com</strong>.</p>
         `;
       }
 
@@ -2577,7 +2671,6 @@
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending...';
 
-      // Send URLSearchParams to Google Sheets Apps Script Webhook (survives 302 redirect reliably)
       const params = new URLSearchParams({
         name: name,
         phone: phone,
@@ -2595,7 +2688,7 @@
       } catch (err) {}
 
       submittedBriefText =
-        `Hi BETAR Team! New Project Brief:\n` +
+        `Hi BETAR Inc. Team! New Project Brief:\n` +
         `• Name: ${name}\n` +
         `• Phone/WhatsApp: ${phone}\n` +
         `• Business/Showroom: ${business}\n` +
@@ -2644,7 +2737,6 @@
       });
     });
 
-    // Close open modals with Escape key
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         ['caseModal', 'briefModal', 'termsModal'].forEach(closeModal);
