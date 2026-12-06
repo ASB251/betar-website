@@ -11,8 +11,8 @@
   <meta property="og:description" content="Reels &amp; content that actually move inventory. Estimate your monthly BDT production stack instantly." />
   <meta property="og:type" content="website" />
 
-  <!-- Inline SVG Favicon (BETAR Pink Badge) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23EF3B74' stroke='%23161618' stroke-width='5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black, sans-serif' font-weight='900' font-size='36' fill='%23FAF8F3'%3EB%3C/text%3E%3C/svg%3E" />
+  <!-- Inline SVG Favicon (BETAR Vintage Radio Emblem — auto-upgrades to logo.png if present) -->
+  <link id="betarFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FAF8F3'/%3E%3Cpath d='M16 14 L44 26' stroke='%23EF3B74' stroke-width='5' stroke-linecap='round'/%3E%3Crect x='11' y='24' width='42' height='28' rx='7' fill='%2327A5B5' transform='translate(-2 2)'/%3E%3Crect x='11' y='24' width='42' height='28' rx='7' fill='%23F2C12E' transform='translate(2 -2)'/%3E%3Crect x='11' y='24' width='42' height='28' rx='7' fill='%23161618' stroke='%23EF3B74' stroke-width='2.5'/%3E%3Crect x='16' y='29' width='22' height='7' rx='2' fill='%2327A5B5'/%3E%3Cline x1='24' y1='29' x2='24' y2='36' stroke='%23EF3B74' stroke-width='2.5'/%3E%3Crect x='16' y='39' width='20' height='9' rx='2' fill='%23FAF8F3' opacity='0.85'/%3E%3Ccircle cx='44' cy='34' r='4' fill='%23F2C12E' stroke='%23FAF8F3' stroke-width='1.5'/%3E%3Ccircle cx='44' cy='45' r='4' fill='%23EF3B74' stroke='%23FAF8F3' stroke-width='1.5'/%3E%3C/svg%3E" />
 
   <!-- Theme Pre-Init Script (Prevents Flash of Wrong Theme) -->
   <script>
@@ -479,8 +479,25 @@
   <!-- ==================== 1. STICKY FROSTED GLASS TOP NAVIGATION ==================== -->
   <header class="sticky top-0 z-40 glass-nav transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <!-- Left: BETAR Wordmark + DHAKA Pill -->
+      <!-- Left: BETAR Radio Logo Badge + Wordmark + DHAKA Pill -->
       <a href="#" onclick="playSound('click')" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
+        <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border-2 border-[var(--border)] bg-paper shadow-[2px_2px_0px_var(--shadow)] flex items-center justify-center overflow-hidden group-hover:-rotate-6 transition-transform shrink-0">
+          <img id="navLogoImg" alt="BETAR Logo" class="hidden w-full h-full object-contain p-0.5" />
+          <svg id="navLogoSvg" viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M17 12 L44 24" stroke="#EF3B74" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M17 12 L44 24" stroke="#161618" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M17 24 V19 C17 17.5 18.2 16.5 20 16.5 H44 C45.8 16.5 47 17.5 47 19 V24" stroke="#27A5B5" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="9" y="25" width="44" height="29" rx="7" fill="#27A5B5"/>
+            <rect x="13" y="21" width="44" height="29" rx="7" fill="#F2C12E"/>
+            <rect x="11" y="23" width="44" height="29" rx="7" fill="#161618" stroke="#EF3B74" stroke-width="2.5"/>
+            <rect x="16" y="28" width="21" height="7" rx="2" fill="#27A5B5"/>
+            <line x1="18" y1="31.5" x2="35" y2="31.5" stroke="#F2C12E" stroke-width="1.5"/>
+            <line x1="25" y1="28" x2="25" y2="35" stroke="#EF3B74" stroke-width="2.5"/>
+            <rect x="16" y="38" width="20" height="10" rx="2" fill="#FAF8F3" opacity="0.88"/>
+            <circle cx="45" cy="33.5" r="4.2" fill="#161618" stroke="#F2C12E" stroke-width="2"/>
+            <circle cx="45" cy="44.5" r="4.2" fill="#161618" stroke="#EF3B74" stroke-width="2"/>
+          </svg>
+        </span>
         <span class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink">BETAR</span>
         <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full border-2 border-[var(--border)] bg-surface text-ink group-hover:bg-byellow group-hover:text-charcoal transition-colors">
           DHAKA
@@ -671,17 +688,20 @@
                       <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-bteal text-white border border-charcoal">COLOR GRADED</span>
                     </div>
 
-                    <svg viewBox="0 0 260 110" class="w-full h-24 my-1" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                      <rect x="8" y="88" width="244" height="4" rx="2" fill="#161618"/>
-                      <path d="M28 76 L46 46 C54 34 72 28 96 28 L162 28 C184 28 198 38 210 50 L234 56 C242 58 246 64 246 72 L246 78 L28 78 Z" fill="#161618"/>
-                      <path d="M62 48 L78 34 L152 34 L182 48 Z" fill="#FAF8F3"/>
-                      <line x1="118" y1="34" x2="114" y2="48" stroke="#161618" stroke-width="3"/>
-                      <circle cx="72" cy="78" r="16" fill="#FAF8F3" stroke="#161618" stroke-width="4"/>
-                      <circle cx="72" cy="78" r="6" fill="#EF3B74"/>
-                      <circle cx="196" cy="78" r="16" fill="#FAF8F3" stroke="#161618" stroke-width="4"/>
-                      <circle cx="196" cy="78" r="6" fill="#EF3B74"/>
-                      <rect x="228" y="61" width="12" height="5" rx="2" fill="#F2C12E"/>
-                    </svg>
+                    <!-- Auto-populated by BETAR_CONFIG.heroReelVideo if configured; otherwise shows stylized SVG -->
+                    <div id="heroMediaSlot">
+                      <svg viewBox="0 0 260 110" class="w-full h-24 my-1" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect x="8" y="88" width="244" height="4" rx="2" fill="#161618"/>
+                        <path d="M28 76 L46 46 C54 34 72 28 96 28 L162 28 C184 28 198 38 210 50 L234 56 C242 58 246 64 246 72 L246 78 L28 78 Z" fill="#161618"/>
+                        <path d="M62 48 L78 34 L152 34 L182 48 Z" fill="#FAF8F3"/>
+                        <line x1="118" y1="34" x2="114" y2="48" stroke="#161618" stroke-width="3"/>
+                        <circle cx="72" cy="78" r="16" fill="#FAF8F3" stroke="#161618" stroke-width="4"/>
+                        <circle cx="72" cy="78" r="6" fill="#EF3B74"/>
+                        <circle cx="196" cy="78" r="16" fill="#FAF8F3" stroke="#161618" stroke-width="4"/>
+                        <circle cx="196" cy="78" r="6" fill="#EF3B74"/>
+                        <rect x="228" y="61" width="12" height="5" rx="2" fill="#F2C12E"/>
+                      </svg>
+                    </div>
 
                     <div class="mt-2 bg-charcoal text-paper px-3 py-2 rounded-lg text-center">
                       <p class="font-display font-bold text-sm leading-snug">
@@ -1156,13 +1176,15 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="workGrid">
-        <article data-category="automotive" class="work-card reveal glass-card glass-spotlight glass-card-hover overflow-hidden flex flex-col" style="--stagger: 50ms;">
-          <div class="bg-bpink/95 text-white p-6 border-b-2 border-[var(--border)] flex items-end justify-between min-h-[160px] relative z-10">
-            <div>
+        <article data-category="automotive" data-case="dhakaCarHouse" class="work-card reveal glass-card glass-spotlight glass-card-hover overflow-hidden flex flex-col" style="--stagger: 50ms;">
+          <div class="work-cover bg-bpink/95 text-white p-6 border-b-2 border-[var(--border)] flex items-end justify-between min-h-[160px] relative z-10 overflow-hidden">
+            <img class="work-cover-img hidden absolute inset-0 w-full h-full object-cover" alt="Dhaka Car House" />
+            <div class="work-cover-scrim hidden absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/30 to-transparent"></div>
+            <div class="relative z-10">
               <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-charcoal text-paper">AUTOMOTIVE</span>
               <h3 class="font-display font-bold text-3xl mt-3">Dhaka Car House</h3>
             </div>
-            <div class="font-mono text-4xl font-bold opacity-25 select-none">01</div>
+            <div class="relative z-10 font-mono text-4xl font-bold opacity-25 select-none">01</div>
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between relative z-10">
             <div>
@@ -1180,13 +1202,15 @@
           </div>
         </article>
 
-        <article data-category="lifestyle" class="work-card reveal glass-card glass-spotlight glass-card-hover overflow-hidden flex flex-col" style="--stagger: 140ms;">
-          <div class="bg-byellow/95 text-charcoal p-6 border-b-2 border-[var(--border)] flex items-end justify-between min-h-[160px] relative z-10">
-            <div>
+        <article data-category="lifestyle" data-case="kaloRoastery" class="work-card reveal glass-card glass-spotlight glass-card-hover overflow-hidden flex flex-col" style="--stagger: 140ms;">
+          <div class="work-cover bg-byellow/95 text-charcoal p-6 border-b-2 border-[var(--border)] flex items-end justify-between min-h-[160px] relative z-10 overflow-hidden">
+            <img class="work-cover-img hidden absolute inset-0 w-full h-full object-cover" alt="Kalo Roastery" />
+            <div class="work-cover-scrim hidden absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/30 to-transparent"></div>
+            <div class="relative z-10">
               <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-charcoal text-paper">LIFESTYLE</span>
               <h3 class="font-display font-bold text-3xl mt-3">Kalo Roastery</h3>
             </div>
-            <div class="font-mono text-4xl font-bold opacity-20 select-none">02</div>
+            <div class="relative z-10 font-mono text-4xl font-bold opacity-20 select-none">02</div>
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between relative z-10">
             <div>
@@ -1204,13 +1228,15 @@
           </div>
         </article>
 
-        <article data-category="automotive" class="work-card reveal glass-card glass-spotlight glass-card-hover overflow-hidden flex flex-col" style="--stagger: 230ms;">
-          <div class="bg-bteal/95 text-white p-6 border-b-2 border-[var(--border)] flex items-end justify-between min-h-[160px] relative z-10">
-            <div>
+        <article data-category="automotive" data-case="apexMotors" class="work-card reveal glass-card glass-spotlight glass-card-hover overflow-hidden flex flex-col" style="--stagger: 230ms;">
+          <div class="work-cover bg-bteal/95 text-white p-6 border-b-2 border-[var(--border)] flex items-end justify-between min-h-[160px] relative z-10 overflow-hidden">
+            <img class="work-cover-img hidden absolute inset-0 w-full h-full object-cover" alt="Apex Motors BD" />
+            <div class="work-cover-scrim hidden absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/30 to-transparent"></div>
+            <div class="relative z-10">
               <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-charcoal text-paper">AUTOMOTIVE</span>
               <h3 class="font-display font-bold text-3xl mt-3">Apex Motors BD</h3>
             </div>
-            <div class="font-mono text-4xl font-bold opacity-25 select-none">03</div>
+            <div class="relative z-10 font-mono text-4xl font-bold opacity-25 select-none">03</div>
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between relative z-10">
             <div>
@@ -1228,13 +1254,15 @@
           </div>
         </article>
 
-        <article data-category="design" class="work-card reveal glass-card glass-spotlight glass-card-hover overflow-hidden flex flex-col" style="--stagger: 320ms;">
-          <div class="bg-charcoal text-paper p-6 border-b-2 border-[var(--border)] flex items-end justify-between min-h-[160px] relative z-10">
-            <div>
+        <article data-category="design" data-case="studioBare" class="work-card reveal glass-card glass-spotlight glass-card-hover overflow-hidden flex flex-col" style="--stagger: 320ms;">
+          <div class="work-cover bg-charcoal text-paper p-6 border-b-2 border-[var(--border)] flex items-end justify-between min-h-[160px] relative z-10 overflow-hidden">
+            <img class="work-cover-img hidden absolute inset-0 w-full h-full object-cover" alt="Studio Bare" />
+            <div class="work-cover-scrim hidden absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/30 to-transparent"></div>
+            <div class="relative z-10">
               <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-byellow text-charcoal">DESIGN</span>
               <h3 class="font-display font-bold text-3xl mt-3">Studio Bare</h3>
             </div>
-            <div class="font-mono text-4xl font-bold opacity-25 select-none">04</div>
+            <div class="relative z-10 font-mono text-4xl font-bold opacity-25 select-none">04</div>
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between relative z-10">
             <div>
@@ -1478,7 +1506,26 @@
 
         <!-- Column 1: Brand & Socials -->
         <div class="lg:col-span-4 space-y-4 reveal" style="--stagger: 40ms;">
-          <a href="#" onclick="playSound('click')" class="inline-block font-display font-bold text-5xl tracking-tight text-ink leading-none">BETAR</a>
+          <a href="#" onclick="playSound('click')" class="inline-flex items-center gap-3 group">
+            <span class="w-12 h-12 rounded-2xl border-2 border-[var(--border)] bg-paper shadow-[3px_3px_0px_var(--shadow)] flex items-center justify-center overflow-hidden group-hover:-rotate-6 transition-transform shrink-0">
+              <img id="footerLogoImg" alt="BETAR Logo" class="hidden w-full h-full object-contain p-1" />
+              <svg id="footerLogoSvg" viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M17 12 L44 24" stroke="#EF3B74" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M17 12 L44 24" stroke="#161618" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M17 24 V19 C17 17.5 18.2 16.5 20 16.5 H44 C45.8 16.5 47 17.5 47 19 V24" stroke="#27A5B5" stroke-width="3.5" stroke-linecap="round"/>
+                <rect x="9" y="25" width="44" height="29" rx="7" fill="#27A5B5"/>
+                <rect x="13" y="21" width="44" height="29" rx="7" fill="#F2C12E"/>
+                <rect x="11" y="23" width="44" height="29" rx="7" fill="#161618" stroke="#EF3B74" stroke-width="2.5"/>
+                <rect x="16" y="28" width="21" height="7" rx="2" fill="#27A5B5"/>
+                <line x1="18" y1="31.5" x2="35" y2="31.5" stroke="#F2C12E" stroke-width="1.5"/>
+                <line x1="25" y1="28" x2="25" y2="35" stroke="#EF3B74" stroke-width="2.5"/>
+                <rect x="16" y="38" width="20" height="10" rx="2" fill="#FAF8F3" opacity="0.88"/>
+                <circle cx="45" cy="33.5" r="4.2" fill="#161618" stroke="#F2C12E" stroke-width="2"/>
+                <circle cx="45" cy="44.5" r="4.2" fill="#161618" stroke="#EF3B74" stroke-width="2"/>
+              </svg>
+            </span>
+            <span class="font-display font-bold text-5xl tracking-tight text-ink leading-none">BETAR</span>
+          </a>
           <p class="font-mono text-xs text-muted leading-relaxed">
             Short-Form Production &amp; Marketing Agency • Dhaka, Bangladesh
           </p>
@@ -1595,13 +1642,15 @@
 
   <!-- ==================== CASE STUDY BREAKDOWN MODAL ==================== -->
   <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
-    <div class="glass-card w-full max-w-lg overflow-hidden">
-      <div id="caseModalHeader" class="bg-bpink text-white px-6 py-4 border-b-2 border-[var(--border)] flex items-center justify-between">
+    <div class="glass-card w-full max-w-lg max-h-[90vh] overflow-y-auto">
+      <div id="caseModalHeader" class="bg-bpink text-white px-6 py-4 border-b-2 border-[var(--border)] flex items-center justify-between sticky top-0 z-20">
         <span id="caseModalTag" class="font-mono text-xs font-bold uppercase">CASE STUDY</span>
         <button onclick="playSound('click'); closeModal('caseModal')" class="w-8 h-8 rounded-lg bg-charcoal text-paper font-mono font-bold cursor-pointer">✕</button>
       </div>
       <div class="p-6 space-y-4">
         <h3 id="caseModalTitle" class="font-display font-bold text-2xl text-ink">Project Title</h3>
+        <!-- Optional Real Reel / Video Embed (populated via BETAR_CONFIG.workMedia) -->
+        <div id="caseModalMedia" class="hidden rounded-xl overflow-hidden border-2 border-[var(--border)] bg-charcoal"></div>
         <div>
           <div class="font-mono text-[11px] font-bold uppercase text-muted">OBJECTIVE</div>
           <p id="caseModalObj" class="text-sm text-ink mt-1"></p>
@@ -1722,9 +1771,91 @@
 
   <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
   <script>
+    // ---------- CENTRALIZED BRAND & MEDIA CONFIG ----------
+    // Upload your logo.png or media files to GitHub, then paste paths/URLs below.
+    // Leave any media field empty ("") to keep the built-in editorial SVG / color blocks.
+    const BETAR_CONFIG = {
+      logoUrl: "logo.png",     // Auto-loads in Navbar, Footer & Favicon; falls back to SVG radio emblem if not uploaded yet
+      heroReelVideo: "",       // Optional: "assets/hero-reel.mp4" or YouTube Shorts embed URL
+      workMedia: {
+        dhakaCarHouse: { coverImage: "", reelEmbedUrl: "" },
+        kaloRoastery:  { coverImage: "", reelEmbedUrl: "" },
+        apexMotors:    { coverImage: "", reelEmbedUrl: "" },
+        studioBare:    { coverImage: "", reelEmbedUrl: "" }
+      }
+    };
+
     // ---------- LIVE INTEGRATIONS CONFIG (EXACT) ----------
     const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxNjX_FXkdG9JszoxWF3DEt3oxoO12_e0GoTcXbGDq3eMdEh_rFL_ipJ2TxVtlUjOqhCg/exec";
     const WHATSAPP_NUMBER = "8801890368833";
+
+    // ---------- BETAR_CONFIG MEDIA & LOGO AUTO-LOADER ----------
+    function buildMediaHTML(url, aspectClass = "aspect-[9/16] max-h-[360px]") {
+      if (!url) return "";
+      const isMp4 = /\.(mp4|webm|ogg)(\?.*)?$/i.test(url);
+      if (isMp4) {
+        return `<video src="${url}" controls autoplay muted loop playsinline class="w-full ${aspectClass} object-cover bg-charcoal"></video>`;
+      }
+      return `<iframe src="${url}" class="w-full ${aspectClass}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    }
+
+    function applyBetarConfig() {
+      // 1. Auto-upgrade Logo in Navbar, Footer & Browser Tab Favicon if logo.png exists
+      if (BETAR_CONFIG.logoUrl) {
+        const probe = new Image();
+        probe.onload = () => {
+          const navImg = document.getElementById('navLogoImg');
+          const navSvg = document.getElementById('navLogoSvg');
+          const footerImg = document.getElementById('footerLogoImg');
+          const footerSvg = document.getElementById('footerLogoSvg');
+          const favicon = document.getElementById('betarFavicon');
+
+          if (navImg && navSvg) {
+            navImg.src = BETAR_CONFIG.logoUrl;
+            navImg.classList.remove('hidden');
+            navSvg.classList.add('hidden');
+          }
+          if (footerImg && footerSvg) {
+            footerImg.src = BETAR_CONFIG.logoUrl;
+            footerImg.classList.remove('hidden');
+            footerSvg.classList.add('hidden');
+          }
+          if (favicon) {
+            favicon.type = 'image/png';
+            favicon.href = BETAR_CONFIG.logoUrl;
+          }
+        };
+        probe.src = BETAR_CONFIG.logoUrl;
+      }
+
+      // 2. Optional Hero Reel Video
+      if (BETAR_CONFIG.heroReelVideo) {
+        const slot = document.getElementById('heroMediaSlot');
+        if (slot) {
+          slot.innerHTML = buildMediaHTML(BETAR_CONFIG.heroReelVideo, "h-44 rounded-lg");
+        }
+      }
+
+      // 3. Optional Work Card Cover Photos
+      Object.keys(BETAR_CONFIG.workMedia || {}).forEach((key) => {
+        const media = BETAR_CONFIG.workMedia[key];
+        if (!media || !media.coverImage) return;
+        const card = document.querySelector(`.work-card[data-case="${key}"]`);
+        if (!card) return;
+        const img = card.querySelector('.work-cover-img');
+        const scrim = card.querySelector('.work-cover-scrim');
+        const cover = card.querySelector('.work-cover');
+        if (img && scrim && cover) {
+          img.src = media.coverImage;
+          img.onload = () => {
+            img.classList.remove('hidden');
+            scrim.classList.remove('hidden');
+            cover.classList.remove('text-charcoal');
+            cover.classList.add('text-white');
+          };
+        }
+      });
+    }
 
     // ---------- WEB AUDIO API SYNTHESIZED SOUND ENGINE ----------
     let audioCtx = null;
@@ -2338,12 +2469,22 @@
       if (!data) return;
 
       const header = document.getElementById('caseModalHeader');
-      header.className = `${data.headerBg} px-6 py-4 border-b-2 border-[var(--border)] flex items-center justify-between`;
+      header.className = `${data.headerBg} px-6 py-4 border-b-2 border-[var(--border)] flex items-center justify-between sticky top-0 z-20`;
       document.getElementById('caseModalTag').textContent = `CASE STUDY • ${data.tag}`;
       document.getElementById('caseModalTitle').textContent = data.title;
       document.getElementById('caseModalObj').textContent = data.objective;
       document.getElementById('caseModalDeliv').textContent = data.deliverables;
       document.getElementById('caseModalCadence').textContent = data.cadence;
+
+      const mediaBox = document.getElementById('caseModalMedia');
+      const mediaCfg = BETAR_CONFIG.workMedia && BETAR_CONFIG.workMedia[id];
+      if (mediaCfg && mediaCfg.reelEmbedUrl) {
+        mediaBox.innerHTML = buildMediaHTML(mediaCfg.reelEmbedUrl, "aspect-video");
+        mediaBox.classList.remove('hidden');
+      } else {
+        mediaBox.innerHTML = '';
+        mediaBox.classList.add('hidden');
+      }
 
       const loadBtn = document.getElementById('caseLoadCalcBtn');
       loadBtn.onclick = () => {
@@ -2488,6 +2629,10 @@
       const modal = document.getElementById(id);
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      if (id === 'caseModal') {
+        const mediaBox = document.getElementById('caseModalMedia');
+        if (mediaBox) mediaBox.innerHTML = '';
+      }
     }
 
     ['caseModal', 'briefModal', 'termsModal'].forEach((id) => {
@@ -2530,6 +2675,7 @@
     }
 
     // Initialize on Load
+    applyBetarConfig();
     syncThemeUI();
     syncSoundUI();
     updateCalculator();
