@@ -601,8 +601,9 @@
           </div>
 
           <h1 class="hero-enter font-display font-bold text-[2.15rem] sm:text-5xl lg:text-[3.75rem] leading-[1.08] text-ink" style="--hero-delay: 120ms;">
+          <h1 class="hero-enter font-display font-bold text-[2.1rem] sm:text-5xl lg:text-[3.75rem] leading-[1.08] text-ink" style="--hero-delay: 120ms;">
             Reels &amp; content that
-            <span class="inline-block bg-byellow text-charcoal px-2.5 sm:px-3 py-0.5 rounded-xl border-2 border-charcoal shadow-[3px_3px_0px_var(--shadow)] -rotate-1 my-1">actually move</span>
+            <span class="inline-block bg-byellow text-charcoal px-2.5 sm:px-3 py-0.5 rounded-xl border-2 border-charcoal shadow-[3px_3px_0px_var(--shadow)] rotate-0 sm:-rotate-1 my-1">actually move</span>
             inventory.
           </h1>
 
@@ -611,17 +612,16 @@
           </p>
 
           <!-- Primary CTA Buttons -->
-          <div class="hero-enter flex flex-wrap items-center gap-3 pt-1" style="--hero-delay: 280ms;">
-            <a href="#calculator" onclick="playSound('click')" class="brutal-btn brutal-accent-edge bg-ink text-cream font-semibold px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl inline-flex items-center gap-2 text-sm sm:text-base whitespace-nowrap">
+          <div class="hero-enter flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1" style="--hero-delay: 280ms;">
+            <a href="#calculator" onclick="playSound('click')" class="brutal-btn brutal-accent-edge bg-ink text-cream font-semibold px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl inline-flex items-center justify-center gap-2 text-sm sm:text-base w-full sm:w-auto whitespace-nowrap">
               Calculate Your Cost
               <span aria-hidden="true">→</span>
             </a>
-            <a href="https://wa.me/8801890368833" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" class="brutal-btn bg-byellow text-charcoal font-semibold px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl inline-flex items-center gap-2 text-sm sm:text-base whitespace-nowrap">
+            <a href="https://wa.me/8801890368833" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" class="brutal-btn bg-byellow text-charcoal font-semibold px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl inline-flex items-center justify-center gap-2 text-sm sm:text-base w-full sm:w-auto whitespace-nowrap">
               <span>WhatsApp Us</span>
-              <span class="font-mono text-xs hidden sm:inline">+880 1890-368833 ↗</span>
-              <span class="sm:hidden" aria-hidden="true">↗</span>
+              <span class="font-mono text-xs">+880 1890-368833 ↗</span>
             </a>
-            <a href="#work" onclick="playSound('click')" class="brutal-btn bg-surface backdrop-blur-md text-ink font-semibold px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl inline-flex items-center gap-2 text-sm sm:text-base whitespace-nowrap">
+            <a href="#work" onclick="playSound('click')" class="brutal-btn bg-surface backdrop-blur-md text-ink font-semibold px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl inline-flex items-center justify-center gap-2 text-sm sm:text-base w-full sm:w-auto whitespace-nowrap">
               See Our Work
             </a>
           </div>
@@ -652,13 +652,13 @@
             <!-- Top Studio Tab Bar -->
             <div class="bg-surfaceAlt border-b-2 border-[var(--border)] p-3 flex items-center justify-between gap-2 flex-wrap relative z-10">
               <div class="flex items-center gap-1.5 flex-wrap" role="tablist" aria-label="Studio Preview Modes">
-                <button onclick="switchStudioTab('reel')" id="tab-reel" class="studio-tab px-3 py-1.5 rounded-full text-xs font-mono font-bold border-2 border-[var(--border)] bg-ink text-cream cursor-pointer transition-colors">
+                <button onclick="switchStudioTab('reel')" id="tab-reel" class="studio-tab px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-mono font-bold border-2 border-[var(--border)] bg-ink text-cream cursor-pointer transition-colors">
                   Automotive Reel
                 </button>
-                <button onclick="switchStudioTab('brand')" id="tab-brand" class="studio-tab px-3 py-1.5 rounded-full text-xs font-mono font-bold border-2 border-transparent text-ink hover:border-[var(--border)] cursor-pointer transition-colors">
+                <button onclick="switchStudioTab('brand')" id="tab-brand" class="studio-tab px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-mono font-bold border-2 border-transparent text-ink hover:border-[var(--border)] cursor-pointer transition-colors">
                   Brand Drop
                 </button>
-                <button onclick="switchStudioTab('grid')" id="tab-grid" class="studio-tab px-3 py-1.5 rounded-full text-xs font-mono font-bold border-2 border-transparent text-ink hover:border-[var(--border)] cursor-pointer transition-colors">
+                <button onclick="switchStudioTab('grid')" id="tab-grid" class="studio-tab px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-mono font-bold border-2 border-transparent text-ink hover:border-[var(--border)] cursor-pointer transition-colors">
                   Social Grid
                 </button>
               </div>
@@ -1016,9 +1016,9 @@
             <!-- 2. Short-Form Reels / Month (4 - 16) -->
             <div class="relative z-10 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
+                <div class="flex flex-wrap items-center gap-2">
                   <label for="reelsSlider" class="font-display font-bold text-lg text-ink">2. Short-Form Reels / Month</label>
-                  <span id="weeklyCadencePill" class="ml-2 inline-block font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-byellow text-charcoal border border-charcoal">~2 reels/week</span>
+                  <span id="weeklyCadencePill" class="inline-block font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-byellow text-charcoal border border-charcoal whitespace-nowrap">~2 reels/week</span>
                 </div>
                 <div class="flex items-center gap-2">
                   <button type="button" onclick="stepValue('reels', -2)" class="w-9 h-9 rounded-lg border-2 border-[var(--border)] bg-surfaceAlt text-ink font-mono font-bold text-lg flex items-center justify-center hover:bg-byellow hover:text-charcoal cursor-pointer">-</button>
@@ -1033,23 +1033,25 @@
                 <span>12–16 Reels (Premium)</span>
               </div>
             </div>
-
-            <!-- 3. Editing & Production Level -->
-            <div class="relative z-10">
-              <label class="block font-display font-bold text-lg mb-3 text-ink">3. Editing &amp; Production Level</label>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="levelGroup">
-                <button type="button" onclick="playSound('click'); setLevel('basic')" data-level="basic" class="level-btn text-left p-3 rounded-xl border-2 border-[var(--border)] bg-surface text-ink cursor-pointer transition-colors">
-                  <div class="font-bold text-sm">Basic</div>
-                  <div class="text-[11px] opacity-75">Music &amp; basic effects</div>
-                </button>
-                <button type="button" onclick="playSound('click'); setLevel('standard')" data-level="standard" class="level-btn text-left p-3 rounded-xl border-2 border-[var(--border)] bg-ink text-cream cursor-pointer transition-colors">
-                  <div class="font-bold text-sm">Standard</div>
-                  <div class="text-[11px] opacity-80">Effects &amp; better planning</div>
-                </button>
-                <button type="button" onclick="playSound('click'); setLevel('premium')" data-level="premium" class="level-btn text-left p-3 rounded-xl border-2 border-[var(--border)] bg-surface text-ink cursor-pointer transition-colors">
-                  <div class="font-bold text-sm">Premium</div>
-                  <div class="text-[11px] opacity-75">Transitions &amp; full calendar</div>
-                </button>
+            <!-- 4. Shoot Days / Month (1 - 6) -->
+            <div class="relative z-10 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <label for="shootsSlider" class="font-display font-bold text-lg text-ink">4. On-Location Shoot Days / Month</label>
+                  <p id="shootNote" class="text-xs text-muted mt-0.5">2 shoot days — ideal for steady weekly showroom posting</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="stepValue('shoots', -1)" class="w-9 h-9 rounded-lg border-2 border-[var(--border)] bg-surfaceAlt text-ink font-mono font-bold text-lg flex items-center justify-center hover:bg-byellow hover:text-charcoal cursor-pointer">-</button>
+                  <span id="shootsVal" class="font-mono font-bold text-xl w-10 text-center tabular-nums text-ink">2</span>
+                  <button type="button" onclick="stepValue('shoots', 1)" class="w-9 h-9 rounded-lg border-2 border-[var(--border)] bg-surfaceAlt text-ink font-mono font-bold text-lg flex items-center justify-center hover:bg-byellow hover:text-charcoal cursor-pointer">+</button>
+                </div>
+              </div>
+              <input id="shootsSlider" type="range" min="1" max="6" step="1" value="2" class="betar-slider slider-yellow" oninput="playSound('tick'); updateCalculator()" />
+              <div class="flex justify-between font-mono text-[11px] text-muted">
+                <span>1 Day</span>
+                <span>2 Days</span>
+                <span>4 Days</span>
+                <span>6 Days</span>
               </div>
             </div>
 
@@ -1424,32 +1426,32 @@
         <div class="lg:col-span-6 reveal glass-card glass-spotlight overflow-hidden flex flex-col justify-between" style="--stagger: 80ms;">
           <div class="bg-surfaceAlt px-6 py-4 border-b-2 border-[var(--border)] flex items-center justify-between relative z-10">
             <span class="font-display font-bold text-lg text-ink">Add-On Services</span>
+      <!-- Add-On Services + Brand Strategy Package -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-12">
+        <!-- Add-On Services List (Responsive Flex Rows) -->
+        <div class="lg:col-span-6 reveal glass-card glass-spotlight overflow-hidden flex flex-col justify-between" style="--stagger: 80ms;">
+          <div class="bg-surfaceAlt px-6 py-4 border-b-2 border-[var(--border)] flex items-center justify-between relative z-10">
+            <span class="font-display font-bold text-lg text-ink">Add-On Services</span>
             <span class="font-mono text-[11px] font-bold uppercase text-bpink">BDT (৳)</span>
           </div>
-          <div class="p-6 relative z-10 flex-1 flex flex-col justify-between">
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="border-b-2 border-[var(--border)] font-mono text-[11px] uppercase text-muted">
-                    <th class="pb-3 pr-4">Service</th>
-                    <th class="pb-3 text-right">Price (৳)</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-[var(--glass-border)] text-sm font-semibold text-ink">
-                  <tr>
-                    <td class="py-3.5 pr-4">Caption writing (per reel)</td>
-                    <td class="py-3.5 text-right font-mono font-bold tabular-nums">৳400 – 500</td>
-                  </tr>
-                  <tr>
-                    <td class="py-3.5 pr-4">Product / car photoshoot</td>
-                    <td class="py-3.5 text-right font-mono font-bold tabular-nums">৳4,000 – 5,000</td>
-                  </tr>
-                  <tr>
-                    <td class="py-3.5 pr-4">Marketing &amp; branding strategy</td>
-                    <td class="py-3.5 text-right font-mono font-bold tabular-nums">৳8,000 – 10,000</td>
-                  </tr>
-                </tbody>
-              </table>
+          <div class="p-5 sm:p-6 relative z-10 flex-1 flex flex-col justify-between">
+            <div class="divide-y divide-[var(--glass-border)]">
+              <div class="flex items-center justify-between gap-3 pb-3 font-mono text-[11px] uppercase text-muted border-b-2 border-[var(--border)]">
+                <span>Service</span>
+                <span>Price (৳)</span>
+              </div>
+              <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 py-3.5 text-sm font-semibold text-ink">
+                <span>Caption writing (per reel)</span>
+                <span class="font-mono font-bold tabular-nums whitespace-nowrap">৳400 – 500</span>
+              </div>
+              <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 py-3.5 text-sm font-semibold text-ink">
+                <span>Product / car photoshoot</span>
+                <span class="font-mono font-bold tabular-nums whitespace-nowrap">৳4,000 – 5,000</span>
+              </div>
+              <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 py-3.5 text-sm font-semibold text-ink">
+                <span>Marketing &amp; branding strategy</span>
+                <span class="font-mono font-bold tabular-nums whitespace-nowrap">৳8,000 – 10,000</span>
+              </div>
             </div>
             <div class="mt-6">
               <button onclick="playSound('click'); openBriefModal(false, 'Product / Car Photoshoot (৳4,000 – 5,000)')" class="w-full brutal-btn bg-surface text-ink font-bold py-3 rounded-xl text-sm cursor-pointer hover:bg-byellow hover:text-charcoal">
@@ -1550,7 +1552,7 @@
 
     <!-- ==================== 10. BOTTOM GLASS CTA BANNER ==================== -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-      <div class="reveal glass-card !bg-byellow/95 text-charcoal p-7 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+      <div class="reveal glass-card !bg-byellow/95 text-charcoal p-6 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8">
         <div class="max-w-2xl">
           <span class="font-mono text-xs font-bold uppercase px-3 py-1 rounded-full bg-charcoal text-paper">READY WHEN YOU ARE</span>
           <h2 class="font-display font-bold text-3xl sm:text-5xl text-charcoal mt-4 leading-tight">
@@ -1560,15 +1562,15 @@
             Let's map out your next 30 days of reels and shoot dates in 15 minutes.
           </p>
         </div>
-        <div class="flex flex-wrap gap-3 shrink-0">
-          <button onclick="playSound('click'); openBriefModal(false)" class="brutal-btn bg-charcoal text-paper font-bold px-6 py-4 rounded-xl text-sm sm:text-base cursor-pointer">
+        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 w-full lg:w-auto shrink-0">
+          <button onclick="playSound('click'); openBriefModal(false)" class="brutal-btn bg-charcoal text-paper font-bold px-6 py-3.5 sm:py-4 rounded-xl text-sm sm:text-base cursor-pointer w-full sm:w-auto justify-center whitespace-nowrap">
             Book a 15-Min Discovery Call
           </button>
-          <a href="https://wa.me/8801890368833" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" class="brutal-btn bg-bteal text-white font-bold px-6 py-4 rounded-xl text-sm sm:text-base inline-flex items-center gap-2 hover:bg-charcoal">
+          <a href="https://wa.me/8801890368833" target="_blank" rel="noopener noreferrer" onclick="playSound('click')" class="brutal-btn bg-bteal text-white font-bold px-6 py-3.5 sm:py-4 rounded-xl text-sm sm:text-base inline-flex items-center justify-center gap-2 hover:bg-charcoal w-full sm:w-auto whitespace-nowrap">
             <span>WhatsApp: +880 1890-368833</span>
             <span aria-hidden="true">↗</span>
           </a>
-          <a href="#calculator" onclick="playSound('click')" class="brutal-btn bg-paper text-charcoal font-bold px-6 py-4 rounded-xl text-sm sm:text-base">
+          <a href="#calculator" onclick="playSound('click')" class="brutal-btn bg-paper text-charcoal font-bold px-6 py-3.5 sm:py-4 rounded-xl text-sm sm:text-base inline-flex items-center justify-center w-full sm:w-auto whitespace-nowrap">
             Estimate Your Budget
           </a>
         </div>
@@ -1792,7 +1794,7 @@
             <option value="Premium – 12 Reels (৳28,000 – 40,000)">Premium – 12 Reels (৳28,000 – 40,000)</option>
             <option value="Brand Strategy Package (৳8,000 – 10,000)">Brand Strategy Package (৳8,000 – 10,000)</option>
             <option value="Product / Car Photoshoot (৳4,000 – 5,000)">Product / Car Photoshoot (৳4,000 – 5,000)</option>
-            <option value="Caption Writing (৳400 – 500/reel)">Caption Writing (৳400 – 500/reel)</option>
+            <option value="Custom Studio Retainer">Custom Studio Retainer</option>
           </select>
         </div>
 
@@ -2398,14 +2400,17 @@
       document.getElementById('reelsVal').textContent = reels;
       document.getElementById('shootsVal').textContent = shoots;
 
-      const weekly = (reels / 4).toFixed(reels % 4 === 0 ? 0 : 1);
-      document.getElementById('weeklyCadencePill').textContent = `~${weekly} reels/week`;
+      const weekly = Math.max(1, Math.round(reels / 4));
+      const weeklyLabel = weekly === 1 ? '~1 reel/week' : `~${weekly} reels/week`;
+      document.getElementById('weeklyCadencePill').textContent = weeklyLabel;
 
       const shootNotes = {
         1: '1 shoot day — great for starter reels & single showroom visit',
         2: '2 shoot days — ideal for steady weekly showroom posting',
         3: '3 shoot days — built for high-volume inventory & full calendar',
-        4: '4 shoot days — maximum weekly coverage across multiple drops'
+        4: '4 shoot days — strong weekly coverage across multiple drops',
+        5: '5 shoot days — dedicated production rhythm for active showrooms',
+        6: '6 shoot days — maximum monthly coverage across multiple locations'
       };
       document.getElementById('shootNote').textContent = shootNotes[shoots] || `${shoots} shoot days/month`;
 
@@ -2499,7 +2504,7 @@
 
       lastQuoteSummary =
         `BETAR Inc. Estimate (${INDUSTRY_META[calcState.industry].label})\n` +
-        `• Reels: ${reels}/month (~${weekly}/week)\n` +
+        `• Reels: ${reels}/month (${weeklyLabel})\n` +
         `• Level: ${lvl.label} (${lvl.desc})\n` +
         `• Shoot Days: ${shoots}/month\n` +
         `• Add-Ons: ${addonListText}\n` +
